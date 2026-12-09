@@ -102,7 +102,9 @@ function webAd(kind) {
 }
 async function adRewarded() { let ok; if (window.FlixAds) ok = (await window.FlixAds.showRewarded(5000)) === 'rewarded'; else if (NATIVE) ok = false; else ok = await webAd('rewarded'); if (ok) lastRewardAt = Date.now(); return ok; }
 async function adInter() { if (SV.noads || Date.now() - lastRewardAt < 90000) return false; if (window.FlixAds) return window.FlixAds.showInterstitial(); if (NATIVE) return false; return webAd('inter'); }
-async function maybeInter() { SV.played++; save(); if (SV.played % 3 === 0) await adInter(); }
+let interBusy = false; // 2.x (10 Ara 2026): sonuç ekranı butonları çift dokunuşla / birden çok oyuncu aynı anda basınca reklama tıklanıyordu (AdMob TO %87,5)
+function adGate(ms) { return new Promise((res) => { const g = document.createElement('div'); g.style.cssText = 'position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(14,22,48,.85);color:#fff;font:900 26px/1.2 system-ui,sans-serif;text-align:center;touch-action:none'; g.textContent = T('Reklam arası…', 'Ad break…'); const eat = (e) => { e.stopPropagation(); e.preventDefault(); }; ['pointerdown','pointerup','click','touchstart','touchend'].forEach(k => g.addEventListener(k, eat, true)); document.body.appendChild(g); setTimeout(() => { g.remove(); res(); }, ms); }); }
+async function maybeInter() { if (interBusy) return; SV.played++; save(); if (SV.played % 3 !== 0) return; interBusy = true; try { await adGate(1000); await adInter(); } finally { interBusy = false; } }
 const adScreen = (n) => { if (window.FlixAds) window.FlixAds.setScreen(n); };
 if (SV.noads && window.FlixAds) window.FlixAds.setAdsRemoved(true);
 
