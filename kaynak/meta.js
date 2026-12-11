@@ -2,14 +2,14 @@
 // ===== v1.2: language, profile, feathers, avatars, opponents, ads, shop =====
 { const d = { lang: null, name: '', av: null, xp: 0, tuy: 150, own: null, bgs: [0, 1, 2], frs: [0], sts: [0], day: { last: '', n: 0 }, tip: {}, noads: 0, tx: [], adDay: '', adN: 0, played: 0 };
   for (const k in d) if (SV[k] === undefined || SV[k] === null) SV[k] = d[k]; }
-if (SV.lang !== 'tr' && SV.lang !== 'en') SV.lang = (navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en';
+if (SV.lang !== 'tr' && SV.lang !== 'en') SV.lang = 'tr'; // Turkish is the default on every device; other languages come from Settings (FLIX i18n)
 if (!Array.isArray(SV.own)) SV.own = [...new Set(['flix', 'kick', SV.char])];
 if (!SV.own.includes(SV.char)) SV.char = 'flix';
 if (!SV.av) SV.av = { f: SV.char, bg: 0, fr: 0, st: 0 };
 if (!SV.name) SV.name = (SV.lang === 'en' ? 'Player' : 'Oyuncu') + (1000 + Math.floor(Math.random() * 9000));
-const T = (tr, en) => (SV.lang === 'en' ? en : tr);
+const T = (tr, en) => (SV.lang === 'en' ? en : window.FlixI18n && FlixI18n.lang !== 'tr' && FlixI18n.lang !== 'en' ? FlixI18n.t(tr) : tr);
 const escH = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const fmtN = (n) => Math.round(n).toLocaleString(SV.lang === 'en' ? 'en-US' : 'tr-TR');
+const fmtN = (n) => Math.round(n).toLocaleString(SV.lang === 'en' ? 'en-US' : window.FlixI18n && FlixI18n.lang !== 'tr' && FlixI18n.lang !== 'ar' ? FlixI18n.lang : 'tr-TR');
 const rndI = (n) => Math.floor(Math.random() * n);
 const shufA = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rndI(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const CH_EN = {
@@ -85,7 +85,14 @@ function webAd(kind) {
     c.onclick = () => { if (c.disabled) return; sheet('adL', false); res(true); }; });
 }
 async function adRewarded() { let ok; if (window.FlixAds) ok = (await window.FlixAds.showRewarded(5000)) === 'rewarded'; else if (NATIVE) ok = false; else ok = await webAd('rewarded'); if (ok) lastRewardAt = Date.now(); return ok; }
-async function adInter() { if (SV.noads || Date.now() - lastRewardAt < 90000) return false; if (window.FlixAds) return window.FlixAds.showInterstitial(); if (NATIVE) return false; return webAd('inter'); }
+// interstitial between matches only (maybeInter): every 3rd finished game, never within 90 s of a rewarded ad,
+// and at least 2 minutes apart (also after launch), like the other FLIX games
+let lastInterAt = Date.now();
+async function adInter() {
+  if (SV.noads || Date.now() - lastRewardAt < 90000 || Date.now() - lastInterAt < 120000) return false;
+  const r = window.FlixAds ? await window.FlixAds.showInterstitial() : NATIVE ? false : await webAd('inter');
+  if (r) lastInterAt = Date.now(); return r;
+}
 async function maybeInter() { SV.played++; save(); if (SV.played % 3 === 0) await adInter(); }
 const adScreen = (n) => { if (window.FlixAds) window.FlixAds.setScreen(n); };
 if (SV.noads && window.FlixAds) window.FlixAds.setAdsRemoved(true);
