@@ -40,7 +40,7 @@
   };
   for (const k in fmt) Object.assign(fmt[k], {state: 'idle', loadedAt: 0, p: null, fails: 0, timer: 0});
 
-  let started = false, canRequest = true, removed = false, showing = false, screen = 'menu', bannerOn = false, bannerMade = false;
+  let lastReward = 0, started = false, canRequest = true, removed = false, showing = false, screen = 'menu', bannerOn = false, bannerMade = false;
   let privacyRequired = false;
   const startedP = init();
 
@@ -162,16 +162,37 @@
       const ok = await Promise.race([load('rewarded'), sleep(waitMs || 0).then(() => false)]);
       if (!ok || fmt.rewarded.state !== 'ready') return 'unavailable';
       const r = await present('rewarded');
+      lastReward = Date.now();
       return r.rewarded ? 'rewarded' : r.shown ? 'closed' : 'unavailable';
     } catch (e) { console.warn('rewarded', e); showing = false; return 'unavailable'; }
+  }
+
+  // Touch lock before an interstitial: a full-screen cover swallows taps until the finger has been still for 1 s
+  // (3 s at most) and stays until the ad is closed, so a double tap on "next" can never land on the ad.
+  const GATE_MS = 1000, GATE_MAX_MS = 3000;
+  function tapGate() {
+    showing = true;  // one full-screen ad at a time, also while the cover is up
+    const g = document.createElement('div'), t0 = Date.now(); let last = t0;
+    g.id = 'flixAdGate'; g.setAttribute('role', 'status');
+    g.textContent = /^tr/i.test(document.documentElement.lang || navigator.language || 'tr') ? 'Reklam arası…' : 'Ad break…';
+    g.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:rgba(14,22,48,.85);color:#fff;font:800 24px/1.2 system-ui,sans-serif;text-align:center;touch-action:none;-webkit-user-select:none;user-select:none';
+    const eat = (e) => { e.stopPropagation(); if (e.cancelable) e.preventDefault(); last = Date.now(); };
+    for (const k of ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'mouseup', 'click']) g.addEventListener(k, eat, {capture: true, passive: false});
+    document.body.appendChild(g);
+    return new Promise((res) => {
+      const tick = () => { const n = Date.now(); if (n - last >= GATE_MS || n - t0 >= GATE_MAX_MS) res(() => g.remove()); else setTimeout(tick, 50); };
+      tick();
+    });
   }
 
   async function showInterstitial() {
     try {
       if (removed || !started || !canRequest || showing) return false;
+      if (Date.now() - lastReward < 90 * 1000) return false;  // never right after a rewarded ad
       const f = fmt.inter;
       if (f.state !== 'ready' || Date.now() - f.loadedAt > EXPIRE_MS) { load('inter'); return false; }  // never make the player wait
-      return (await present('inter')).shown;
+      const ungate = await tapGate();
+      try { return removed ? false : (await present('inter')).shown; } finally { ungate(); showing = false; }
     } catch (e) { console.warn('interstitial', e); showing = false; return false; }
   }
 
