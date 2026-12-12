@@ -103,6 +103,10 @@ function webAd(kind) {
 async function adRewarded() { let ok; if (window.FlixAds) ok = (await window.FlixAds.showRewarded(5000)) === 'rewarded'; else if (NATIVE) ok = false; else ok = await webAd('rewarded'); if (ok) lastRewardAt = Date.now(); return ok; }
 async function adInter() { if (SV.noads || Date.now() - lastRewardAt < 90000) return false; if (window.FlixAds) return window.FlixAds.showInterstitial(); if (NATIVE) return false; return webAd('inter'); }
 async function maybeInter() { SV.played++; save(); if (SV.played % 3 === 0) await adInter(); }
+let leaving = false, lockUntil = 0;
+async function leaveResult(go) { if (leaving) return; leaving = true; AUD.play('ui'); try { await maybeInter(); } finally { leaving = false; } go(); }
+function lockResult(id) { lockUntil = performance.now() + 1000; const el = $(id); el.classList.add('lk'); setTimeout(() => el.classList.remove('lk'), 1000); }
+for (const id of ['res', 'end']) $(id).addEventListener('click', (e) => { if (performance.now() < lockUntil || leaving) { e.stopPropagation(); e.preventDefault(); } }, true);
 const adScreen = (n) => { if (window.FlixAds) window.FlixAds.setScreen(n); };
 if (SV.noads && window.FlixAds) window.FlixAds.setAdsRemoved(true);
 
@@ -159,29 +163,29 @@ function applyLang() {
 }
 
 // ---------- audio ----------
-// FLIX SES: flix-ses.js (motor) + ses14.js (besteler)
+// FLIX SES: flix-ses.js (motor) + ses14.js (çalgılar ve besteler)
 const AUD = {
-  ses: FlixSes({ songs: BOMBA_SONGS, home: 'menu', musicVol: 0.5, music: SV.music !== false, fx: ['dum', 'tek', 'blast', 'thud', 'kalimba', 'bell', 'wood', 'oh', 'steam', 'boing', 'swish', 'glass', 'acid', 'tick2', 'brass', 'crash', 'marimba'] }), want: null,
+  ses: FlixSes(Object.assign({ musicVol: 0.5, music: SV.music !== false, busy: () => G.state !== 'menu' && G.state !== 'matchEnd', fx: ['dum', 'tek', 'blast', 'crack', 'thud', 'oh', 'boing', 'swish', 'crash', 'clap', 'fuse'] }, BOMBA_KIT)), want: null,
   mus: { setIntensity(v) { AUD.ses.level(v >= 1 ? 1 : 0.5); } },
   init() { this.ses.wrapAds(window.FlixAds); this.ses.setMusic(!!SV.music); this.ses.unlock(); if (!this.began) { this.began = true; this.music(this.want || 'menu'); } },
   play(n) {
     if (!SV.sound) return; const s = this.ses, h = s.hit;
     switch (n) {
-      case 'place': h('dum', 60, { v: 0.5, rate: 1.3 }); h('tick2', 60, { v: 0.3, t: 0.07 }); h('tock', 60, { v: 0.24, t: 0.17 }); break;
-      case 'boom': h('blast', 60, { v: 0.75, j: 0.16 }); h('crack', 60, { v: 0.22, rate: 0.8, j: 0.2, t: 0.03 }); s.duck(0.35, 0.45); break;
-      case 'pick': [0, 2, 4].forEach((d, i) => h('kalimba', s.deg(d, 1), { v: 0.34, t: i * 0.055, rv: 0.3 })); break;
-      case 'die': h('oh', 60, { v: 0.4, rate: 1.25, j: 0.1 }); h('steam', 60, { v: 0.3, t: 0.12 }); h('boing', 60, { v: 0.3, t: 0.1, bend: 0.5 }); break;
-      case 'ui': h('wood', 60, { v: 0.26 }); h('marimba', s.deg(1, 1), { v: 0.12 }); break;
+      case 'place': h('dum', 60, { v: 0.5, rate: 1.3 }); h('wind', 60, { v: 0.34, t: 0.06 }); h('fuse', 60, { v: 0.16, t: 0.12, rate: 1.3 }); break;
+      case 'boom': h('blast', 60, { v: 0.75, j: 0.16 }); h('crack', 60, { v: 0.22, rate: 0.8, j: 0.2, t: 0.03 }); h('twang', s.deg(0, -1), { v: 0.2, t: 0.04, rv: 0.5, bend: 0.8 }); s.duck(0.35, 0.45); break;
+      case 'pick': [0, 2, 4].forEach((d, i) => h('cimb', s.deg(d, 1), { v: 0.32, t: i * 0.055, rv: 0.3 })); break;
+      case 'die': h('oh', 60, { v: 0.4, rate: 1.25, j: 0.1 }); h('fuse', 60, { v: 0.3, t: 0.12, rate: 0.8 }); h('twang', s.deg(2), { v: 0.3, t: 0.08, bend: 0.5 }); break;
+      case 'ui': h('wind', 60, { v: 0.3 }); h('cimb', s.deg(1, 1), { v: 0.13 }); break;
       case 'kick': h('boing', 60, { v: 0.45, j: 0.15 }); h('tek', 60, { v: 0.4 }); break;
-      case 'shield': h('bell', s.deg(0, 1), { v: 0.3, rv: 0.6 }); h('bell', s.deg(2, 1), { v: 0.28, t: 0.08, rv: 0.6 }); break;
+      case 'shield': h('cimb', s.deg(0, 1), { v: 0.32, rv: 0.6 }); h('cimb', s.deg(2, 1), { v: 0.3, t: 0.08, rv: 0.6 }); break;
       case 'dash': h('swish', 60, { v: 0.5, rate: 1.2 }); break;
-      case 'freeze': [4, 3, 2, 1, 0].forEach((d, i) => h('glass', s.deg(d, 1), { v: 0.24, t: i * 0.05, rv: 0.6 })); break;
-      case 'zap': h('acid', s.deg(4, 1), { v: 0.4, bend: 0.4 }); h('tek', 60, { v: 0.3 }); break;
-      case 'tick': h('tick2', 60, { v: 0.5 }); h('tock', 60, { v: 0.35, t: 0.5 }); s.level(1); break;
-      case 'go': s.sig('brass', { v: 0.3, o: 0, gap: 0.07 }); h('crash', 60, { v: 0.15, t: 0.23 }); break;
+      case 'freeze': [4, 3, 2, 1, 0].forEach((d, i) => h('cimb', s.deg(d, 2), { v: 0.22, t: i * 0.05, rv: 0.7 })); break;
+      case 'zap': h('fuse', 60, { v: 0.45, rate: 2 }); h('twang', s.deg(4), { v: 0.36, bend: 0.4 }); break;
+      case 'tick': h('wind', 60, { v: 0.6 }); h('tock', 60, { v: 0.35, t: 0.5 }); s.level(1); break;
+      case 'go': s.sig('twang', { v: 0.34, o: 0, gap: 0.07 }); h('crash', 60, { v: 0.15, t: 0.35 }); break;
       case 'thud': h('thud', 60, { v: 0.6, j: 0.15 }); break;
-      case 'win': s.duck(1.4, 0.2); s.sig('brass', { v: 0.34, o: 0 }); s.sig('marimba', { v: 0.36, o: 12 }); h('crash', 60, { v: 0.2, t: 0.36 }); h('clap', 60, { v: 0.4, t: 0.36, rv: 0.3 }); break;
-      case 'lose': s.duck(1.2, 0.25); s.sig('brass', { v: 0.28, o: 0, gap: 0.16, flip: 1 }); break;
+      case 'win': s.duck(1.4, 0.2); s.sig('twang', { v: 0.36, o: 0 }); s.sig('cimb', { v: 0.32, o: 12 }); h('crash', 60, { v: 0.2, t: 0.55 }); h('clap', 60, { v: 0.4, t: 0.55, rv: 0.3 }); break;
+      case 'lose': s.duck(1.2, 0.25); s.sig('twang', { v: 0.32, o: -12, gap: 0.16, flip: 1 }); break;
     }
   },
   music(kind) { this.want = kind; if (!kind) { this.ses.setMusic(false); return; } this.ses.setMusic(!!SV.music); this.ses.play(kind === 'menu' ? 'menu' : 'game'); this.ses.level(0.45); },
@@ -465,13 +469,13 @@ function botUpdate(p, dt) {
 // ---------- sudden death ----------
 function spiral() { const o = []; let x0 = 0, y0 = 0, x1 = COLS - 1, y1 = ROWS - 1; while (x0 <= x1 && y0 <= y1 && o.length < COLS * ROWS) { for (let x = x0; x <= x1; x++) o.push([x, y0]); for (let y = y0 + 1; y <= y1; y++) o.push([x1, y]); if (y1 > y0) for (let x = x1 - 1; x >= x0; x--) o.push([x, y1]); if (x1 > x0) for (let y = y1 - 1; y > y0; y--) o.push([x0, y]); x0++; y0++; x1--; y1--; } return o; }
 function sdUpdate(dt) {
-  if (!G.sd) { G.sd = { order: spiral().slice(0, COLS * ROWS - 15), idx: 0, t: 1.2, step: 0.42, marks: [], falling: [] }; G.drop = new Float32Array(COLS * ROWS); banner(T('ALAN DARALIYOR!', 'ARENA IS CLOSING!'), T('Kenarlardan uzak dur', 'Stay away from the edges'), 1.6); $('timer').classList.add('hot'); }
+  if (!G.sd) { G.sd = { order: spiral(), idx: 0, t: 1.2, step: 0.42, marks: [], falling: [] }; G.drop = new Float32Array(COLS * ROWS); banner(T('ALAN DARALIYOR!', 'ARENA IS CLOSING!'), T('Kenarlardan uzak dur', 'Stay away from the edges'), 1.6); $('timer').classList.add('hot'); }
   const S = G.sd; S.t -= dt;
   if (S.t <= 0 && S.idx < S.order.length) {
-    const c = S.order[S.idx++]; S.t += S.step; const k = key(c[0], c[1]);
+    const c = S.order[S.idx++]; S.t += S.order.length - S.idx < 15 ? 1.5 : S.step; const k = key(c[0], c[1]);
     if (G.grid[c[1]][c[0]] !== 1) { G.grid[c[1]][c[0]] = 1; G.drop[k] = 7; S.falling.push(k); const u = G.pus.get(k); if (u) { dyn.remove(u.m); G.pus.delete(k); } const b = bombAt(c[0], c[1]); if (b) { G.bombs.splice(G.bombs.indexOf(b), 1); dyn.remove(b.m); if (b.owner) b.owner.active = Math.max(0, b.owner.active - 1); } G.dirty = true; }
   }
-  for (let i = S.falling.length - 1; i >= 0; i--) { const k = S.falling[i]; G.drop[k] = Math.max(0, G.drop[k] - dt * 16); G.dirty = true; if (G.drop[k] <= 0) { S.falling.splice(i, 1); const cx = k % COLS, cy = (k / COLS) | 0; AUD.play('thud'); G.shake = Math.min(0.4, G.shake + 0.1); parts.emit(wx(cx), 0.1, wz(cy), [0xc5cfe6, 0x8f9cbd], 6, 2.5, 0.1, 2.5, 0.5); for (const p of G.players) if (p.alive && Math.round(p.px) === cx && Math.round(p.py) === cy) killPlayer(p); } }
+  for (let i = S.falling.length - 1; i >= 0; i--) { const k = S.falling[i]; G.drop[k] = Math.max(0, G.drop[k] - dt * 16); G.dirty = true; if (G.drop[k] <= 0) { S.falling.splice(i, 1); const cx = k % COLS, cy = (k / COLS) | 0; AUD.play('thud'); G.shake = Math.min(0.4, G.shake + 0.1); parts.emit(wx(cx), 0.1, wz(cy), [0xc5cfe6, 0x8f9cbd], 6, 2.5, 0.1, 2.5, 0.5); for (const p of G.players) if (p.alive && Math.round(p.px) === cx && Math.round(p.py) === cy) { p.vest = false; killPlayer(p); } } } // a vest does not help under a stone: it left the player alive inside the wall
   // players standing on a cell whose block is still in the air are safe until it lands; push nobody
 }
 
@@ -507,7 +511,7 @@ function update(dt) {
   const playing = G.state === 'play';
   if (playing) {
     if (mode !== 'bulmaca') {
-      G.time -= dt; if (AUD.mus && AUD.mus.setIntensity) AUD.mus.setIntensity(G.time < 30 ? 1 : 0.75); if (G.time <= 0) { if (mode === 'macera') { if (me0.alive) { me0.vest = false; killPlayer(me0, true); finish(false, T('SÜRE DOLDU', 'TIME IS UP')); } } else sdUpdate(dt); }
+      G.time -= dt; if (mode === 'arena' && !me0.alive && G.time > 15) G.time = 15; if (AUD.mus && AUD.mus.setIntensity) AUD.mus.setIntensity(G.time < 30 ? 1 : 0.75); if (G.time <= 0) { if (mode === 'macera') { if (me0.alive) { me0.vest = false; killPlayer(me0, true); finish(false, T('SÜRE DOLDU', 'TIME IS UP')); } } else sdUpdate(dt); }
       const sec = Math.ceil(Math.max(0, G.time)); if (sec !== lastTick) { lastTick = sec; $('timer').textContent = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); if (sec <= 10 && sec > 0) { AUD.play('tick'); $('timer').classList.add('hot'); } }
     }
     if (mode === 'macera') monUpdate(dt);
@@ -594,7 +598,7 @@ const camPos = V3(), camLook = V3();
 function updateCamera(dt) {
   if (G.state === 'menu' || G.state === 'matchEnd') {
     const w = innerWidth, h = innerHeight, far = h > w ? 15.5 : 8.6;
-    const ox = h > w ? 0 : 2.3; camPos.set(STAGE.x + ox + Math.sin(G.t * 0.25) * 0.5, 1.75, far); camLook.set(STAGE.x + ox, h > w ? 0.75 : 0.95, 0);
+    const ox = h > w ? 0 : 2.3; camPos.set(STAGE.x + ox + Math.sin(G.t * 0.25) * 0.5, 1.75, far); camLook.set(STAGE.x + ox, h > w ? (G.state === 'matchEnd' ? -1.95 : 0.75) : 0.95, 0);
   } else {
     const d = CAMV.dist; camPos.set(CAMV.tgt.x, Math.sin(EL) * d, CAMV.tgt.z + Math.cos(EL) * d); camLook.copy(CAMV.tgt);
     if (G.state === 'intro') { const me = G.players[0], t = Math.min(1, G.introT / 1.5), e = t * t * (3 - 2 * t), a = V3(wx(me.px), 3.2, wz(me.py) + 4.2), b = V3(wx(me.px), 0.5, wz(me.py)); camPos.lerpVectors(a, camPos, e); camLook.lerpVectors(b, camLook, e); }
@@ -709,7 +713,7 @@ function endMatch(top) {
   $('endTitle').textContent = won ? T('ŞAMPİYON SENSİN!', 'YOU ARE THE CHAMPION!') : top.nm + T(' kazandı', ' wins'); $('endSub').textContent = won ? T('Toplam galibiyet: ', 'Total wins: ') + SV.wins : T('Bu sefer olmadı. Rövanş?', 'Not this time. Rematch?');
   $('endRows').innerHTML = G.players.slice().sort((a, b) => b.wins - a.wins).map((p) => '<div class="erow' + (p === me ? ' me' : '') + '">' + avHTML(p.av, 36) + '<span>' + escH(p.nm) + (p === me ? T(' (sen)', ' (you)') : '') + ' <small>' + T('Sv ', 'Lv ') + p.lv + '</small></span><b>' + p.wins + '</b></div>').join('');
   $('again').textContent = G.mode === 'online' ? T('ODAYA DÖN', 'BACK TO ROOM') : T('YENİ MAÇ', 'NEW MATCH');
-  showStageChar(top.ch.id, top.sk); G.stageWin = true; show('end'); AUD.music('menu'); AUD.play(won ? 'win' : 'lose');
+  showStageChar(top.ch.id, top.sk); G.stageWin = true; $('pause').hidden = true; show('end'); lockResult('end'); AUD.music('menu'); AUD.play(won ? 'win' : 'lose');
 }
 function toMenu() { setTheme(0); G.state = 'menu'; G.stageWin = false; clearRound(); clearPlayers(); for (const id of ['res', 'pause']) $(id).hidden = true; G.paused = false; show('home'); renderHome(); AUD.music('menu'); adScreen('menu'); }
 function goHome() { NET.leave(); mmStop(); for (const id of ['lobby', 'modes', 'levels']) $(id).hidden = true; toMenu(); }
@@ -754,12 +758,12 @@ $('play').addEventListener('click', () => { AUD.init(); AUD.play('ui'); const id
 $('modes').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (!b) return; AUD.play('ui'); const m = b.dataset.m;
   if (m === 'arena') { sheet('modes', false); tip('arena', () => mmStart('arena')); } else if (m === 'online') { sheet('modes', false); $('lobJoin').hidden = false; $('lobRoom').hidden = true; $('lobErr').textContent = ''; sheet('lobby', true); } else openLevels(m); });
 $('lvGrid').addEventListener('click', (e) => { const b = e.target.closest('[data-l]'); if (!b || b.disabled) return; AUD.play('ui'); sheet('levels', false); const m = $('lvGrid').dataset.m, level = +b.dataset.l; tip(m, () => startGame(m, { level, world: lvW })); });
-$('resGo').addEventListener('click', async () => { AUD.play('ui'); await maybeInter(); G.opt.level++; startRound(); buildHud(); updHud(); });
+$('resGo').addEventListener('click', () => leaveResult(() => { G.opt.level++; startRound(); buildHud(); updHud(); }));
 $('resRetry').addEventListener('click', () => { AUD.play('ui'); startRound(); });
-$('resHome').addEventListener('click', async () => { AUD.play('ui'); await maybeInter(); goHome(); });
+$('resHome').addEventListener('click', () => leaveResult(goHome));
 $('restart').addEventListener('click', () => { AUD.play('ui'); startRound(); });
-$('again').addEventListener('click', async () => { AUD.play('ui'); await maybeInter(); if (G.mode === 'online') { toMenu(); if (NET.room) { $('lobJoin').hidden = true; $('lobRoom').hidden = false; sheet('lobby', true); renderLobby(); } } else { const q = G.opt.quick; toMenu(); mmStart(q ? 'quick' : 'arena'); } });
-$('toHome').addEventListener('click', async () => { AUD.play('ui'); await maybeInter(); goHome(); });
+$('again').addEventListener('click', () => leaveResult(() => { if (G.mode === 'online') { toMenu(); if (NET.room) { $('lobJoin').hidden = true; $('lobRoom').hidden = false; sheet('lobby', true); renderLobby(); } } else { const q = G.opt.quick; toMenu(); mmStart(q ? 'quick' : 'arena'); } }));
+$('toHome').addEventListener('click', () => leaveResult(goHome));
 $('bPause').addEventListener('click', () => setPause(true)); $('resume').addEventListener('click', () => setPause(false)); $('quit').addEventListener('click', goHome);
 $('setBtn').addEventListener('click', () => sheet('settings', true));
 document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => sheet(b.dataset.close, false)));
@@ -796,7 +800,7 @@ function showResult() {
   $('resStars').hidden = !stars; $('resStars').textContent = starStr(stars);
   $('resT').textContent = win ? (mac ? T('Bölüm ', 'Level ') : T('Bulmaca ', 'Puzzle ')) + L + T(' tamam', ' cleared') : G.resMsg;
   $('resS').textContent = win ? (L >= max ? (mac ? (w >= THEMES.length - 1 ? T('Bütün haritaları bitirdin!', 'You finished every map!') : T('Bu haritayı bitirdin! Sıradaki haritaya bak.', 'You finished this map! Check the next one.')) : T('Bütün bulmacaları bitirdin.', 'You finished every puzzle.')) : mac && stars < 3 ? T('Daha hızlı bitirirsen 3 yıldız alırsın.', 'Finish faster for 3 stars.') : T('Sıradaki seni bekliyor.', 'The next one is waiting.')) : m === 'bulmaca' ? T('İpucu: mor uyuyan bombalar patlama değince zincirleme patlar. Bomban sınırlı.', 'Hint: sleeping purple bombs go off when a blast touches them. Your bombs are limited.') : T('Canavarlara dokunma, kendi bombandan kaç ve süreye dikkat et.', 'Do not touch monsters, run from your own bombs and watch the clock.');
-  $('resGo').hidden = !win || L >= max; $('resRetry').textContent = win ? T('Tekrar oyna', 'Play again') : T('TEKRAR DENE', 'TRY AGAIN'); $('resRetry').className = win ? 'ghost' : 'big'; sheet('res', true);
+  $('resGo').hidden = !win || L >= max; $('resRetry').textContent = win ? T('Tekrar oyna', 'Play again') : T('TEKRAR DENE', 'TRY AGAIN'); $('resRetry').className = win ? 'ghost' : 'big'; sheet('res', true); lockResult('res');
 }
 let stageKey = '';
 function renderHome() {

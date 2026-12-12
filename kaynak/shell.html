@@ -259,6 +259,8 @@ html,body{position:fixed;inset:0;width:100%}img{-webkit-user-drag:none}
 /* v1.3.1: profile on 320 px phones: tabs ("Çerçeve") and the 5 stat boxes stay inside the sheet */
 #pfTabs button{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pfStats{grid-template-columns:repeat(5,minmax(0,1fr))}#pfStats b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:360px){#pfTabs button{font-size:12px;padding:8px 1px}#pfStats{gap:4px}#pfStats b{font-size:14px}#pfStats span{font-size:8.5px}.pfTop{gap:10px}}
+#res.lk button,#end.lk button{opacity:.55}#res button,#end button{transition:opacity .2s}
+@media (max-width:360px){#pfGrid .av{--s:38px!important}#pfStats{grid-template-columns:1fr 1fr 1fr 1.45fr 1fr}#pfStats b{font-size:13px}.chip:not(.wide) img{width:24px;height:24px}.chip:not(.wide){padding-right:3px;gap:3px}.chip:not(.wide) span{font-size:10px}#pChip{max-width:none;flex:1 1 0;padding-right:6px;gap:5px}#pChip b{font-size:11.5px}#pChip .av{--s:34px!important}.hbar .sp,#tuyBtn u{display:none}#tuyBtn{padding-right:12px}}
 </style>
 @@INTRO@@
 <canvas id="gl"></canvas>
