@@ -1,4 +1,4 @@
-# Flix Bomba (v1.3.1)
+# Flix Bomba (v1.3.2)
 
 **Satın alma düzeltmesi (2026-11-17):** ödeme ekranı açılır açılmaz kalıcı ürün veriliyordu, ödemeyi kapatsan bile kalıyordu. cordova-plugin-purchase ödeme ekranı açıkken geçici bir "virtual" işlem oluşturuyor ve `store.owned()` onu sahip olunmuş sayıyor. `native-bridge.js` artık sadece gerçek, onaylanmış ya da bitmiş işlemlere bakıyor (`realOwned`).
 3D bomba-labirent oyunu. Tek dosya: `index.html` (kaynaklar `kaynak/`). Önceki sürümler: `v14.html`, `v131.html`, `v12.html`, `v11.html`, `v1.html`. App Store görselleri ve ikon: `store/`. iOS paketi: `app/` (Capacitor, kök `index.html` ve `store/icon-1024.png` dosyalarını kullanır).
@@ -18,6 +18,8 @@ v1.3 (App Store sürüm numarasıyla eşitlendi, önceki iç numara 1.4.1): Tür
 
 v1.3.1 (QA düzeltmeleri, 2026-11-18): Online'da (yalnızca web) listeden kısa süre kaybolan oyuncu için 5 sn bekleme payı; oda sahibi maç başında sabitlenir, misafir hiçbir zaman raundu kendisi bitirmez; oda sahibi 5 sn'den uzun yoksa misafirler "Oda sahibi ayrıldı" notuyla oda lobisine döner. Macera ipucu "her haritada 25 bölüm" diyor (kullanılmayan `MAC_LEVELS = 20` kaldırıldı). Son haritanın 25. bölümünde "Bütün haritaları bitirdin!". Macerada kendi bombanla ölünce "KENDİ BOMBAN!" yazar. Uygulamada mağaza fiyatları gelene kadar "…" görünür (fiyatlar gelince mağaza kendini yeniler; web demosu etiketleri korur). `app/native/flix-privacy.js`: Gizlilik Seçenekleri yalnızca Ayarlar'daki Yasal Bilgiler satırının altına eklenir (ana ekrandaki küçük düğme sırasına değil), dil değişince etiketi de değişir. 320 piksel ekranda Skinler etiketi Hız çubuğunun üstüne binmiyor, Profil sekmeleri ve istatistik kutuları taşmıyor. Değişiklikler `patch13.py` ("v1.3.1" bölümü), `meta.js`, `ui13.js` ve `css13.css` içinde; çıktı `game.js`, `shell.html`, `index.html` yeniden üretildi.
 
+v1.3.2 (özgün ses): eski `music.js` başka bir projeden (kart yarışı) gelen müzikti, kaldırıldı. Yerine `kaynak/flix-ses.js` (motor: bütün sesleri telefonda hesaplar, ses dosyası yok) + `kaynak/ses14.js` (menü ve maç besteleri) geldi; efektler `game.js` içindeki `AUD`'da. Son saniyelerde müzik dolar, reklamda ve arka planda susar. Yama: `python3 kaynak/patch14.py`, sonra `python3 kaynak/build.py <çıktı>`.
+
 ## Derleme
 `kaynak/` içinde: `python3 patch12.py` (game_v11.js + meta.js + ui12.js -> game.js, shell_v11.html + css12.css + body12.html -> shell.html), sonra `python3 patch13.py` (game_v12.js + ui13.js -> game.js, shell_v12.html + css13.css -> shell.html; game_v12.js ve shell_v12.html patch12 çıktısının kopyasıdır), sonra `python3 build.py [çıktı.html]`. `build.py` tek başına tam sayfayı üretir (doctype, UTF-8, telefon viewport ayarı, gömülü `fonts.css`, gömülü `vendor_three.js`); sadece Python gerekir. iOS iş akışı da bunu çağırır. Uygulamaya ham `shell.html` ya da başlıksız bir sayfa koymayın: viewport ve charset eksik olunca arayüz 980 piksel genişlikte çizilir ve emojiler bozuk karakter olur. `vendor_three.js` = three 0.170 + RoundedBoxGeometry + RoomEnvironment, esbuild ile `--format=iife --global-name=__T3` olarak bir kez üretildi.
 
@@ -25,6 +27,6 @@ v1.3.1 (QA düzeltmeleri, 2026-11-18): Online'da (yalnızca web) listeden kısa 
 - `kaynak/world.js`: ada haritası, bloklar, bomba, patlama, güçler, canavarlar, kapı.
 - `kaynak/meta.js`: dil, profil, seviye, avatar, bilgisayar oyuncuları, eşleşme ekranı, reklam, mağaza, günlük ödül.
 - `kaynak/ui12.js`: arayüz ve düğmeler. `kaynak/game_v11.js`: oyun mantığı, botlar, online (`NET`). Test: `window.__fb`.
-- `kaynak/ui13.js`: haritalar ve yıldızlar, bölüm ekranı, skin ekranı, Nasıl Oynanır sayfaları. `kaynak/music.js`: müzik motoru.
+- `kaynak/ui13.js`: haritalar ve yıldızlar, bölüm ekranı, skin ekranı, Nasıl Oynanır sayfaları. `kaynak/flix-ses.js` + `kaynak/ses14.js`: müzik ve ses.
 - `kaynak/puzgen.js`: bulmaca üretici ve çözücü.
 - Izgara kuralları ve bot döngüsü MattSkala/html5-bombergirl (MIT) temel alınarak yeniden yazıldı. Müzik motoru: fecolinhares/super-kart-3djs (MIT).

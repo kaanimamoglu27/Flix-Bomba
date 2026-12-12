@@ -159,47 +159,35 @@ function applyLang() {
 }
 
 // ---------- audio ----------
+// FLIX SES: flix-ses.js (motor) + ses14.js (besteler)
 const AUD = {
-  ctx: null, out: null, mus: null, want: null,
-  init() {
-    if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {}); return; }
-    const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
-    const c = (this.ctx = new C()); this.out = c.createGain(); this.out.gain.value = 0.9;
-    const comp = c.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; this.out.connect(comp); comp.connect(c.destination);
-    const nb = c.createBuffer(1, c.sampleRate, c.sampleRate), nd = nb.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1; this.noiseB = nb;
-    if (this.want) this.music(this.want);
-  },
-  tone(f, d, o = {}) { const c = this.ctx, t = c.currentTime + (o.at || 0), os = c.createOscillator(), g = c.createGain(); os.type = o.type || 'sine'; os.frequency.setValueAtTime(f, t); if (o.to) os.frequency.exponentialRampToValueAtTime(o.to, t + d); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(o.vol || 0.3, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + d); os.connect(g); g.connect(this.out); os.start(t); os.stop(t + d + 0.05); },
-  noise(d, o = {}) { const c = this.ctx, t = c.currentTime + (o.at || 0), s = c.createBufferSource(), g = c.createGain(), f = c.createBiquadFilter(); s.buffer = this.noiseB; f.type = o.ft || 'lowpass'; f.frequency.setValueAtTime(o.fc || 1200, t); if (o.fto) f.frequency.exponentialRampToValueAtTime(o.fto, t + d); g.gain.setValueAtTime(o.vol || 0.4, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d); s.connect(f); f.connect(g); g.connect(this.out); s.start(t); s.stop(t + d + 0.05); },
+  ses: FlixSes({ songs: BOMBA_SONGS, home: 'menu', musicVol: 0.5, music: SV.music !== false, fx: ['dum', 'tek', 'blast', 'thud', 'kalimba', 'bell', 'wood', 'oh', 'steam', 'boing', 'swish', 'glass', 'acid', 'tick2', 'brass', 'crash', 'marimba'] }), want: null,
+  mus: { setIntensity(v) { AUD.ses.level(v >= 1 ? 1 : 0.5); } },
+  init() { this.ses.wrapAds(window.FlixAds); this.ses.setMusic(!!SV.music); this.ses.unlock(); if (!this.began) { this.began = true; this.music(this.want || 'menu'); } },
   play(n) {
-    if (!this.ctx || !SV.sound) return;
-    try {
-      if (n === 'place') { this.tone(520, 0.09, { to: 300, type: 'triangle', vol: 0.3 }); }
-      else if (n === 'boom') { this.noise(0.5, { fc: 2400, fto: 120, vol: 0.75 }); this.tone(130, 0.4, { to: 38, vol: 0.7 }); this.noise(0.12, { fc: 6000, ft: 'highpass', vol: 0.18 }); }
-      else if (n === 'pick') { this.tone(660, 0.08, { type: 'square', vol: 0.14 }); this.tone(990, 0.1, { type: 'square', vol: 0.14, at: 0.07 }); this.tone(1320, 0.16, { type: 'square', vol: 0.14, at: 0.14 }); }
-      else if (n === 'die') { this.tone(700, 0.5, { to: 90, type: 'sawtooth', vol: 0.22 }); this.noise(0.25, { fc: 900, vol: 0.2 }); }
-      else if (n === 'ui') { this.tone(740, 0.06, { type: 'triangle', vol: 0.2 }); }
-      else if (n === 'kick') { this.tone(220, 0.12, { to: 520, type: 'triangle', vol: 0.35 }); this.noise(0.06, { fc: 3000, vol: 0.2 }); }
-      else if (n === 'shield') { this.tone(440, 0.4, { to: 880, vol: 0.25 }); this.tone(660, 0.4, { to: 1320, vol: 0.15, at: 0.05 }); }
-      else if (n === 'dash') { this.noise(0.22, { fc: 500, fto: 5000, ft: 'bandpass', vol: 0.35 }); }
-      else if (n === 'freeze') { this.tone(1800, 0.5, { to: 500, type: 'triangle', vol: 0.2 }); this.noise(0.3, { fc: 7000, ft: 'highpass', vol: 0.15 }); }
-      else if (n === 'zap') { this.tone(1200, 0.12, { to: 200, type: 'sawtooth', vol: 0.2 }); }
-      else if (n === 'tick') { this.tone(880, 0.07, { type: 'square', vol: 0.12 }); }
-      else if (n === 'go') { this.tone(1175, 0.3, { type: 'square', vol: 0.16 }); }
-      else if (n === 'thud') { this.tone(110, 0.2, { to: 50, vol: 0.5 }); this.noise(0.1, { fc: 700, vol: 0.3 }); }
-      else if (n === 'win') { [523, 659, 784, 1047].forEach((f, i) => this.tone(f, 0.22, { type: 'square', vol: 0.15, at: i * 0.12 })); this.tone(1047, 0.5, { type: 'triangle', vol: 0.2, at: 0.48 }); }
-      else if (n === 'lose') { [392, 330, 262].forEach((f, i) => this.tone(f, 0.3, { type: 'triangle', vol: 0.2, at: i * 0.2 })); }
-    } catch (e) {}
+    if (!SV.sound) return; const s = this.ses, h = s.hit;
+    switch (n) {
+      case 'place': h('dum', 60, { v: 0.5, rate: 1.3 }); h('tick2', 60, { v: 0.3, t: 0.07 }); h('tock', 60, { v: 0.24, t: 0.17 }); break;
+      case 'boom': h('blast', 60, { v: 0.75, j: 0.16 }); h('crack', 60, { v: 0.22, rate: 0.8, j: 0.2, t: 0.03 }); s.duck(0.35, 0.45); break;
+      case 'pick': [0, 2, 4].forEach((d, i) => h('kalimba', s.deg(d, 1), { v: 0.34, t: i * 0.055, rv: 0.3 })); break;
+      case 'die': h('oh', 60, { v: 0.4, rate: 1.25, j: 0.1 }); h('steam', 60, { v: 0.3, t: 0.12 }); h('boing', 60, { v: 0.3, t: 0.1, bend: 0.5 }); break;
+      case 'ui': h('wood', 60, { v: 0.26 }); h('marimba', s.deg(1, 1), { v: 0.12 }); break;
+      case 'kick': h('boing', 60, { v: 0.45, j: 0.15 }); h('tek', 60, { v: 0.4 }); break;
+      case 'shield': h('bell', s.deg(0, 1), { v: 0.3, rv: 0.6 }); h('bell', s.deg(2, 1), { v: 0.28, t: 0.08, rv: 0.6 }); break;
+      case 'dash': h('swish', 60, { v: 0.5, rate: 1.2 }); break;
+      case 'freeze': [4, 3, 2, 1, 0].forEach((d, i) => h('glass', s.deg(d, 1), { v: 0.24, t: i * 0.05, rv: 0.6 })); break;
+      case 'zap': h('acid', s.deg(4, 1), { v: 0.4, bend: 0.4 }); h('tek', 60, { v: 0.3 }); break;
+      case 'tick': h('tick2', 60, { v: 0.5 }); h('tock', 60, { v: 0.35, t: 0.5 }); s.level(1); break;
+      case 'go': s.sig('brass', { v: 0.3, o: 0, gap: 0.07 }); h('crash', 60, { v: 0.15, t: 0.23 }); break;
+      case 'thud': h('thud', 60, { v: 0.6, j: 0.15 }); break;
+      case 'win': s.duck(1.4, 0.2); s.sig('brass', { v: 0.34, o: 0 }); s.sig('marimba', { v: 0.36, o: 12 }); h('crash', 60, { v: 0.2, t: 0.36 }); h('clap', 60, { v: 0.4, t: 0.36, rv: 0.3 }); break;
+      case 'lose': s.duck(1.2, 0.25); s.sig('brass', { v: 0.28, o: 0, gap: 0.16, flip: 1 }); break;
+    }
   },
-  music(kind) {
-    this.want = kind; if (!this.ctx) return;
-    if (this.mus) { try { this.mus.stop(); } catch (e) {} this.mus = null; }
-    if (!kind || !SV.music) return;
-    try { this.mus = new MusicEngine(this.ctx, { output: this.out, volume: kind === 'menu' ? 0.18 : 0.22, menu: kind === 'menu', track: ['Turbo Circuit', 'Rainbow Drift', 'Star Sprint', 'Neon Nights'][Math.floor(Math.random() * 4)], intensity: kind === 'menu' ? 0.45 : 0.75 }); this.mus.start(); } catch (e) {}
-  },
+  music(kind) { this.want = kind; if (!kind) { this.ses.setMusic(false); return; } this.ses.setMusic(!!SV.music); this.ses.play(kind === 'menu' ? 'menu' : 'game'); this.ses.level(0.45); },
 };
 addEventListener('pointerdown', () => AUD.init(), { passive: true }); addEventListener('keydown', () => AUD.init());
-document.addEventListener('visibilitychange', () => { if (!AUD.ctx) return; if (document.hidden) { AUD.ctx.suspend(); if (G.state === 'play') setPause(true); } else AUD.ctx.resume(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && G.state === 'play') setPause(true); }); // the engine stops the sound itself
 
 // ---------- renderer ----------
 const canvas = $('gl');
