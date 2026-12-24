@@ -12,7 +12,7 @@
   function first() {
     try { var L = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'tr']).map(function (x) { return String(x).slice(0, 2).toLowerCase(); });
       var C = window.FLIX_I18N_FIRST || {}, O = C.old && localStorage.getItem(C.old); if (O) return O; // a choice made in an older version
-      if ((C.saves || []).some(function (k) { return localStorage.getItem(k); })) return 'tr'; // an older player who never chose keeps Turkish
+      for (var j = 0, S = C.saves || []; j < S.length; j++) { var v = localStorage.getItem(S[j]); if (v) return /"lang":"en"/.test(v) ? 'en' : 'tr'; } // an older player keeps the language of the old save
       if (L.indexOf('tr') >= 0) return 'tr'; for (var i = 0; i < L.length; i++) if (LANGS.some(function (l) { return l[0] === L[i]; })) return L[i]; return C.fallback || 'tr'; } catch (e) {} return 'tr';
   }
   try { var s0 = localStorage.getItem(KEY); if (s0 && LANGS.some(function (l) { return l[0] === s0; })) lang = s0; else { lang = first(); localStorage.setItem(KEY, lang); } } catch (e) {}
