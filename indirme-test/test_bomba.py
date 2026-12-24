@@ -66,19 +66,19 @@ def results(b):
 def ads(b):
     # SV.played = 2: the next press on a result button is the one that brings an interstitial
     for sel, how in [('#resGo', 'level'), ('#resHome', 'level'), ('#again', 'arena'), ('#toHome', 'arena')]:
-        g = G(b, (390, 844), save(played=2), native={'prices': {}}); (g.macera(0, 3, True, 4) if how == 'level' else g.arena(3, 0)); x, y = g.at(sel)
-        for _ in range(3): g.p.touchscreen.tap(x, y); g.w(60)
+        g = G(b, (390, 844), save(played=2), native={'prices': {}}); (g.macera(0, 3, True, 4) if how == 'level' else g.arena(3, 0)); x, y = g.at(sel); g.ev("()=>{__still=true}"); g.w(300)
+        lk = g.ev("(async()=>{const S=__fb.SV.played,id='%s'.slice(1),box=id.startsWith('res')?'res':'end',e=document.getElementById(id);__fb.relock(box);for(let i=0;i<5;i++){e.click();await new Promise(r=>setTimeout(r,120));}return [S,__fb.SV.played]})()" % sel) if g.ev("()=>!!__fb.relock") else [0, 0]; ok(lk[0] == lk[1], sel + ': presses during the first second are ignored'); g.w(700)
         ok(not g.ev("()=>document.querySelector('#flixAdGate')||__log.some(x=>x[0]==='ad')"), sel + ': mashing as the result appears does nothing'); g.w(5000); ok(not g.ev("()=>__log.some(x=>x[0]==='ad')"), sel + ': no interstitial by itself in 5 s')
-        g.p.touchscreen.tap(x, y); g.w(70); g.p.touchscreen.tap(x, y); g.w(250); g.shot('reklam-perdesi-' + sel[1:]); g.w(2200); L = g.ev("()=>__log"); ok(sum(k == 'ad' for k, *_ in L) == 1, sel + ' double tap: one interstitial after the cover'); ok(g.ev("()=>__adTaps") == 0, sel + ' double tap: no tap landed on the ad'); g.w(2500)
+        g.p.touchscreen.tap(x, y); g.w(70); g.p.touchscreen.tap(x, y); g.w(250); g.shot('reklam-perdesi-' + sel[1:]); g.w(2200); L = g.ev("()=>__log"); ok(sum(k == 'ad' for k, *_ in L) == 1, sel + ' double tap: one interstitial after the cover'); ok(g.ev("()=>__adTaps") == 0, sel + ' double tap: no tap landed on the ad'); g.ev("()=>{__still=false}"); g.w(4000)
         st = g.ev("()=>[__fb.G.state,__fb.MM.on,__fb.G.opt.level]"); ok({'#resGo': st[2] == 4 and st[0] in ('intro', 'play'), '#resHome': st[0] == 'menu', '#again': st[1] or st[0] != 'matchEnd', '#toHome': st[0] == 'menu'}[sel], sel + ' then goes on: %s' % st); g.close('ads ' + sel)
-    g = G(b, (390, 844), save(played=2), native={'prices': {}}); g.macera(0, 3, True, 4); g.w(1300); x, y = g.at('#resGo')
+    g = G(b, (390, 844), save(played=2), native={'prices': {}}); g.macera(0, 3, True, 4); g.w(1300); x, y = g.at('#resGo'); g.ev("()=>{__still=true}"); g.w(400)
     for _ in range(45): g.p.touchscreen.tap(x, y); g.w(60)
     g.w(300); ok(g.ev("()=>__adTaps") == 0 and not g.ev("()=>__log.some(x=>x[0]==='ad')"), 'tapping without a pause: the ad is skipped, nothing is clicked'); g.close('ads mash')
     g = G(b, (390, 844), save(played=0), native={'prices': {}}); g.macera(0, 3, True, 4); g.w(1200); g.tap('#resAd'); g.w(400); ok(g.ev("()=>__log.some(x=>x[0]==='ad'&&x[1]==='rewarded')"), 'rewarded ad only from its own button'); g.w(2500); t0 = g.ev("()=>__fb.SV.played=2"); x, y = g.at('#resGo'); g.p.touchscreen.tap(x, y); g.w(3500); ok(g.ev("()=>__log.filter(x=>x[0]==='ad').length") == 1, 'no interstitial right after a rewarded ad'); g.close('rewarded')
 def native(b):
     PR = {'bomba_tuy_1000': ['₺34,99', 34990000], 'bomba_tuy_3500': ['₺99,99', 99990000], 'bomba_tuy_7000': ['₺179,99', 179990000], 'bomba_tuy_16000': ['₺349,99', 349990000], 'bomba_noads': ['₺99,99', 99990000]}
     for share, want in (('ok', None), ('cancel', None), ('fail', 'gönderilemedi')):
-        g = G(b, (390, 844), save(), native={'prices': PR, 'share': share}); g.macera(0, 7, True, 5); g.w(1200); g.tap('#resKart'); g.w(1200); s = g.ev("()=>[__file&&[__file.path,__file.directory,__file.data.slice(0,8)],__sent[0]]"); ok(s[0] and s[0][0] == 'flix-bomba.png' and s[0][2] == 'iVBORw0K' and s[1]['files'] == ['file:///cache/flix-bomba.png'] and 'indir/bomba/' in s[1]['text'], 'native share sheet (%s): %s' % (share, s[1]['text']))
+        g = G(b, (390, 844), save(), native={'prices': PR, 'share': share}); g.macera(0, 7, True, 5); g.w(1200); g.tap('#resKart'); g.p.wait_for_function('__sent.length'); g.w(500); s = g.ev("()=>[__file&&[__file.path,__file.directory,__file.data.slice(0,8)],__sent[0]]"); ok(s[0] and s[0][0] == 'flix-bomba.png' and s[0][2] == 'iVBORw0K' and s[1]['files'] == ['file:///cache/flix-bomba.png'] and 'indir/bomba/' in s[1]['text'], 'native share sheet (%s): %s' % (share, s[1]['text']))
         t = g.ev("()=>{const e=document.getElementById('toast');return e.classList.contains('show')?e.textContent:''}"); ok((want in t) if want else t == '', share + ' -> message %r' % t); ok(not g.ev("()=>__log.some(x=>x[0]==='ad')"), 'sharing opens no ad'); g.shot('paylas-' + share); g.close('share ' + share)
     for lang in ('tr', 'en'):
         for size, tag in (((320, 568), 'kucuk'), ((430, 932), 'buyuk')):
