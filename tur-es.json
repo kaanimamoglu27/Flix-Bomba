@@ -1,0 +1,843 @@
+{
+ "tr": {
+  "es | aléjate": [
+   "11-nasil-se",
+   "11-nasil-max"
+  ],
+  "es | Patea una bomba y se desliza hasta chocar con un muro. Al caminar contra ella también la empuja.": [
+   "11-nasil4-se",
+   "11-nasil4-max"
+  ],
+  "es | 🎬 Ve un anuncio y duplica las plumas": [
+   "21-sonuc-se",
+   "22-mac-sonu-se",
+   "21-sonuc-max",
+   "22-mac-sonu-max"
+  ]
+ },
+ "cut": {
+  "es | genis 4: 🎁": [
+   "01-acilis-se",
+   "02-odul-se",
+   "03-ana-se",
+   "04-modlar-se",
+   "05-bolumler-se",
+   "06-hedef-se",
+   "10-ayar-se",
+   "11-nasil-se",
+   "11-nasil2-se",
+   "11-nasil3-se",
+   "11-nasil4-se",
+   "12-magaza-se",
+   "13-kostum-se",
+   "14-profil-se",
+   "15-gunluk-se",
+   "16-arena-se",
+   "01-acilis-max",
+   "02-odul-max",
+   "03-ana-max",
+   "04-modlar-max",
+   "05-bolumler-max",
+   "06-hedef-max",
+   "10-ayar-max",
+   "11-nasil-max",
+   "11-nasil2-max",
+   "11-nasil3-max",
+   "11-nasil4-max",
+   "12-magaza-max",
+   "13-kostum-max",
+   "14-profil-max",
+   "15-gunluk-max",
+   "16-arena-max"
+  ],
+  "es | genis 158: JUGAR": [
+   "11-nasil2-se"
+  ],
+  "es | genis 169: JUGAR": [
+   "11-nasil3-se"
+  ],
+  "es | genis 170: JUGAR": [
+   "11-nasil4-se"
+  ],
+  "es | genis 68: JUGAR": [
+   "13-kostum-se"
+  ],
+  "es | genis 81: JUGAR": [
+   "15-gunluk-se"
+  ],
+  "es | genis 239: JUGAR": [
+   "05-bolumler-max"
+  ],
+  "es | genis 154: JUGAR": [
+   "10-ayar-max",
+   "11-nasil4-max"
+  ],
+  "es | genis 219: JUGAR": [
+   "14-profil-max"
+  ],
+  "es | genis 227: JUGAR": [
+   "16-arena-max"
+  ]
+ },
+ "miss": {
+  "MAX": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "Flix": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "FLIX TOYS": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "presents": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "Player3038": [
+   "es"
+  ],
+  "Nivel 1": [
+   "es",
+   "es"
+  ],
+  "FLIX": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "B": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "O": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "M": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "A": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "🎨 Aspectos": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "Velocidad": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "Bombas": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "Alcance": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "Kick": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "Flick": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "JUGAR": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "Pausa": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "II": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "BOMBA": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "Sí": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "⭐ 0 · 5 mapas, 125 niveles. Vuela monstruos, encuentra la puerta, sal.": [
+   "es",
+   "es"
+  ],
+  "⚔ Arena": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "Puzle 1 / 12 · resuelve con bombas limitadas": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "🌐 Online": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "Online": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "Día 1": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "Día 2": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "Día 3": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "Día 4": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "Día 5": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "Día 6": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "Día 7": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "COGER · 50 🪶": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "Vuelve cada día y el premio crecerá. Si faltas un día, la racha empieza de nuevo.": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "Aventura": [
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "Isla de Hierba": [
+   "es",
+   "es"
+  ],
+  "Reglas estándar": [
+   "es",
+   "es"
+  ],
+  "Aventura: ¿qué tengo que hacer?": [
+   "es",
+   "es"
+  ],
+  "👾 Haz estallar a los monstruos. Si tocas uno, pierdes.": [
+   "es",
+   "es"
+  ],
+  "🧱 Rompe los ladrillos. Bajo uno hay una puerta secreta.": [
+   "es",
+   "es"
+  ],
+  "🚪 Cuando no queden monstruos, la puerta se abre. Entra para terminar el nivel.": [
+   "es",
+   "es"
+  ],
+  "⏱ Termina antes de que acabe el tiempo. Cada mapa tiene 25 niveles cada vez más difíciles.": [
+   "es",
+   "es"
+  ],
+  "Kaptan": [
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "Nivel 6": [
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "⭐ 21 · 5 mapas, 125 niveles. Vuela monstruos, encuentra la puerta, sal.": [
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "La idea": [
+   "es",
+   "es"
+  ],
+  "aléjate": [
+   "es",
+   "es"
+  ],
+  ". Explota a los 2,5 segundos.": [
+   "es",
+   "es"
+  ],
+  "La explosión se extiende en forma de": [
+   "es",
+   "es"
+  ],
+  "más (+)": [
+   "es",
+   "es"
+  ],
+  ". Dobla una esquina y estarás a salvo.": [
+   "es",
+   "es"
+  ],
+  "Los": [
+   "es",
+   "es"
+  ],
+  "ladrillos": [
+   "es",
+   "es"
+  ],
+  "verdes": [
+   "es",
+   "es"
+  ],
+  "se rompen": [
+   "es",
+   "es"
+  ],
+  ", las": [
+   "es",
+   "es"
+  ],
+  "piedras": [
+   "es",
+   "es"
+  ],
+  "grises": [
+   "es",
+   "es"
+  ],
+  "nunca": [
+   "es",
+   "es"
+  ],
+  "Atrás": [
+   "es",
+   "es"
+  ],
+  "SIGUIENTE": [
+   "es",
+   "es"
+  ],
+  "Controles": [
+   "es",
+   "es"
+  ],
+  "Arrastra": [
+   "es",
+   "es"
+  ],
+  "el dedo a la izquierda: el personaje camina hacia allí.": [
+   "es",
+   "es"
+  ],
+  "Poder especial": [
+   "es",
+   "es"
+  ],
+  ": distinto en cada personaje. Se pone verde cuando está listo.": [
+   "es",
+   "es"
+  ],
+  "Teclado: flechas, espacio, Mayús.": [
+   "es",
+   "es"
+  ],
+  "Potenciadores": [
+   "es",
+   "es"
+  ],
+  "Salen de los ladrillos rotos. Pasa por encima para cogerlos.": [
+   "es",
+   "es"
+  ],
+  "Explosión más larga": [
+   "es",
+   "es"
+  ],
+  "Patada: empuja bombas": [
+   "es",
+   "es"
+  ],
+  "Perforante: atraviesa ladrillos": [
+   "es",
+   "es"
+  ],
+  "Chaleco: para 1 explosión": [
+   "es",
+   "es"
+  ],
+  "Alcance total": [
+   "es",
+   "es"
+  ],
+  "Maldición: ¡evítala!": [
+   "es",
+   "es"
+  ],
+  "Personajes": [
+   "es",
+   "es"
+  ],
+  "Los aspectos solo cambian el look, nunca el poder.": [
+   "es",
+   "es"
+  ],
+  "Ver anuncio · quedan hoy 5": [
+   "es",
+   "es"
+  ],
+  "VER": [
+   "es",
+   "es"
+  ],
+  "1000 plumas": [
+   "es",
+   "es"
+  ],
+  "Bolsa pequeña": [
+   "es",
+   "es"
+  ],
+  "3500 plumas": [
+   "es",
+   "es"
+  ],
+  "Bolsa llena": [
+   "es",
+   "es"
+  ],
+  "7000 plumas": [
+   "es",
+   "es"
+  ],
+  "Cofre": [
+   "es",
+   "es"
+  ],
+  "16.000 plumas": [
+   "es",
+   "es"
+  ],
+  "Mejor precio": [
+   "es",
+   "es"
+  ],
+  "Tesoro": [
+   "es",
+   "es"
+  ],
+  "Quitar anuncios": [
+   "es",
+   "es"
+  ],
+  "Sin anuncios entre partidas": [
+   "es",
+   "es"
+  ],
+  "Clásico": [
+   "es",
+   "es"
+  ],
+  "Común": [
+   "es",
+   "es"
+  ],
+  "Solo aspecto. No da poder.": [
+   "es",
+   "es"
+  ],
+  "✓ Clásico": [
+   "es",
+   "es"
+  ],
+  "EQUIPADO": [
+   "es",
+   "es"
+  ],
+  "100 / 280 XP": [
+   "es",
+   "es"
+  ],
+  "Partidas": [
+   "es",
+   "es"
+  ],
+  "Victorias": [
+   "es",
+   "es"
+  ],
+  "% de victorias": [
+   "es",
+   "es"
+  ],
+  "Puzle": [
+   "es",
+   "es"
+  ],
+  "Cara": [
+   "es",
+   "es"
+  ],
+  "Fondo": [
+   "es",
+   "es"
+  ],
+  "Marco": [
+   "es",
+   "es"
+  ],
+  "Insignia": [
+   "es",
+   "es"
+  ],
+  "Buscando rivales.": [
+   "es",
+   "es"
+  ],
+  "🌿 Isla de Hierba · 7/25": [
+   "es",
+   "es"
+  ],
+  "👾 3 monstruos restantes: vuélalos": [
+   "es",
+   "es"
+  ],
+  "NIVEL 7": [
+   "es",
+   "es"
+  ],
+  "Vuela a los monstruos, encuentra la puerta": [
+   "es",
+   "es"
+  ],
+  "¡YA!": [
+   "es",
+   "es"
+  ],
+  "¡NIVEL SUPERADO!": [
+   "es",
+   "es"
+  ],
+  "+10 🪶 · +8 XP": [
+   "es",
+   "es"
+  ],
+  "🎬 Ve un anuncio y duplica las plumas": [
+   "es",
+   "es"
+  ],
+  "Nivel 7 superado": [
+   "es",
+   "es"
+  ],
+  "El siguiente te espera.": [
+   "es",
+   "es"
+  ],
+  "Jugar otra vez": [
+   "es",
+   "es"
+  ],
+  "💥 Reta a un amigo": [
+   "es",
+   "es"
+  ],
+  "Isla de Hierba · Nivel 7": [
+   "es",
+   "es"
+  ],
+  "MI TIEMPO": [
+   "es",
+   "es"
+  ],
+  "¡Superé este nivel!": [
+   "es",
+   "es"
+  ],
+  "¿Lo terminas más rápido?": [
+   "es",
+   "es"
+  ],
+  "FLIX Bomba · Juega gratis · flixgamestudios.com": [
+   "es",
+   "es"
+  ],
+  "FLIX Bomba, Isla de Hierba · Nivel 7. Mi tiempo: 0:06. ¿Lo terminas más rápido?": [
+   "es",
+   "es"
+  ],
+  "TÚ": [
+   "es",
+   "es"
+  ],
+  "Ozan": [
+   "es"
+  ],
+  "yusufefe": [
+   "es"
+  ],
+  "Defne": [
+   "es"
+  ],
+  "RONDA 1": [
+   "es",
+   "es"
+  ],
+  "🌿 Isla de Hierba": [
+   "es",
+   "es"
+  ],
+  "¡LA RONDA ES TUYA!": [
+   "es",
+   "es"
+  ],
+  "Ronda 1": [
+   "es",
+   "es"
+  ],
+  "RONDA 2": [
+   "es",
+   "es"
+  ],
+  "Ronda 2": [
+   "es",
+   "es"
+  ],
+  "RONDA 3": [
+   "es",
+   "es"
+  ],
+  "Ronda 3": [
+   "es",
+   "es"
+  ],
+  "Arena ·": [
+   "es",
+   "es"
+  ],
+  "+80 🪶 · +60 XP": [
+   "es",
+   "es"
+  ],
+  "¡ERES EL CAMPEÓN!": [
+   "es",
+   "es"
+  ],
+  "Victorias totales: 1": [
+   "es",
+   "es"
+  ],
+  "Kaptan (tú)": [
+   "es",
+   "es"
+  ],
+  "Nv 6": [
+   "es",
+   "es"
+  ],
+  "Nv 4": [
+   "es"
+  ],
+  "NUEVA PARTIDA": [
+   "es",
+   "es"
+  ],
+  "Arena · Isla de Hierba": [
+   "es",
+   "es"
+  ],
+  "CAMPEÓN": [
+   "es",
+   "es"
+  ],
+  "¡El último en pie en la arena!": [
+   "es",
+   "es"
+  ],
+  "¿Cuántas rondas ganas tú?": [
+   "es",
+   "es"
+  ],
+  "FLIX Bomba, Isla de Hierba 3 - 0. ¡El último en pie en la arena! ¿Cuántas rondas ganas tú?": [
+   "es",
+   "es"
+  ],
+  "Player3329": [
+   "es"
+  ],
+  "Irmak": [
+   "es"
+  ],
+  "Mateo": [
+   "es"
+  ],
+  "Berkay": [
+   "es"
+  ],
+  "Nv 7": [
+   "es"
+  ]
+ },
+ "err": {},
+ "adim": [
+  "ok ilk es se",
+  "ok ekranlar es se",
+  "ok sonuc es se",
+  "ok ilk es max",
+  "ok ekranlar es max",
+  "ok sonuc es max"
+ ]
+}

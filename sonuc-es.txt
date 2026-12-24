@@ -1,0 +1,184 @@
+dil es ['tr', 'es', 'tr']
+ok ilk es se
+ok ekranlar es se
+   metin es bolum | FLIX Bomba, Isla de Hierba · Nivel 7. Mi tiempo: 0:06. ¿Lo terminas más rápido?
+   metin es arena | FLIX Bomba, Isla de Hierba 3 - 0. ¡El último en pie en la arena! ¿Cuántas rondas ganas tú?
+ok sonuc es se
+dil es ['tr', 'es', 'tr']
+ok ilk es max
+ok ekranlar es max
+   metin es bolum | FLIX Bomba, Isla de Hierba · Nivel 7. Mi tiempo: 0:06. ¿Lo terminas más rápido?
+   metin es arena | FLIX Bomba, Isla de Hierba 3 - 0. ¡El último en pie en la arena! ¿Cuántas rondas ganas tú?
+ok sonuc es max
+== err 0
+== tr 3
+   es | aléjate ['11-nasil-se', '11-nasil-max']
+   es | Patea una bomba y se desliza hasta chocar con un muro. Al caminar contra ella también la empuja. ['11-nasil4-se', '11-nasil4-max']
+   es | 🎬 Ve un anuncio y duplica las plumas ['21-sonuc-se', '22-mac-sonu-se', '21-sonuc-max', '22-mac-sonu-max']
+== cut 10
+   es | genis 4: 🎁 ['01-acilis-se', '02-odul-se', '03-ana-se', '04-modlar-se', '05-bolumler-se', '06-hedef-se', '10-ayar-se', '11-nasil-se', '11-nasil2-se', '11-nasil3-se', '11-nasil4-se', '12-magaza-se', '13-kostum-se', '14-profil-se', '15-gunluk-se', '16-arena-se', '01-acilis-max', '02-odul-max', '03-ana-max', '04-modlar-max', '05-bolumler-max', '06-hedef-max', '10-ayar-max', '11-nasil-max', '11-nasil2-max', '11-nasil3-max', '11-nasil4-max', '12-magaza-max', '13-kostum-max', '14-profil-max', '15-gunluk-max', '16-arena-max']
+   es | genis 158: JUGAR ['11-nasil2-se']
+   es | genis 169: JUGAR ['11-nasil3-se']
+   es | genis 170: JUGAR ['11-nasil4-se']
+   es | genis 68: JUGAR ['13-kostum-se']
+   es | genis 81: JUGAR ['15-gunluk-se']
+   es | genis 239: JUGAR ['05-bolumler-max']
+   es | genis 154: JUGAR ['10-ayar-max', '11-nasil4-max']
+   es | genis 219: JUGAR ['14-profil-max']
+   es | genis 227: JUGAR ['16-arena-max']
+== miss 155
+   MAX es
+   Flix es
+   FLIX TOYS es
+   presents es
+   Player3038 es
+   Nivel 1 es
+   FLIX es
+   B es
+   O es
+   M es
+   A es
+   🎨 Aspectos es
+   Velocidad es
+   Bombas es
+   Alcance es
+   Kick es
+   Flick es
+   JUGAR es
+   Pausa es
+   II es
+   BOMBA es
+   Sí es
+   ⭐ 0 · 5 mapas, 125 niveles. Vuela monstruos, encuentra la puerta, sal. es
+   ⚔ Arena es
+   Puzle 1 / 12 · resuelve con bombas limitadas es
+   🌐 Online es
+   Online es
+   Día 1 es
+   Día 2 es
+   Día 3 es
+   Día 4 es
+   Día 5 es
+   Día 6 es
+   Día 7 es
+   COGER · 50 🪶 es
+   Vuelve cada día y el premio crecerá. Si faltas un día, la racha empieza de nuevo. es
+   Aventura es
+   Isla de Hierba es
+   Reglas estándar es
+   Aventura: ¿qué tengo que hacer? es
+   👾 Haz estallar a los monstruos. Si tocas uno, pierdes. es
+   🧱 Rompe los ladrillos. Bajo uno hay una puerta secreta. es
+   🚪 Cuando no queden monstruos, la puerta se abre. Entra para terminar el nivel. es
+   ⏱ Termina antes de que acabe el tiempo. Cada mapa tiene 25 niveles cada vez más difíciles. es
+   Kaptan es
+   Nivel 6 es
+   ⭐ 21 · 5 mapas, 125 niveles. Vuela monstruos, encuentra la puerta, sal. es
+   La idea es
+   aléjate es
+   . Explota a los 2,5 segundos. es
+   La explosión se extiende en forma de es
+   más (+) es
+   . Dobla una esquina y estarás a salvo. es
+   Los es
+   ladrillos es
+   verdes es
+   se rompen es
+   , las es
+   piedras es
+   grises es
+   nunca es
+   Atrás es
+   SIGUIENTE es
+   Controles es
+   Arrastra es
+   el dedo a la izquierda: el personaje camina hacia allí. es
+   Poder especial es
+   : distinto en cada personaje. Se pone verde cuando está listo. es
+   Teclado: flechas, espacio, Mayús. es
+   Potenciadores es
+   Salen de los ladrillos rotos. Pasa por encima para cogerlos. es
+   Explosión más larga es
+   Patada: empuja bombas es
+   Perforante: atraviesa ladrillos es
+   Chaleco: para 1 explosión es
+   Alcance total es
+   Maldición: ¡evítala! es
+   Personajes es
+   Los aspectos solo cambian el look, nunca el poder. es
+   Ver anuncio · quedan hoy 5 es
+   VER es
+   1000 plumas es
+   Bolsa pequeña es
+   3500 plumas es
+   Bolsa llena es
+   7000 plumas es
+   Cofre es
+   16.000 plumas es
+   Mejor precio es
+   Tesoro es
+   Quitar anuncios es
+   Sin anuncios entre partidas es
+   Clásico es
+   Común es
+   Solo aspecto. No da poder. es
+   ✓ Clásico es
+   EQUIPADO es
+   100 / 280 XP es
+   Partidas es
+   Victorias es
+   % de victorias es
+   Puzle es
+   Cara es
+   Fondo es
+   Marco es
+   Insignia es
+   Buscando rivales. es
+   🌿 Isla de Hierba · 7/25 es
+   👾 3 monstruos restantes: vuélalos es
+   NIVEL 7 es
+   Vuela a los monstruos, encuentra la puerta es
+   ¡YA! es
+   ¡NIVEL SUPERADO! es
+   +10 🪶 · +8 XP es
+   🎬 Ve un anuncio y duplica las plumas es
+   Nivel 7 superado es
+   El siguiente te espera. es
+   Jugar otra vez es
+   💥 Reta a un amigo es
+   Isla de Hierba · Nivel 7 es
+   MI TIEMPO es
+   ¡Superé este nivel! es
+   ¿Lo terminas más rápido? es
+   FLIX Bomba · Juega gratis · flixgamestudios.com es
+   FLIX Bomba, Isla de Hierba · Nivel 7. Mi tiempo: 0:06. ¿Lo terminas más rápido? es
+   TÚ es
+   Ozan es
+   yusufefe es
+   Defne es
+   RONDA 1 es
+   🌿 Isla de Hierba es
+   ¡LA RONDA ES TUYA! es
+   Ronda 1 es
+   RONDA 2 es
+   Ronda 2 es
+   RONDA 3 es
+   Ronda 3 es
+   Arena · es
+   +80 🪶 · +60 XP es
+   ¡ERES EL CAMPEÓN! es
+   Victorias totales: 1 es
+   Kaptan (tú) es
+   Nv 6 es
+   Nv 4 es
+   NUEVA PARTIDA es
+   Arena · Isla de Hierba es
+   CAMPEÓN es
+   ¡El último en pie en la arena! es
+   ¿Cuántas rondas ganas tú? es
+   FLIX Bomba, Isla de Hierba 3 - 0. ¡El último en pie en la arena! ¿Cuántas rondas ganas tú? es
+   Player3329 es
+   Irmak es
+   Mateo es
+   Berkay es
+   Nv 7 es

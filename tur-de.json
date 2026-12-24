@@ -1,0 +1,872 @@
+{
+ "tr": {},
+ "cut": {
+  "de | genis 4: 🎁": [
+   "01-acilis-se",
+   "02-odul-se",
+   "03-ana-se",
+   "04-modlar-se",
+   "05-bolumler-se",
+   "06-hedef-se",
+   "10-ayar-se",
+   "11-nasil-se",
+   "11-nasil2-se",
+   "11-nasil3-se",
+   "11-nasil4-se",
+   "12-magaza-se",
+   "13-kostum-se",
+   "14-profil-se",
+   "15-gunluk-se",
+   "16-arena-se",
+   "01-acilis-max",
+   "02-odul-max",
+   "03-ana-max",
+   "04-modlar-max",
+   "05-bolumler-max",
+   "06-hedef-max",
+   "10-ayar-max",
+   "11-nasil-max",
+   "11-nasil2-max",
+   "11-nasil3-max",
+   "11-nasil4-max",
+   "12-magaza-max",
+   "13-kostum-max",
+   "14-profil-max",
+   "15-gunluk-max",
+   "16-arena-max"
+  ],
+  "de | genis 171: SPIELEN": [
+   "03-ana-se",
+   "05-bolumler-se"
+  ],
+  "de | genis 167: SPIELEN": [
+   "06-hedef-se"
+  ],
+  "de | genis 104: SPIELEN": [
+   "10-ayar-se"
+  ],
+  "de | genis 133: SPIELEN": [
+   "11-nasil3-se"
+  ],
+  "de | genis 160: SPIELEN": [
+   "13-kostum-se"
+  ],
+  "de | genis 154: SPIELEN": [
+   "14-profil-se"
+  ],
+  "de | genis 14: Hintergrund": [
+   "14-profil-se"
+  ],
+  "de | genis 62: SPIELEN": [
+   "15-gunluk-se"
+  ],
+  "de | genis 170: SPIELEN": [
+   "16-arena-se"
+  ],
+  "de | genis 197: SPIELEN": [
+   "03-ana-max"
+  ],
+  "de | genis 206: SPIELEN": [
+   "11-nasil-max"
+  ],
+  "de | genis 55: SPIELEN": [
+   "12-magaza-max"
+  ],
+  "de | genis 43: SPIELEN": [
+   "15-gunluk-max"
+  ]
+ },
+ "miss": {
+  "MAX": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Flix": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "FLIX TOYS": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "presents": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Profil": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Player4547": [
+   "de"
+  ],
+  "Level 1": [
+   "de",
+   "de"
+  ],
+  "FLIX": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "B": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "O": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "M": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "A": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "🎨 Skins": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Tempo": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Bomben": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Reichweite": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Kick": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Flick": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "SPIELEN": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Pause": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "II": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "BOMBA": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Menü": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "An": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "⭐ 0 · 5 Karten, 125 Level. Monster sprengen, Tür finden, raus.": [
+   "de",
+   "de"
+  ],
+  "⚔ Arena": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Rätsel 1 / 12 · mit wenigen Bomben lösen": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "🌐 Online": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Online": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Tag 1": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Tag 2": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Tag 3": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Tag 4": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Tag 5": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Tag 6": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Tag 7": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "HOLEN · 50 🪶": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Komm jeden Tag wieder, dann wird die Belohnung größer. Verpasst du einen Tag, beginnt die Serie neu.": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Abenteuer": [
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Grasinsel": [
+   "de",
+   "de"
+  ],
+  "Standardregeln": [
+   "de",
+   "de"
+  ],
+  "Abenteuer: Was muss ich tun?": [
+   "de",
+   "de"
+  ],
+  "👾 Spreng die Monster mit Bomben. Berührst du eins, bist du raus.": [
+   "de",
+   "de"
+  ],
+  "🧱 Zerbrich die Ziegel. Unter einem ist eine geheime Tür.": [
+   "de",
+   "de"
+  ],
+  "🚪 Sind alle Monster weg, öffnet sich die Tür. Geh hinein, um das Level zu beenden.": [
+   "de",
+   "de"
+  ],
+  "⏱ Sei schneller als die Uhr. Jede Karte hat 25 Level, die immer schwerer werden.": [
+   "de",
+   "de"
+  ],
+  "Kaptan": [
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Level 6": [
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "⭐ 21 · 5 Karten, 125 Level. Monster sprengen, Tür finden, raus.": [
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "So geht's": [
+   "de",
+   "de"
+  ],
+  "Leg eine Bombe und": [
+   "de",
+   "de"
+  ],
+  "lauf weg": [
+   "de",
+   "de"
+  ],
+  ". Sie explodiert nach 2,5 Sekunden.": [
+   "de",
+   "de"
+  ],
+  "Die Explosion breitet sich als": [
+   "de",
+   "de"
+  ],
+  "Plus (+)": [
+   "de",
+   "de"
+  ],
+  "aus. Bieg um die Ecke, dann bist du sicher.": [
+   "de",
+   "de"
+  ],
+  "Ziegel": [
+   "de",
+   "de"
+  ],
+  "mit grüner Oberseite": [
+   "de",
+   "de"
+  ],
+  "zerbrechen": [
+   "de",
+   "de"
+  ],
+  ", graue": [
+   "de",
+   "de"
+  ],
+  "Steine nie": [
+   "de",
+   "de"
+  ],
+  "Deine eigene Bombe trifft auch dich!": [
+   "de",
+   "de"
+  ],
+  "Zurück": [
+   "de",
+   "de"
+  ],
+  "WEITER": [
+   "de",
+   "de"
+  ],
+  "Steuerung": [
+   "de",
+   "de"
+  ],
+  "Zieh": [
+   "de",
+   "de"
+  ],
+  "deinen Finger links auf dem Bildschirm: Die Figur läuft in diese Richtung.": [
+   "de",
+   "de"
+  ],
+  "BOMBE": [
+   "de",
+   "de"
+  ],
+  ": legt eine Bombe auf dein Feld.": [
+   "de",
+   "de"
+  ],
+  "Spezialkraft": [
+   "de",
+   "de"
+  ],
+  ": bei jedem Charakter anders. Leuchtet grün, wenn bereit.": [
+   "de",
+   "de"
+  ],
+  "Tastatur: Pfeile, Leertaste, Shift.": [
+   "de",
+   "de"
+  ],
+  "Power-ups": [
+   "de",
+   "de"
+  ],
+  "Sie springen aus zerbrochenen Ziegeln. Lauf drüber, um sie einzusammeln.": [
+   "de",
+   "de"
+  ],
+  "Extrabombe": [
+   "de",
+   "de"
+  ],
+  "Längere Explosion": [
+   "de",
+   "de"
+  ],
+  "Tritt: Bomben schieben": [
+   "de",
+   "de"
+  ],
+  "Durchschlag: geht durch Ziegel": [
+   "de",
+   "de"
+  ],
+  "Weste: schützt vor 1 Explosion": [
+   "de",
+   "de"
+  ],
+  "Volle Reichweite": [
+   "de",
+   "de"
+  ],
+  "Fluch: Finger weg!": [
+   "de",
+   "de"
+  ],
+  "Charaktere": [
+   "de",
+   "de"
+  ],
+  "Skins ändern nur das Aussehen, nie die Stärke.": [
+   "de",
+   "de"
+  ],
+  "Werbung ansehen · heute übrig 5": [
+   "de",
+   "de"
+  ],
+  "ANSEHEN": [
+   "de",
+   "de"
+  ],
+  "1.000 Federn": [
+   "de",
+   "de"
+  ],
+  "Kleiner Beutel": [
+   "de",
+   "de"
+  ],
+  "3.500 Federn": [
+   "de",
+   "de"
+  ],
+  "Voller Beutel": [
+   "de",
+   "de"
+  ],
+  "7.000 Federn": [
+   "de",
+   "de"
+  ],
+  "Truhe": [
+   "de",
+   "de"
+  ],
+  "16.000 Federn": [
+   "de",
+   "de"
+  ],
+  "Bester Preis": [
+   "de",
+   "de"
+  ],
+  "Schatz": [
+   "de",
+   "de"
+  ],
+  "Werbung entfernen": [
+   "de",
+   "de"
+  ],
+  "Keine Werbung mehr zwischen Spielen": [
+   "de",
+   "de"
+  ],
+  "Klassisch": [
+   "de",
+   "de"
+  ],
+  "Gewöhnlich": [
+   "de",
+   "de"
+  ],
+  "Nur Optik. Keine Extrakraft.": [
+   "de",
+   "de"
+  ],
+  "✓ Klassisch": [
+   "de",
+   "de"
+  ],
+  "AUSGERÜSTET": [
+   "de",
+   "de"
+  ],
+  "100 / 280 XP": [
+   "de",
+   "de"
+  ],
+  "Spiele": [
+   "de",
+   "de"
+  ],
+  "Siege": [
+   "de",
+   "de"
+  ],
+  "Siegquote": [
+   "de",
+   "de"
+  ],
+  "Rätsel": [
+   "de",
+   "de"
+  ],
+  "Gesicht": [
+   "de",
+   "de"
+  ],
+  "Hintergrund": [
+   "de",
+   "de"
+  ],
+  "Rahmen": [
+   "de",
+   "de"
+  ],
+  "Abzeichen": [
+   "de",
+   "de"
+  ],
+  "Gegner werden gesucht.": [
+   "de",
+   "de"
+  ],
+  "Gegner werden gesucht..": [
+   "de"
+  ],
+  "🌿 Grasinsel · 7/25": [
+   "de",
+   "de"
+  ],
+  "👾 3 Monster übrig: spreng sie": [
+   "de",
+   "de"
+  ],
+  "LEVEL 7": [
+   "de",
+   "de"
+  ],
+  "Monster sprengen, Tür finden": [
+   "de",
+   "de"
+  ],
+  "LOS!": [
+   "de",
+   "de"
+  ],
+  "LEVEL GESCHAFFT!": [
+   "de",
+   "de"
+  ],
+  "+10 🪶 · +8 XP": [
+   "de",
+   "de"
+  ],
+  "🎬 Werbung ansehen, Federn verdoppeln": [
+   "de",
+   "de"
+  ],
+  "Level 7 geschafft": [
+   "de",
+   "de"
+  ],
+  "Das nächste wartet auf dich.": [
+   "de",
+   "de"
+  ],
+  "Nochmal spielen": [
+   "de",
+   "de"
+  ],
+  "💥 Fordere Freunde heraus": [
+   "de",
+   "de"
+  ],
+  "Grasinsel · Level 7": [
+   "de",
+   "de"
+  ],
+  "MEINE ZEIT": [
+   "de",
+   "de"
+  ],
+  "Ich habe dieses Level geschafft!": [
+   "de",
+   "de"
+  ],
+  "Bist du schneller?": [
+   "de",
+   "de"
+  ],
+  "FLIX Bomba · Kostenlos spielen · flixgamestudios.com": [
+   "de",
+   "de"
+  ],
+  "FLIX Bomba, Grasinsel · Level 7. Meine Zeit: 0:06. Bist du schneller?": [
+   "de",
+   "de"
+  ],
+  "DU": [
+   "de",
+   "de"
+  ],
+  "elifnur": [
+   "de"
+  ],
+  "Luca_9": [
+   "de"
+  ],
+  "Mert61": [
+   "de"
+  ],
+  "RUNDE 1": [
+   "de",
+   "de"
+  ],
+  "🌿 Grasinsel": [
+   "de",
+   "de"
+  ],
+  "DIE RUNDE GEHÖRT DIR!": [
+   "de",
+   "de"
+  ],
+  "Runde 1": [
+   "de",
+   "de"
+  ],
+  "RUNDE 2": [
+   "de",
+   "de"
+  ],
+  "Runde 2": [
+   "de",
+   "de"
+  ],
+  "RUNDE 3": [
+   "de",
+   "de"
+  ],
+  "Runde 3": [
+   "de",
+   "de"
+  ],
+  "Arena ·": [
+   "de",
+   "de"
+  ],
+  "+80 🪶 · +60 XP": [
+   "de",
+   "de"
+  ],
+  "DU BIST DER CHAMPION!": [
+   "de",
+   "de"
+  ],
+  "Siege insgesamt: 1": [
+   "de",
+   "de"
+  ],
+  "Kaptan (du)": [
+   "de",
+   "de"
+  ],
+  "Lv 6": [
+   "de",
+   "de"
+  ],
+  "Lv 8": [
+   "de",
+   "de"
+  ],
+  "Lv 9": [
+   "de",
+   "de"
+  ],
+  "NEUES SPIEL": [
+   "de",
+   "de"
+  ],
+  "Arena · Grasinsel": [
+   "de",
+   "de"
+  ],
+  "CHAMPION": [
+   "de",
+   "de"
+  ],
+  "Als Letzter in der Arena!": [
+   "de",
+   "de"
+  ],
+  "Wie viele Runden gewinnst du?": [
+   "de",
+   "de"
+  ],
+  "FLIX Bomba, Grasinsel 3 - 0. Als Letzter in der Arena! Wie viele Runden gewinnst du?": [
+   "de",
+   "de"
+  ],
+  "Player7280": [
+   "de"
+  ],
+  "SamW": [
+   "de"
+  ],
+  "Sude_": [
+   "de"
+  ],
+  "ArdaT": [
+   "de"
+  ],
+  "Lv 5": [
+   "de"
+  ]
+ },
+ "err": {},
+ "adim": [
+  "ok ilk de se",
+  "ok ekranlar de se",
+  "ok sonuc de se",
+  "ok ilk de max",
+  "ok ekranlar de max",
+  "ok sonuc de max"
+ ]
+}

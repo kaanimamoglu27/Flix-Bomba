@@ -1,0 +1,183 @@
+dil fr ['tr', 'fr', 'tr']
+ok ilk fr se
+ok ekranlar fr se
+   metin fr bolum | FLIX Bomba, Île verte · Niveau 7. Mon temps: 0:06. Tu peux finir plus vite ?
+   metin fr arena | FLIX Bomba, Île verte 3 - 0. Dernier debout dans l'arène ! Combien de manches gagnes-tu ?
+ok sonuc fr se
+dil fr ['tr', 'fr', 'tr']
+ok ilk fr max
+ok ekranlar fr max
+   metin fr bolum | FLIX Bomba, Île verte · Niveau 7. Mon temps: 0:06. Tu peux finir plus vite ?
+   metin fr arena | FLIX Bomba, Île verte 3 - 0. Dernier debout dans l'arène ! Combien de manches gagnes-tu ?
+ok sonuc fr max
+== err 0
+== tr 0
+== cut 8
+   fr | genis 4: 🎁 ['01-acilis-se', '02-odul-se', '03-ana-se', '04-modlar-se', '05-bolumler-se', '06-hedef-se', '10-ayar-se', '11-nasil-se', '11-nasil2-se', '11-nasil3-se', '11-nasil4-se', '12-magaza-se', '13-kostum-se', '14-profil-se', '15-gunluk-se', '16-arena-se', '01-acilis-max', '02-odul-max', '03-ana-max', '04-modlar-max', '05-bolumler-max', '06-hedef-max', '10-ayar-max', '11-nasil-max', '11-nasil2-max', '11-nasil3-max', '11-nasil4-max', '12-magaza-max', '13-kostum-max', '14-profil-max', '15-gunluk-max', '16-arena-max']
+   fr | genis 171: JOUER ['06-hedef-se', '11-nasil-se']
+   fr | genis 82: JOUER ['10-ayar-se']
+   fr | genis 160: JOUER ['11-nasil2-se']
+   fr | genis 225: JOUER ['13-kostum-max']
+   fr | genis 243: JOUER ['14-profil-max']
+   fr | genis 5: JOUER ['15-gunluk-max']
+   fr | genis 216: JOUER ['16-arena-max']
+== miss 159
+   MAX fr
+   Flix fr
+   FLIX TOYS fr
+   presents fr
+   Profil fr
+   Player9738 fr
+   Niveau 1 fr
+   FLIX fr
+   B fr
+   O fr
+   M fr
+   A fr
+   🎨 Skins fr
+   Vitesse fr
+   Bombes fr
+   Portée fr
+   Kick fr
+   Flick fr
+   JOUER fr
+   Pause fr
+   II fr
+   BOMBA fr
+   Activé fr
+   ⭐ 0 · 5 cartes, 125 niveaux. Fais sauter les monstres, trouve la porte, sors. fr
+   Énigme 1 / 12 · résous avec peu de bombes fr
+   Jour 1 fr
+   Jour 2 fr
+   Jour 3 fr
+   Jour 4 fr
+   Jour 5 fr
+   Jour 6 fr
+   Jour 7 fr
+   PRENDRE · 50 🪶 fr
+   Reviens chaque jour pour de plus gros cadeaux. Si tu rates un jour, la série recommence. fr
+   Aventure fr
+   Île verte fr
+   Règles standard fr
+   Aventure : que dois-je faire ? fr
+   👾 Fais exploser les monstres. Si tu en touches un, tu perds. fr
+   🧱 Casse les briques. Une porte secrète se cache sous l'une d'elles. fr
+   🚪 Quand tous les monstres sont vaincus, la porte s'ouvre. Entre pour finir le niveau. fr
+   ⏱ Finis avant la fin du temps. Chaque carte a 25 niveaux de plus en plus durs. fr
+   Kaptan fr
+   Niveau 6 fr
+   ⭐ 21 · 5 cartes, 125 niveaux. Fais sauter les monstres, trouve la porte, sors. fr
+   Le principe fr
+   Pose une bombe et fr
+   éloigne-toi fr
+   . Elle explose au bout de 2,5 secondes. fr
+   L'explosion se propage en forme de fr
+   plus (+) fr
+   . Tourne au coin et tu es à l'abri. fr
+   Les fr
+   briques fr
+   à dessus vert fr
+   se cassent fr
+   , les fr
+   pierres fr
+   grises fr
+   jamais fr
+   Ta propre bombe te touche aussi ! fr
+   Retour fr
+   SUIVANT fr
+   Commandes fr
+   Glisse fr
+   ton doigt à gauche de l'écran : le personnage marche dans cette direction. fr
+   BOMBE fr
+   : pose une bombe sur ta case. fr
+   Pouvoir spécial fr
+   : différent pour chaque personnage. Il devient vert quand il est prêt. fr
+   Clavier : flèches, espace, Maj. fr
+   Bonus fr
+   Ils sortent des briques cassées. Marche dessus pour les prendre. fr
+   Bombe en plus fr
+   Explosion plus longue fr
+   Coup de pied : pousse les bombes fr
+   Perçante : traverse les briques fr
+   Gilet : protège d'1 explosion fr
+   Portée max fr
+   Malédiction : évite-la ! fr
+   Personnages fr
+   Les skins changent seulement l'apparence, jamais la puissance. fr
+   Regarder une pub · restant aujourd'hui 5 fr
+   REGARDER fr
+   1 000 plumes fr
+   Petite bourse fr
+   3 500 plumes fr
+   Bourse pleine fr
+   7 000 plumes fr
+   Coffre fr
+   16 000 plumes fr
+   Meilleure offre fr
+   Trésor fr
+   Supprimer les pubs fr
+   Plus de pubs entre les matchs fr
+   Classique fr
+   Commun fr
+   Juste l'apparence. Aucun pouvoir en plus. fr
+   ✓ Classique fr
+   ÉQUIPÉ fr
+   100 / 280 XP fr
+   Matchs fr
+   Victoires fr
+   Taux de victoire fr
+   Énigme fr
+   Visage fr
+   Fond fr
+   Cadre fr
+   Badge fr
+   Recherche d'adversaires. fr
+   🌿 Île verte · 7/25 fr
+   👾 3 monstres restants : fais-les sauter fr
+   NIVEAU 7 fr
+   Fais sauter les monstres, trouve la porte fr
+   PARTEZ ! fr
+   NIVEAU RÉUSSI ! fr
+   +10 🪶 · +8 XP fr
+   🎬 Regarde une pub, double tes plumes fr
+   Niveau 7 réussi fr
+   Le suivant t'attend. fr
+   Rejouer fr
+   💥 Défie un ami fr
+   Île verte · Niveau 7 fr
+   MON TEMPS fr
+   J'ai réussi ce niveau ! fr
+   Tu peux finir plus vite ? fr
+   FLIX Bomba · Joue gratuitement · flixgamestudios.com fr
+   FLIX Bomba, Île verte · Niveau 7. Mon temps: 0:06. Tu peux finir plus vite ? fr
+   TOI fr
+   MiaB fr
+   Leo_M fr
+   Irmak fr
+   MANCHE 1 fr
+   🌿 Île verte fr
+   LA MANCHE EST À TOI ! fr
+   Manche 1 fr
+   MANCHE 2 fr
+   Manche 2 fr
+   MANCHE 3 fr
+   Manche 3 fr
+   +80 🪶 · +60 XP fr
+   TU ES LE CHAMPION ! fr
+   Victoires au total : 1 fr
+   Kaptan (toi) fr
+   Niv. 6 fr
+   Niv. 4 fr
+   Niv. 7 fr
+   NOUVEAU MATCH fr
+   Arène · Île verte fr
+   CHAMPION fr
+   Dernier debout dans l'arène ! fr
+   Combien de manches gagnes-tu ? fr
+   FLIX Bomba, Île verte 3 - 0. Dernier debout dans l'arène ! Combien de manches gagnes-tu ? fr
+   Player3730 fr
+   Ece fr
+   Luca_9 fr
+   Sude_ fr
+   Niv. 5 fr
+   Niv. 8 fr

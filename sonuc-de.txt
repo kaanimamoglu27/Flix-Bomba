@@ -1,0 +1,191 @@
+dil de ['tr', 'de', 'tr']
+ok ilk de se
+ok ekranlar de se
+   metin de bolum | FLIX Bomba, Grasinsel · Level 7. Meine Zeit: 0:06. Bist du schneller?
+   metin de arena | FLIX Bomba, Grasinsel 3 - 0. Als Letzter in der Arena! Wie viele Runden gewinnst du?
+ok sonuc de se
+dil de ['tr', 'de', 'tr']
+ok ilk de max
+ok ekranlar de max
+   metin de bolum | FLIX Bomba, Grasinsel · Level 7. Meine Zeit: 0:06. Bist du schneller?
+   metin de arena | FLIX Bomba, Grasinsel 3 - 0. Als Letzter in der Arena! Wie viele Runden gewinnst du?
+ok sonuc de max
+== err 0
+== tr 0
+== cut 14
+   de | genis 4: 🎁 ['01-acilis-se', '02-odul-se', '03-ana-se', '04-modlar-se', '05-bolumler-se', '06-hedef-se', '10-ayar-se', '11-nasil-se', '11-nasil2-se', '11-nasil3-se', '11-nasil4-se', '12-magaza-se', '13-kostum-se', '14-profil-se', '15-gunluk-se', '16-arena-se', '01-acilis-max', '02-odul-max', '03-ana-max', '04-modlar-max', '05-bolumler-max', '06-hedef-max', '10-ayar-max', '11-nasil-max', '11-nasil2-max', '11-nasil3-max', '11-nasil4-max', '12-magaza-max', '13-kostum-max', '14-profil-max', '15-gunluk-max', '16-arena-max']
+   de | genis 171: SPIELEN ['03-ana-se', '05-bolumler-se']
+   de | genis 167: SPIELEN ['06-hedef-se']
+   de | genis 104: SPIELEN ['10-ayar-se']
+   de | genis 133: SPIELEN ['11-nasil3-se']
+   de | genis 160: SPIELEN ['13-kostum-se']
+   de | genis 154: SPIELEN ['14-profil-se']
+   de | genis 14: Hintergrund ['14-profil-se']
+   de | genis 62: SPIELEN ['15-gunluk-se']
+   de | genis 170: SPIELEN ['16-arena-se']
+   de | genis 197: SPIELEN ['03-ana-max']
+   de | genis 206: SPIELEN ['11-nasil-max']
+   de | genis 55: SPIELEN ['12-magaza-max']
+   de | genis 43: SPIELEN ['15-gunluk-max']
+== miss 161
+   MAX de
+   Flix de
+   FLIX TOYS de
+   presents de
+   Profil de
+   Player4547 de
+   Level 1 de
+   FLIX de
+   B de
+   O de
+   M de
+   A de
+   🎨 Skins de
+   Tempo de
+   Bomben de
+   Reichweite de
+   Kick de
+   Flick de
+   SPIELEN de
+   Pause de
+   II de
+   BOMBA de
+   Menü de
+   An de
+   ⭐ 0 · 5 Karten, 125 Level. Monster sprengen, Tür finden, raus. de
+   ⚔ Arena de
+   Rätsel 1 / 12 · mit wenigen Bomben lösen de
+   🌐 Online de
+   Online de
+   Tag 1 de
+   Tag 2 de
+   Tag 3 de
+   Tag 4 de
+   Tag 5 de
+   Tag 6 de
+   Tag 7 de
+   HOLEN · 50 🪶 de
+   Komm jeden Tag wieder, dann wird die Belohnung größer. Verpasst du einen Tag, beginnt die Serie neu. de
+   Abenteuer de
+   Grasinsel de
+   Standardregeln de
+   Abenteuer: Was muss ich tun? de
+   👾 Spreng die Monster mit Bomben. Berührst du eins, bist du raus. de
+   🧱 Zerbrich die Ziegel. Unter einem ist eine geheime Tür. de
+   🚪 Sind alle Monster weg, öffnet sich die Tür. Geh hinein, um das Level zu beenden. de
+   ⏱ Sei schneller als die Uhr. Jede Karte hat 25 Level, die immer schwerer werden. de
+   Kaptan de
+   Level 6 de
+   ⭐ 21 · 5 Karten, 125 Level. Monster sprengen, Tür finden, raus. de
+   So geht's de
+   Leg eine Bombe und de
+   lauf weg de
+   . Sie explodiert nach 2,5 Sekunden. de
+   Die Explosion breitet sich als de
+   Plus (+) de
+   aus. Bieg um die Ecke, dann bist du sicher. de
+   Ziegel de
+   mit grüner Oberseite de
+   zerbrechen de
+   , graue de
+   Steine nie de
+   Deine eigene Bombe trifft auch dich! de
+   Zurück de
+   WEITER de
+   Steuerung de
+   Zieh de
+   deinen Finger links auf dem Bildschirm: Die Figur läuft in diese Richtung. de
+   BOMBE de
+   : legt eine Bombe auf dein Feld. de
+   Spezialkraft de
+   : bei jedem Charakter anders. Leuchtet grün, wenn bereit. de
+   Tastatur: Pfeile, Leertaste, Shift. de
+   Power-ups de
+   Sie springen aus zerbrochenen Ziegeln. Lauf drüber, um sie einzusammeln. de
+   Extrabombe de
+   Längere Explosion de
+   Tritt: Bomben schieben de
+   Durchschlag: geht durch Ziegel de
+   Weste: schützt vor 1 Explosion de
+   Volle Reichweite de
+   Fluch: Finger weg! de
+   Charaktere de
+   Skins ändern nur das Aussehen, nie die Stärke. de
+   Werbung ansehen · heute übrig 5 de
+   ANSEHEN de
+   1.000 Federn de
+   Kleiner Beutel de
+   3.500 Federn de
+   Voller Beutel de
+   7.000 Federn de
+   Truhe de
+   16.000 Federn de
+   Bester Preis de
+   Schatz de
+   Werbung entfernen de
+   Keine Werbung mehr zwischen Spielen de
+   Klassisch de
+   Gewöhnlich de
+   Nur Optik. Keine Extrakraft. de
+   ✓ Klassisch de
+   AUSGERÜSTET de
+   100 / 280 XP de
+   Spiele de
+   Siege de
+   Siegquote de
+   Rätsel de
+   Gesicht de
+   Hintergrund de
+   Rahmen de
+   Abzeichen de
+   Gegner werden gesucht. de
+   Gegner werden gesucht.. de
+   🌿 Grasinsel · 7/25 de
+   👾 3 Monster übrig: spreng sie de
+   LEVEL 7 de
+   Monster sprengen, Tür finden de
+   LOS! de
+   LEVEL GESCHAFFT! de
+   +10 🪶 · +8 XP de
+   🎬 Werbung ansehen, Federn verdoppeln de
+   Level 7 geschafft de
+   Das nächste wartet auf dich. de
+   Nochmal spielen de
+   💥 Fordere Freunde heraus de
+   Grasinsel · Level 7 de
+   MEINE ZEIT de
+   Ich habe dieses Level geschafft! de
+   Bist du schneller? de
+   FLIX Bomba · Kostenlos spielen · flixgamestudios.com de
+   FLIX Bomba, Grasinsel · Level 7. Meine Zeit: 0:06. Bist du schneller? de
+   DU de
+   elifnur de
+   Luca_9 de
+   Mert61 de
+   RUNDE 1 de
+   🌿 Grasinsel de
+   DIE RUNDE GEHÖRT DIR! de
+   Runde 1 de
+   RUNDE 2 de
+   Runde 2 de
+   RUNDE 3 de
+   Runde 3 de
+   Arena · de
+   +80 🪶 · +60 XP de
+   DU BIST DER CHAMPION! de
+   Siege insgesamt: 1 de
+   Kaptan (du) de
+   Lv 6 de
+   Lv 8 de
+   Lv 9 de
+   NEUES SPIEL de
+   Arena · Grasinsel de
+   CHAMPION de
+   Als Letzter in der Arena! de
+   Wie viele Runden gewinnst du? de
+   FLIX Bomba, Grasinsel 3 - 0. Als Letzter in der Arena! Wie viele Runden gewinnst du? de
+   Player7280 de
+   SamW de
+   Sude_ de
+   ArdaT de
+   Lv 5 de

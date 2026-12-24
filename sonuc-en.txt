@@ -1,0 +1,34 @@
+dil en ['en', 'en', 'en']
+ok ilk en se
+ok ekranlar en se
+   metin en bolum | FLIX Bomba, Grass Island · Level 7. My time: 0:06. Can you finish it faster?
+   metin en arena | FLIX Bomba, Grass Island 3 - 0. Last one standing in the arena! How many rounds can you win?
+ok sonuc en se
+dil en ['en', 'en', 'en']
+ok ilk en max
+ok ekranlar en max
+   metin en bolum | FLIX Bomba, Grass Island · Level 7. My time: 0:06. Can you finish it faster?
+   metin en arena | FLIX Bomba, Grass Island 3 - 0. Last one standing in the arena! How many rounds can you win?
+ok sonuc en max
+dil pt ['en', 'en', 'en']
+ok ilk pt se
+dil pt ['en', 'en', 'en']
+ok ilk pt max
+== err 0
+== tr 0
+== cut 13
+   en | genis 4: 🎁 ['01-acilis-se', '02-odul-se', '03-ana-se', '04-modlar-se', '05-bolumler-se', '06-hedef-se', '10-ayar-se', '11-nasil-se', '11-nasil2-se', '11-nasil3-se', '11-nasil4-se', '12-magaza-se', '13-kostum-se', '14-profil-se', '15-gunluk-se', '16-arena-se', '01-acilis-max', '02-odul-max', '03-ana-max', '04-modlar-max', '05-bolumler-max', '06-hedef-max', '10-ayar-max', '11-nasil-max', '11-nasil2-max', '11-nasil3-max', '11-nasil4-max', '12-magaza-max', '13-kostum-max', '14-profil-max', '15-gunluk-max', '16-arena-max']
+   en | genis 132: PLAY ['11-nasil4-se']
+   en | genis 169: PLAY ['13-kostum-se']
+   en | genis 163: PLAY ['16-arena-se']
+   en | genis 222: PLAY ['01-acilis-max']
+   en | genis 243: PLAY ['02-odul-max']
+   en | genis 241: PLAY ['04-modlar-max']
+   en | genis 205: PLAY ['05-bolumler-max']
+   en | genis 193: PLAY ['11-nasil4-max']
+   en | genis 124: PLAY ['13-kostum-max']
+   pt | genis 4: 🎁 ['01-acilis-se', '02-odul-se', '03-ana-se', '04-modlar-se', '05-bolumler-se', '06-hedef-se', '01-acilis-max', '02-odul-max', '03-ana-max', '04-modlar-max', '05-bolumler-max', '06-hedef-max']
+   pt | genis 13: PLAY ['06-hedef-se']
+   pt | genis 243: PLAY ['04-modlar-max']
+== miss 1
+   MAX enpt

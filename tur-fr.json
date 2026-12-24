@@ -1,0 +1,829 @@
+{
+ "tr": {},
+ "cut": {
+  "fr | genis 4: 🎁": [
+   "01-acilis-se",
+   "02-odul-se",
+   "03-ana-se",
+   "04-modlar-se",
+   "05-bolumler-se",
+   "06-hedef-se",
+   "10-ayar-se",
+   "11-nasil-se",
+   "11-nasil2-se",
+   "11-nasil3-se",
+   "11-nasil4-se",
+   "12-magaza-se",
+   "13-kostum-se",
+   "14-profil-se",
+   "15-gunluk-se",
+   "16-arena-se",
+   "01-acilis-max",
+   "02-odul-max",
+   "03-ana-max",
+   "04-modlar-max",
+   "05-bolumler-max",
+   "06-hedef-max",
+   "10-ayar-max",
+   "11-nasil-max",
+   "11-nasil2-max",
+   "11-nasil3-max",
+   "11-nasil4-max",
+   "12-magaza-max",
+   "13-kostum-max",
+   "14-profil-max",
+   "15-gunluk-max",
+   "16-arena-max"
+  ],
+  "fr | genis 171: JOUER": [
+   "06-hedef-se",
+   "11-nasil-se"
+  ],
+  "fr | genis 82: JOUER": [
+   "10-ayar-se"
+  ],
+  "fr | genis 160: JOUER": [
+   "11-nasil2-se"
+  ],
+  "fr | genis 225: JOUER": [
+   "13-kostum-max"
+  ],
+  "fr | genis 243: JOUER": [
+   "14-profil-max"
+  ],
+  "fr | genis 5: JOUER": [
+   "15-gunluk-max"
+  ],
+  "fr | genis 216: JOUER": [
+   "16-arena-max"
+  ]
+ },
+ "miss": {
+  "MAX": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "Flix": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "FLIX TOYS": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "presents": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "Profil": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "Player9738": [
+   "fr"
+  ],
+  "Niveau 1": [
+   "fr",
+   "fr"
+  ],
+  "FLIX": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "B": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "O": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "M": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "A": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "🎨 Skins": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "Vitesse": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "Bombes": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "Portée": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "Kick": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "Flick": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "JOUER": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "Pause": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "II": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "BOMBA": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "Activé": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "⭐ 0 · 5 cartes, 125 niveaux. Fais sauter les monstres, trouve la porte, sors.": [
+   "fr",
+   "fr"
+  ],
+  "Énigme 1 / 12 · résous avec peu de bombes": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "Jour 1": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "Jour 2": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "Jour 3": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "Jour 4": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "Jour 5": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "Jour 6": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "Jour 7": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "PRENDRE · 50 🪶": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "Reviens chaque jour pour de plus gros cadeaux. Si tu rates un jour, la série recommence.": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "Aventure": [
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "Île verte": [
+   "fr",
+   "fr"
+  ],
+  "Règles standard": [
+   "fr",
+   "fr"
+  ],
+  "Aventure : que dois-je faire ?": [
+   "fr",
+   "fr"
+  ],
+  "👾 Fais exploser les monstres. Si tu en touches un, tu perds.": [
+   "fr",
+   "fr"
+  ],
+  "🧱 Casse les briques. Une porte secrète se cache sous l'une d'elles.": [
+   "fr",
+   "fr"
+  ],
+  "🚪 Quand tous les monstres sont vaincus, la porte s'ouvre. Entre pour finir le niveau.": [
+   "fr",
+   "fr"
+  ],
+  "⏱ Finis avant la fin du temps. Chaque carte a 25 niveaux de plus en plus durs.": [
+   "fr",
+   "fr"
+  ],
+  "Kaptan": [
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "Niveau 6": [
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "⭐ 21 · 5 cartes, 125 niveaux. Fais sauter les monstres, trouve la porte, sors.": [
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "Le principe": [
+   "fr",
+   "fr"
+  ],
+  "Pose une bombe et": [
+   "fr",
+   "fr"
+  ],
+  "éloigne-toi": [
+   "fr",
+   "fr"
+  ],
+  ". Elle explose au bout de 2,5 secondes.": [
+   "fr",
+   "fr"
+  ],
+  "L'explosion se propage en forme de": [
+   "fr",
+   "fr"
+  ],
+  "plus (+)": [
+   "fr",
+   "fr"
+  ],
+  ". Tourne au coin et tu es à l'abri.": [
+   "fr",
+   "fr"
+  ],
+  "Les": [
+   "fr",
+   "fr"
+  ],
+  "briques": [
+   "fr",
+   "fr"
+  ],
+  "à dessus vert": [
+   "fr",
+   "fr"
+  ],
+  "se cassent": [
+   "fr",
+   "fr"
+  ],
+  ", les": [
+   "fr",
+   "fr"
+  ],
+  "pierres": [
+   "fr",
+   "fr"
+  ],
+  "grises": [
+   "fr",
+   "fr"
+  ],
+  "jamais": [
+   "fr",
+   "fr"
+  ],
+  "Ta propre bombe te touche aussi !": [
+   "fr",
+   "fr"
+  ],
+  "Retour": [
+   "fr",
+   "fr"
+  ],
+  "SUIVANT": [
+   "fr",
+   "fr"
+  ],
+  "Commandes": [
+   "fr",
+   "fr"
+  ],
+  "Glisse": [
+   "fr",
+   "fr"
+  ],
+  "ton doigt à gauche de l'écran : le personnage marche dans cette direction.": [
+   "fr",
+   "fr"
+  ],
+  "BOMBE": [
+   "fr",
+   "fr"
+  ],
+  ": pose une bombe sur ta case.": [
+   "fr",
+   "fr"
+  ],
+  "Pouvoir spécial": [
+   "fr",
+   "fr"
+  ],
+  ": différent pour chaque personnage. Il devient vert quand il est prêt.": [
+   "fr",
+   "fr"
+  ],
+  "Clavier : flèches, espace, Maj.": [
+   "fr",
+   "fr"
+  ],
+  "Bonus": [
+   "fr",
+   "fr"
+  ],
+  "Ils sortent des briques cassées. Marche dessus pour les prendre.": [
+   "fr",
+   "fr"
+  ],
+  "Bombe en plus": [
+   "fr",
+   "fr"
+  ],
+  "Explosion plus longue": [
+   "fr",
+   "fr"
+  ],
+  "Coup de pied : pousse les bombes": [
+   "fr",
+   "fr"
+  ],
+  "Perçante : traverse les briques": [
+   "fr",
+   "fr"
+  ],
+  "Gilet : protège d'1 explosion": [
+   "fr",
+   "fr"
+  ],
+  "Portée max": [
+   "fr",
+   "fr"
+  ],
+  "Malédiction : évite-la !": [
+   "fr",
+   "fr"
+  ],
+  "Personnages": [
+   "fr",
+   "fr"
+  ],
+  "Les skins changent seulement l'apparence, jamais la puissance.": [
+   "fr",
+   "fr"
+  ],
+  "Regarder une pub · restant aujourd'hui 5": [
+   "fr",
+   "fr"
+  ],
+  "REGARDER": [
+   "fr",
+   "fr"
+  ],
+  "1 000 plumes": [
+   "fr",
+   "fr"
+  ],
+  "Petite bourse": [
+   "fr",
+   "fr"
+  ],
+  "3 500 plumes": [
+   "fr",
+   "fr"
+  ],
+  "Bourse pleine": [
+   "fr",
+   "fr"
+  ],
+  "7 000 plumes": [
+   "fr",
+   "fr"
+  ],
+  "Coffre": [
+   "fr",
+   "fr"
+  ],
+  "16 000 plumes": [
+   "fr",
+   "fr"
+  ],
+  "Meilleure offre": [
+   "fr",
+   "fr"
+  ],
+  "Trésor": [
+   "fr",
+   "fr"
+  ],
+  "Supprimer les pubs": [
+   "fr",
+   "fr"
+  ],
+  "Plus de pubs entre les matchs": [
+   "fr",
+   "fr"
+  ],
+  "Classique": [
+   "fr",
+   "fr"
+  ],
+  "Commun": [
+   "fr",
+   "fr"
+  ],
+  "Juste l'apparence. Aucun pouvoir en plus.": [
+   "fr",
+   "fr"
+  ],
+  "✓ Classique": [
+   "fr",
+   "fr"
+  ],
+  "ÉQUIPÉ": [
+   "fr",
+   "fr"
+  ],
+  "100 / 280 XP": [
+   "fr",
+   "fr"
+  ],
+  "Matchs": [
+   "fr",
+   "fr"
+  ],
+  "Victoires": [
+   "fr",
+   "fr"
+  ],
+  "Taux de victoire": [
+   "fr",
+   "fr"
+  ],
+  "Énigme": [
+   "fr",
+   "fr"
+  ],
+  "Visage": [
+   "fr",
+   "fr"
+  ],
+  "Fond": [
+   "fr",
+   "fr"
+  ],
+  "Cadre": [
+   "fr",
+   "fr"
+  ],
+  "Badge": [
+   "fr",
+   "fr"
+  ],
+  "Recherche d'adversaires.": [
+   "fr",
+   "fr"
+  ],
+  "🌿 Île verte · 7/25": [
+   "fr",
+   "fr"
+  ],
+  "👾 3 monstres restants : fais-les sauter": [
+   "fr",
+   "fr"
+  ],
+  "NIVEAU 7": [
+   "fr",
+   "fr"
+  ],
+  "Fais sauter les monstres, trouve la porte": [
+   "fr",
+   "fr"
+  ],
+  "PARTEZ !": [
+   "fr",
+   "fr"
+  ],
+  "NIVEAU RÉUSSI !": [
+   "fr",
+   "fr"
+  ],
+  "+10 🪶 · +8 XP": [
+   "fr",
+   "fr"
+  ],
+  "🎬 Regarde une pub, double tes plumes": [
+   "fr",
+   "fr"
+  ],
+  "Niveau 7 réussi": [
+   "fr",
+   "fr"
+  ],
+  "Le suivant t'attend.": [
+   "fr",
+   "fr"
+  ],
+  "Rejouer": [
+   "fr",
+   "fr"
+  ],
+  "💥 Défie un ami": [
+   "fr",
+   "fr"
+  ],
+  "Île verte · Niveau 7": [
+   "fr",
+   "fr"
+  ],
+  "MON TEMPS": [
+   "fr",
+   "fr"
+  ],
+  "J'ai réussi ce niveau !": [
+   "fr",
+   "fr"
+  ],
+  "Tu peux finir plus vite ?": [
+   "fr",
+   "fr"
+  ],
+  "FLIX Bomba · Joue gratuitement · flixgamestudios.com": [
+   "fr",
+   "fr"
+  ],
+  "FLIX Bomba, Île verte · Niveau 7. Mon temps: 0:06. Tu peux finir plus vite ?": [
+   "fr",
+   "fr"
+  ],
+  "TOI": [
+   "fr",
+   "fr"
+  ],
+  "MiaB": [
+   "fr"
+  ],
+  "Leo_M": [
+   "fr"
+  ],
+  "Irmak": [
+   "fr"
+  ],
+  "MANCHE 1": [
+   "fr",
+   "fr"
+  ],
+  "🌿 Île verte": [
+   "fr",
+   "fr"
+  ],
+  "LA MANCHE EST À TOI !": [
+   "fr",
+   "fr"
+  ],
+  "Manche 1": [
+   "fr",
+   "fr"
+  ],
+  "MANCHE 2": [
+   "fr",
+   "fr"
+  ],
+  "Manche 2": [
+   "fr",
+   "fr"
+  ],
+  "MANCHE 3": [
+   "fr",
+   "fr"
+  ],
+  "Manche 3": [
+   "fr",
+   "fr"
+  ],
+  "+80 🪶 · +60 XP": [
+   "fr",
+   "fr"
+  ],
+  "TU ES LE CHAMPION !": [
+   "fr",
+   "fr"
+  ],
+  "Victoires au total : 1": [
+   "fr",
+   "fr"
+  ],
+  "Kaptan (toi)": [
+   "fr",
+   "fr"
+  ],
+  "Niv. 6": [
+   "fr",
+   "fr"
+  ],
+  "Niv. 4": [
+   "fr"
+  ],
+  "Niv. 7": [
+   "fr",
+   "fr"
+  ],
+  "NOUVEAU MATCH": [
+   "fr",
+   "fr"
+  ],
+  "Arène · Île verte": [
+   "fr",
+   "fr"
+  ],
+  "CHAMPION": [
+   "fr",
+   "fr"
+  ],
+  "Dernier debout dans l'arène !": [
+   "fr",
+   "fr"
+  ],
+  "Combien de manches gagnes-tu ?": [
+   "fr",
+   "fr"
+  ],
+  "FLIX Bomba, Île verte 3 - 0. Dernier debout dans l'arène ! Combien de manches gagnes-tu ?": [
+   "fr",
+   "fr"
+  ],
+  "Player3730": [
+   "fr"
+  ],
+  "Ece": [
+   "fr"
+  ],
+  "Luca_9": [
+   "fr"
+  ],
+  "Sude_": [
+   "fr"
+  ],
+  "Niv. 5": [
+   "fr"
+  ],
+  "Niv. 8": [
+   "fr"
+  ]
+ },
+ "err": {},
+ "adim": [
+  "ok ilk fr se",
+  "ok ekranlar fr se",
+  "ok sonuc fr se",
+  "ok ilk fr max",
+  "ok ekranlar fr max",
+  "ok sonuc fr max"
+ ]
+}
