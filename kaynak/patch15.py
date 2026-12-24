@@ -14,7 +14,8 @@ ed('game.js', [
   ("let leaving = false, lockUntil = 0;", "// rating prompt (app only, flix-review.js): every finished level or match counts, won or lost; asked while its result is still showing\nfunction reviewAsk(id) { if (!window.FlixReview) return; window.FlixReview.roundFinished(); window.FlixReview.maybeAsk(() => !$(id).hidden && !kartBusy && !leaving); }\nlet leaving = false, lockUntil = 0;"),
   ("AUD.play(won ? 'win' : 'lose');\n}", "AUD.play(won ? 'win' : 'lose'); reviewAsk('end');\n}"),
   ("sheet('res', true); lockResult('res');", "kartSet('res', kartRes(stars)); sheet('res', true); $('res').querySelector('.in').scrollTop = 0; lockResult('res'); reviewAsk('res');"),
-  ("  G.state = 'matchEnd'; clearRound(); const me", "  G.state = 'matchEnd'; kartSet('end', kartEnd()); clearRound(); const me"),
+  ("  G.state = 'matchEnd'; clearRound(); const me", "  G.state = 'matchEnd'; kartSet('end', kartEnd()); clearRound(); setTheme(0); const me"),
+  # (setTheme(0) in endMatch: the winner's stage stood in front of the last map's sky)
   # shop: a product without a store price is not listed (Google Play has none yet); best value only when the store prices say so
   ("(NATIVE ? '…' : p.price);", "(NATIVE ? '' : p.price);\nconst SHOP_T0 = Date.now(), SHOP_WAIT = 10000; let shopT = 0;\nconst perF = (p) => (NATIVE ? (window.FlixNative && window.FlixNative.micros && window.FlixNative.micros(p.id)) || 0 : +p.price.slice(1)) / p.n;\nfunction bestPack(L) { if (L.length < 2 || L.some((p) => !perF(p))) return null; const s = L.slice().sort((a, b) => perF(a) - perF(b)); return perF(s[0]) < perF(s[1]) ? s[0] : null; }"),
   ("  if (hasIap()) PACKS.forEach((p, i) => { h += ", "  const sale = hasIap() ? PACKS.filter(priceOf) : [], best = bestPack(sale); PACKS.forEach((p, i) => { if (!sale.includes(p)) return; h += "),

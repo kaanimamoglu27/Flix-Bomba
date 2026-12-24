@@ -25,7 +25,11 @@ class G:
     def ev(s, j): return s.p.evaluate(j)
     def shot(s, n): s.p.screenshot(path=str(OUT / (n + '.png')))
     def tap(s, sel):  # a real touch at the middle of the button (some buttons pulse, so Playwright's own tap would wait for ever)
-        l = s.p.locator(sel).first; l.wait_for(state='visible'); s.ev("(()=>{const e=document.querySelector(%s),r=e.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)e.scrollIntoView({block:'center'})})()" % json.dumps(sel)); s.w(60); q = l.bounding_box(); s.p.touchscreen.tap(q['x'] + q['width'] / 2, q['y'] + q['height'] / 2)
+        l = s.p.locator(sel).first; l.wait_for(state='visible'); s.ev("(()=>{const e=document.querySelector(%s),r=e.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)e.scrollIntoView({block:'center'})})()" % json.dumps(sel)); q = l.bounding_box()
+        for _ in range(30):  # panels slide in: wait until the middle stands still
+            s.w(200); o, q = q, l.bounding_box()
+            if abs(o['x'] + o['width'] / 2 - q['x'] - q['width'] / 2) + abs(o['y'] + o['height'] / 2 - q['y'] - q['height'] / 2) < 2: break
+        s.p.touchscreen.tap(q['x'] + q['width'] / 2, q['y'] + q['height'] / 2)
     def at(s, sel): q = s.p.locator(sel).first.bounding_box(); return q['x'] + q['width'] / 2, q['y'] + q['height'] / 2
     def play(s, n=600): s.ev("()=>{__fb.sim(%d)}" % n)
     def close(s, t): ok(not s.errs, t + ': no page errors %s' % s.errs[:2]); s.ctx.close()
@@ -73,7 +77,7 @@ def ads(b):
         st = g.ev("()=>[__fb.G.state,__fb.MM.on,__fb.G.opt.level]"); ok({'#resGo': st[2] == 4 and st[0] in ('intro', 'play'), '#resHome': st[0] == 'menu', '#again': st[1] or st[0] != 'matchEnd', '#toHome': st[0] == 'menu'}[sel], sel + ' then goes on: %s' % st); g.close('ads ' + sel)
     g = G(b, (390, 844), save(played=2), native={'prices': {}}); g.macera(0, 3, True, 4); g.w(1300); x, y = g.at('#resGo'); g.ev("()=>{__still=true}"); g.w(400)
     for _ in range(45): g.p.touchscreen.tap(x, y); g.w(60)
-    g.w(300); ok(g.ev("()=>__adTaps") == 0 and not g.ev("()=>__log.some(x=>x[0]==='ad')"), 'tapping without a pause: the ad is skipped, nothing is clicked'); g.close('ads mash')
+    g.w(300); print(g.ev('()=>[__log,__adTaps,performance.now()]')); ok(g.ev("()=>__adTaps") == 0 and not g.ev("()=>__log.some(x=>x[0]==='ad')"), 'tapping without a pause: the ad is skipped, nothing is clicked'); g.close('ads mash')
     g = G(b, (390, 844), save(played=0), native={'prices': {}}); g.macera(0, 3, True, 4); g.w(1200); g.tap('#resAd'); g.w(400); ok(g.ev("()=>__log.some(x=>x[0]==='ad'&&x[1]==='rewarded')"), 'rewarded ad only from its own button'); g.w(2500); t0 = g.ev("()=>__fb.SV.played=2"); x, y = g.at('#resGo'); g.p.touchscreen.tap(x, y); g.w(3500); ok(g.ev("()=>__log.filter(x=>x[0]==='ad').length") == 1, 'no interstitial right after a rewarded ad'); g.close('rewarded')
 def native(b):
     PR = {'bomba_tuy_1000': ['₺34,99', 34990000], 'bomba_tuy_3500': ['₺99,99', 99990000], 'bomba_tuy_7000': ['₺179,99', 179990000], 'bomba_tuy_16000': ['₺349,99', 349990000], 'bomba_noads': ['₺99,99', 99990000]}
@@ -93,7 +97,9 @@ def native(b):
             g.ev("()=>__fb.startGame('arena',{th:0})")
             for r in range(3): g.ev("()=>{const G=__fb.G;__fb.sim(110);G.players.forEach((p,i)=>{if(i!==2){p.alive=false;p.deadT=.01}});__fb.sim(230);}"); g.w(200)
         g.w(3500); L = g.ev("()=>__log"); ok(sum(k == 'review' for k, *_ in L) == 1 and not any(k == 'ad' for k, *_ in L), 'rating window once on the %s screen, no ad' % how); g.shot('yorum-' + how); g.close('review ' + how)
-    g = G(b, (390, 844), save(), native={'prices': PR}, extra=RV); g.arena(3, 0); g.w(1100); g.ev("()=>{const o=FlixShare.send;FlixShare.send=(c,k)=>new Promise(r=>setTimeout(()=>r('sent'),3000))}"); g.tap('#endKart'); g.w(2500); ok(not g.ev("()=>__log.some(x=>x[0]==='review')"), 'no rating window over the share sheet'); g.close('review+share')
+    g = G(b, (390, 844), save(), native={'prices': PR}, extra=RV)
+    g.ev("()=>{FlixShare.send=()=>{__log.push(['open',1,performance.now()]);return new Promise(r=>setTimeout(()=>{__log.push(['closed',1,performance.now()]);r('sent')},6000))};const t=setInterval(()=>{const e=document.getElementById('end');if(!e.hidden&&!e.classList.contains('lk')){clearInterval(t);document.getElementById('endKart').click()}},30)}")
+    g.arena(3, 0); g.p.wait_for_function("__log.some(x=>x[0]==='closed')"); L = g.ev("()=>__log"); print(L); o = [x[2] for x in L if x[0] == 'open'][0]; c = [x[2] for x in L if x[0] == 'closed'][0]; ok(not any(x[0] == 'review' and o < x[2] < c for x in L), 'no rating window over the share sheet'); g.close('review+share')
 with sync_playwright() as pw:
     b = pw.chromium.launch(channel='chrome', args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
     for t in (first, results, ads, native):
