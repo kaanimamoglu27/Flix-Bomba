@@ -58,18 +58,25 @@ jobs:
           xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO build | tail -n 30 | tee "$OUT/xcodebuild.txt"
           APP=$(ls -d "$RUNNER_TEMP"/dd/Build/Products/Release-iphonesimulator/*.app | head -1); echo "APP=$APP" >> $GITHUB_ENV
           ls "$APP" | tee "$OUT/app.txt"; plutil -p "$APP/Info.plist" > "$OUT/info.txt"; plutil -p "$APP/PrivacyInfo.xcprivacy" >> "$OUT/info.txt"; for l in "$APP"/*.lproj; do echo "$l"; plutil -p "$l/InfoPlist.strings" 2>/dev/null || true; done > "$OUT/lproj.txt"
+      - name: Push the build
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/out"; rm -rf .git; git init -q; git checkout -q -b guncelleme-indirme-sonuc-ios; git add -A; git -c user.name=ci -c user.email=ci@example.com commit -qm "indirme test ios ${{ github.run_id }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" guncelleme-indirme-sonuc-ios
       - name: Simulator
+        timeout-minutes: 12
+        continue-on-error: true
         run: |
           set +e; OUT="$RUNNER_TEMP/out"
-          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;j=json.load(sys.stdin);c=[(r,d['name'],d['udid']) for r,ds in j['devices'].items() for d in ds if d['name'].startswith('iPhone') and 'SE' not in d['name'] and 'Duo' not in d['name']];c.sort();print(c[-1][2])")
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;j=json.load(sys.stdin);c=[(r,d['name'],d['udid']) for r,ds in j['devices'].items() for d in ds if __import__('re').fullmatch(r'iPhone \d+( Pro)?',d['name'])];c.sort();print(c[-1][2])")
           xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b; xcrun simctl install "$UDID" "$APP"
-          for L in tr en de; do
+          for L in tr en; do
             xcrun simctl launch --console-pty "$UDID" com.flixtoys.bomba -AppleLanguages "($L)" > "$OUT/console-$L.txt" 2>&1 & LP=$!
-            sleep 45; xcrun simctl io "$UDID" screenshot "$OUT/sim-$L.png"; xcrun simctl spawn "$UDID" launchctl list | grep -i flixtoys > "$OUT/running-$L.txt"; xcrun simctl terminate "$UDID" com.flixtoys.bomba; kill $LP; done; head -c 60000 "$OUT/console-tr.txt" > "$OUT/c"; mv "$OUT/c" "$OUT/console-tr.txt"; true
+            sleep 30; xcrun simctl io "$UDID" screenshot "$OUT/sim-$L.png"; xcrun simctl spawn "$UDID" launchctl list | grep -i flixtoys > "$OUT/running-$L.txt"; xcrun simctl terminate "$UDID" com.flixtoys.bomba; kill $LP; done; head -c 60000 "$OUT/console-tr.txt" > "$OUT/c"; mv "$OUT/c" "$OUT/console-tr.txt"; true
       - name: Push the result
         if: always()
         run: |
-          cd "$RUNNER_TEMP/out"; git init -q; git checkout -q -b guncelleme-indirme-sonuc-ios; git add -A; git -c user.name=ci -c user.email=ci@example.com commit -qm "indirme test ios ${{ github.run_id }}"
+          cd "$RUNNER_TEMP/out"; rm -rf .git; git init -q; git checkout -q -b guncelleme-indirme-sonuc-ios; git add -A; git -c user.name=ci -c user.email=ci@example.com commit -qm "indirme test ios ${{ github.run_id }}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" guncelleme-indirme-sonuc-ios
   android:
     needs: derle

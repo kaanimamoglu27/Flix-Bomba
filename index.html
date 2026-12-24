@@ -6070,7 +6070,7 @@ async function drawKart(K) {
   // dare
   c.fillStyle = NAVY; c.beginPath(); c.moveTo(0, 1106); c.lineTo(W, 1070); c.lineTo(W, H); c.lineTo(0, H); c.fill(); c.fillStyle = YEL; c.beginPath(); c.moveTo(0, 1096); c.lineTo(W, 1060); c.lineTo(W, 1072); c.lineTo(0, 1108); c.fill();
   c.textAlign = 'center'; c.fillStyle = YEL; fit(K.dare[0], 70, 980, D); c.fillText(K.dare[0], W / 2, 1176); c.fillStyle = '#fff'; fit(K.dare[1], 58, 980, D); c.fillText(K.dare[1], W / 2, 1244);
-  c.fillStyle = '#bfe2ff'; fit(T('FLIX Bomba · App Store ve Google Play’de ücretsiz', 'FLIX Bomba · Free on the App Store and Google Play'), 33, 980, B); c.fillText(T('FLIX Bomba · App Store ve Google Play’de ücretsiz', 'FLIX Bomba · Free on the App Store and Google Play'), W / 2, 1308);
+  c.fillStyle = '#bfe2ff'; fit(T('FLIX Bomba · Ücretsiz oyna · flixgamestudios.com', 'FLIX Bomba · Play free · flixgamestudios.com'), 33, 980, B); c.fillText(T('FLIX Bomba · Ücretsiz oyna · flixgamestudios.com', 'FLIX Bomba · Play free · flixgamestudios.com'), W / 2, 1308);
   return cv;
 }
 async function kartSend(e) { const b = e.currentTarget, K = KART; if (!K || kartBusy) return; kartBusy = true; AUD.play('ui'); b.disabled = true; let r = 'failed';
