@@ -180,7 +180,10 @@
     for (const k of ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'mouseup', 'click']) g.addEventListener(k, eat, {capture: true, passive: false});
     document.body.appendChild(g);
     return new Promise((res) => {
-      const tick = () => { const n = Date.now(); if (n - last >= GATE_MS) res(() => g.remove()); else if (n - t0 >= GATE_MAX_MS) { g.remove(); res(null); } else setTimeout(tick, 50); };
+      // only time in which the page really ran counts as quiet: after a long hitch the waiting taps are handled first
+      let prev = t0, quiet = 0, seen = last;
+      const tick = () => { const n = Date.now(); if (seen !== last) { seen = last; quiet = 0; } else quiet += Math.min(150, n - prev); prev = n;
+        if (quiet >= GATE_MS) res(() => g.remove()); else if (n - t0 >= GATE_MAX_MS && (n - last < GATE_MS || n - t0 >= 2 * GATE_MAX_MS)) { g.remove(); res(null); } else setTimeout(tick, 50); };
       tick();
     });
   }

@@ -21,13 +21,14 @@ ed('game.js', [
   ("T(' tüy', ' feathers') + '</b><small>' + [", "T(' tüy', ' feathers') + '</b><small>' + (p === best ? '<em>' + T('En uygun', 'Best value') + '</em> ' : '') + ["),
   ("  if (hasIap() && (!NATIVE || window.FlixAds)) h +=", "  if (hasIap() && (!NATIVE || window.FlixAds) && (SV.noads || priceOf(NOADS))) h +="),
   ("  if (NATIVE && hasIap() && window.FlixNative.restore) h +=", "  if (NATIVE && hasIap() && !sale.length && !priceOf(NOADS)) { const wait = SHOP_T0 + SHOP_WAIT - Date.now(); clearTimeout(shopT); if (wait > 0) shopT = setTimeout(() => { if (!$('shop').hidden) renderShop(); }, wait + 50);\n    h += '<p class=\"nos\">' + (wait > 0 ? T('Mağaza yükleniyor…', 'Loading the store…') : T('Satın alma şu an açık değil. Tüyü maçlardan, bölümlerden ve günlük ödülden kazanabilirsin.', 'Purchases are not open right now. You can earn feathers from matches, levels and the daily reward.')) + '</p>'; }\n  if (NATIVE && hasIap() && window.FlixNative.restore) h +="),
+  ("window.__fb = { setTheme,", "window.__fb = { relock: lockResult, setTheme,"),
   ("// ---------- loop ----------", (D / 'kart15.js').read_text(encoding='utf-8') + "\n// ---------- loop ----------"),
 ])
 ed('shell.html', [
   # far from the two ad buttons: right under the result text, above the reward line
   ('<p id="resS" style="text-align:center"></p>', '<p id="resS" style="text-align:center"></p><button id="resKart" class="krt" hidden></button>'),
   ('<div id="endRows"', '<button id="endKart" class="krt" hidden></button><div id="endRows"'),
-  ('#res.lk button,#end.lk button{', '/* FLIX KART */.krt{align-self:center;background:#fff;border:2px solid var(--navy);border-radius:999px;padding:7px 16px;min-height:40px;font-family:var(--body);font-weight:800;font-size:14px;color:var(--navy)}.krt[hidden]{display:none}.krt:disabled{opacity:.5}\n.nos{text-align:center}.prow small em{font-style:normal;font-weight:800;color:#fff;background:var(--red);border-radius:7px;padding:1px 7px}\n#res.lk button,#end.lk button{'),
+  ('#res.lk button,#end.lk button{', '/* FLIX KART */.krt{align-self:center;background:#fff;border:2px solid var(--navy);border-radius:999px;padding:7px 16px;min-height:40px;font-family:var(--body);font-weight:800;font-size:14px;color:var(--navy)}.krt[hidden]{display:none}.krt:disabled{opacity:.5}\n@media (max-height:620px){#endTitle{font-size:23px}#end .card{gap:5px;padding:8px 10px}#end .krt{min-height:34px;padding:4px 14px;font-size:13px}.erow{padding-top:3px;padding-bottom:3px}#end .rw{padding:4px 10px;font-size:17px}}@media (max-width:400px){#again{font-size:21px;padding:9px 8px;white-space:nowrap}}\n.nos{text-align:center}.prow small em{font-style:normal;font-weight:800;color:#fff;background:var(--red);border-radius:7px;padding:1px 7px}\n#res.lk button,#end.lk button{'),
   ('/* FLIX SES */', '@@SHARE@@\n/* FLIX SES */'),
 ])
 ed('build.py', [("VER='1.3.2' # FLIX SES", "VER='1.4' # FLIX SES, FLIX KART"), ("'@@MUSIC@@':rd(", "'@@SHARE@@':rd('../app/native/flix-share.js'),'@@MUSIC@@':rd("), ("for k in ['@@INTRO@@',", "for k in ['@@SHARE@@','@@INTRO@@',")])
