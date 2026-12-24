@@ -236,7 +236,8 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .ph{width:78%;max-width:260px;align-self:center}
 .pug{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .pug div{display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:5px 8px;font-size:12.5px;line-height:1.2}
-.pug img{width:36px;height:36px;flex:none}
+.pug img{width:36px;height:36px;flex:none}.pug div{min-width:0;hyphens:auto;overflow-wrap:anywhere}.fi18n-pick button{background:#fff!important;color:#022753!important;border-color:#c9cfdb!important}.fi18n-pick button.on{background:#ffd41f!important;border-color:#022753!important}
+@media (max-width:360px){.pug div{font-size:11.5px;gap:6px;padding:5px 6px}.pug img{width:28px;height:28px}}
 .chl,.thl{display:flex;flex-direction:column;gap:6px}
 .chl div,.thl div{display:flex;align-items:center;gap:9px;background:#fff;border-radius:12px;padding:5px 8px}
 .chl img{width:46px;height:46px;border-radius:12px;flex:none;object-fit:cover}
@@ -301,7 +302,7 @@ html,body{position:fixed;inset:0;width:100%}img{-webkit-user-drag:none}
 <div id="pause" class="sheet" hidden><div class="in"><h2 data-en="Menu">Menü</h2><button id="resume" class="big" data-en="RESUME">DEVAM</button><button id="restart" class="ghost" data-en="Restart">Yeniden başla</button><button id="quit" class="ghost" data-en="Leave to menu">Menüye dön</button></div></div>
 <div id="how" class="sheet" hidden><div class="in"><button class="xbtn" data-close="how" aria-label="Kapat">✕</button><h2 id="howT"></h2><div id="howB"></div><div id="howDots"></div><div class="row"><button class="ghost" id="howPrev" style="flex:1"></button><button class="big" id="howNext" style="flex:1.4"></button></div></div></div>
 <div id="settings" class="sheet" hidden><div class="in"><h2 data-en="Settings">Ayarlar</h2>
-  <button class="srow" id="tLang"><span>Dil / Language</span><span id="sLang"></span></button>
+  <div class="srow langPick" data-flixlang></div>
   <button class="srow" id="tSound"><span data-en="Sound effects">Ses efektleri</span><span id="sSound"></span></button>
   <button class="srow" id="tMusic"><span data-en="Music">Müzik</span><span id="sMusic"></span></button>
   <button class="srow" data-flixlegal="legal"><span data-en="Legal">Yasal Bilgiler</span><span data-en="Open">Aç</span></button>

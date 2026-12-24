@@ -50,7 +50,7 @@ CARD = "()=>new Promise(r=>{const o=FlixShare.send;FlixShare.send=async(c,k)=>{F
 def card(g, sel, n):
     d = g.ev(CARD % sel); ok(d[0] == 1080 and d[1] == 1350, n + ': card 1080x1350, text: ' + d[3]); (OUT / ('kart-' + n + '.png')).write_bytes(base64.b64decode(d[2].split(',')[1]))
 def first(b):
-    for loc, want in [('tr-TR', 'tr'), ('de-DE', 'en')]:
+    for loc, want in [('tr-TR', 'tr'), ('de-DE', 'de'), ('pt-BR', 'en')]:
         g = G(b, lang=loc); ok(g.ev("()=>document.documentElement.lang") == want, 'first start %s opens in %s' % (loc, want)); g.shot('ilk-ana-' + loc[:2]); g.w(2500); g.shot('ilk-odul-' + loc[:2])
         if g.p.locator('#dayGo').is_visible(): g.tap('#dayGo'); g.w(400); g.tap('[data-close=daily]')
         g.w(300); g.tap('#play'); g.w(500); g.shot('ilk-mod-' + loc[:2]); g.tap('[data-m=macera]'); g.w(500); g.tap('#lvGrid button'); g.w(500); g.shot('ilk-hedef-' + loc[:2]); ok(g.ev("()=>document.querySelectorAll('#goalL li').length") == 4, 'first level explains the goal'); g.tap('#goalGo'); g.w(4500); g.shot('ilk-bolum-' + loc[:2]); g.close('first ' + loc)

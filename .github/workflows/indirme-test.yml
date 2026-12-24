@@ -70,7 +70,7 @@ jobs:
           set +e; OUT="$RUNNER_TEMP/out"
           UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;j=json.load(sys.stdin);c=[(r,d['name'],d['udid']) for r,ds in j['devices'].items() for d in ds if __import__('re').fullmatch(r'iPhone \d+( Pro)?',d['name'])];c.sort();print(c[-1][2])")
           xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b; xcrun simctl install "$UDID" "$APP"
-          for L in tr en; do
+          for L in tr de; do
             xcrun simctl launch --console-pty "$UDID" com.flixtoys.bomba -AppleLanguages "($L)" > "$OUT/console-$L.txt" 2>&1 & LP=$!
             sleep 30; xcrun simctl io "$UDID" screenshot "$OUT/sim-$L.png"; xcrun simctl spawn "$UDID" launchctl list | grep -i flixtoys > "$OUT/running-$L.txt"; xcrun simctl terminate "$UDID" com.flixtoys.bomba; kill $LP; done; head -c 60000 "$OUT/console-tr.txt" > "$OUT/c"; mv "$OUT/c" "$OUT/console-tr.txt"; true
       - name: Push the result
