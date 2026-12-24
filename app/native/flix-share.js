@@ -9,7 +9,7 @@
   let busy = false;
   async function send(cv, o) {
     if (busy) return 'busy'; busy = true;
-    const text = o.text + ' ' + LINK + o.game + '/', name = 'flix-' + o.game + '.png';
+    const I = window.FlixI18n, text = (I ? I.t(o.text) : o.text) + ' ' + LINK + o.game + '/', name = 'flix-' + o.game + '.png';
     try {
       if (native) {
         const P = Cap.Plugins || {}; if (!P.Filesystem || !P.Share) return 'failed';
