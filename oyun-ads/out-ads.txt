@@ -1,0 +1,43 @@
+ok   #resGo: presses during the first second are ignored
+ok   #resGo: mashing as the result appears does nothing
+ok   #resGo: no interstitial by itself in 5 s
+ok   #resGo double tap: one interstitial after the cover
+#resGo tap gap 10 ms, ad after [1045] ms
+ok   #resGo: the two taps were a fast double tap
+ok   #resGo double tap: no tap landed on the ad
+ok   #resGo then goes on: ['intro', False, 4]
+ok   ads #resGo: no page errors []
+ok   #resHome: presses during the first second are ignored
+ok   #resHome: mashing as the result appears does nothing
+ok   #resHome: no interstitial by itself in 5 s
+ok   #resHome double tap: one interstitial after the cover
+#resHome tap gap 8 ms, ad after [1046] ms
+ok   #resHome: the two taps were a fast double tap
+ok   #resHome double tap: no tap landed on the ad
+ok   #resHome then goes on: ['menu', False, 3]
+ok   ads #resHome: no page errors []
+ok   #again: presses during the first second are ignored
+ok   #again: mashing as the result appears does nothing
+ok   #again: no interstitial by itself in 5 s
+ok   #again double tap: one interstitial after the cover
+#again tap gap 4 ms, ad after [1051] ms
+ok   #again: the two taps were a fast double tap
+ok   #again double tap: no tap landed on the ad
+ok   #again then goes on: ['menu', True, None]
+ok   ads #again: no page errors []
+ok   #toHome: presses during the first second are ignored
+ok   #toHome: mashing as the result appears does nothing
+ok   #toHome: no interstitial by itself in 5 s
+ok   #toHome double tap: one interstitial after the cover
+#toHome tap gap 11 ms, ad after [1043] ms
+ok   #toHome: the two taps were a fast double tap
+ok   #toHome double tap: no tap landed on the ad
+ok   #toHome then goes on: ['menu', False, None]
+ok   ads #toHome: no page errors []
+[[], 0, 17151.5]
+ok   tapping without a pause: the ad is skipped, nothing is clicked
+ok   ads mash: no page errors []
+ok   rewarded ad only from its own button
+ok   no interstitial right after a rewarded ad
+ok   rewarded: no page errors []
+37/37 passed

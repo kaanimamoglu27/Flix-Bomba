@@ -1,0 +1,61 @@
+ok   native share sheet (ok): FLIX Bomba, Çimen Adası · Bölüm 7. Sürem: 0:05. Sen daha hızlı bitirir misin? https://www.flixgamestudios.com/indir/bomba/
+ok   ok -> message ''
+ok   sharing opens no ad
+ok   share ok: no page errors []
+ok   native share sheet (cancel): FLIX Bomba, Çimen Adası · Bölüm 7. Sürem: 0:05. Sen daha hızlı bitirir misin? https://www.flixgamestudios.com/indir/bomba/
+ok   cancel -> message ''
+ok   sharing opens no ad
+ok   share cancel: no page errors []
+ok   native share sheet (fail): FLIX Bomba, Çimen Adası · Bölüm 7. Sürem: 0:05. Sen daha hızlı bitirir misin? https://www.flixgamestudios.com/indir/bomba/
+ok   fail -> message 'Kart gönderilemedi, tekrar dene'
+ok   sharing opens no ad
+ok   share fail: no page errors []
+ok   shop: 5 products with store prices, free ad, restore, one true best value
+ok   shop fits []
+ok   shop: no page errors []
+ok   shop: 5 products with store prices, free ad, restore, one true best value
+ok   shop fits []
+ok   shop: no page errors []
+🎬
++60 🪶
+Reklam izle · bugün kalan 5
+İZLE
+
+Satın alma şu an açık değil. Tüyü maçlardan, bölümlerden ve günlük ödülden kazanabilirsin.
+
+↺
+Satın alımları geri yükle
+ok   no products: explained
+ok   no products: nothing sellable
+ok   no products: no page errors []
+ok   shop: 5 products with store prices, free ad, restore, one true best value
+ok   shop fits []
+ok   shop: no page errors []
+ok   shop: 5 products with store prices, free ad, restore, one true best value
+ok   shop fits []
+ok   shop: no page errors []
+🎬
++60 🪶
+Reklam izle · bugün kalan 5
+İZLE
+
+Satın alma şu an açık değil. Tüyü maçlardan, bölümlerden ve günlük ödülden kazanabilirsin.
+
+↺
+Satın alımları geri yükle
+ok   no products: explained
+ok   no products: nothing sellable
+ok   no products: no page errors []
+ok   no rating window on launch
+ok   rating window once on the res screen, no ad
+ok   review res: no page errors []
+ok   no rating window on launch
+ok   rating window once on the end screen, no ad
+ok   review end: no page errors []
+ok   no rating window on launch
+ok   rating window once on the endloss screen, no ad
+ok   review endloss: no page errors []
+[['open', 1, 16599.300000000047], ['closed', 1, 22601.599999999977]]
+ok   no rating window over the share sheet
+ok   review+share: no page errors []
+41/41 passed
