@@ -1,0 +1,16 @@
+App
+AppIcon60x60@2x.png
+AppIcon76x76@2x~ipad.png
+Assets.car
+Base.lproj
+capacitor.config.json
+config.xml
+en.lproj
+Frameworks
+GoogleMobileAdsResources.bundle
+Info.plist
+PkgInfo
+PrivacyInfo.xcprivacy
+public
+tr.lproj
+UserMessagingPlatformResources.bundle

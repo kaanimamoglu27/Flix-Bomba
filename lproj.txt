@@ -1,0 +1,13 @@
+/Users/runner/work/_temp/dd/Build/Products/Release-iphonesimulator/App.app/Base.lproj
+/Users/runner/work/_temp/dd/Build/Products/Release-iphonesimulator/App.app/en.lproj
+{
+  "CFBundleDisplayName" => "FLIX Bomb"
+  "NSPhotoLibraryAddUsageDescription" => "This is used to save your card to your photos."
+  "NSUserTrackingUsageDescription" => "This is used to show you more relevant ads. If you say no, the game works exactly the same."
+}
+/Users/runner/work/_temp/dd/Build/Products/Release-iphonesimulator/App.app/tr.lproj
+{
+  "CFBundleDisplayName" => "FLIX Bomb"
+  "NSPhotoLibraryAddUsageDescription" => "Paylaşım kartını fotoğraflarına kaydetmek için kullanılır."
+  "NSUserTrackingUsageDescription" => "Reklamları sana daha uygun göstermek için kullanılır. Hayır dersen oyun aynı şekilde çalışır."
+}

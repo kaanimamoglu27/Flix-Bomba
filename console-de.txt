@@ -1,0 +1,3 @@
+2026-12-24 09:48:39.840 App[7865:31468] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/6369ECD3-B67A-4160-98FA-FCF10837310D/Library/Cookies/com.flixtoys.bomba.binarycookies
+2026-12-24 09:48:40.772 App[7865:31468] [CdvPurchase.AppleAppStore.objc] Initialized.
+com.flixtoys.bomba: 7865
