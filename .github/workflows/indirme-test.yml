@@ -1,0 +1,102 @@
+# Yalnız guncelleme-indirme-test dalında çalışan deneme. Hiçbir mağazaya yükleme yapmaz.
+name: indirme test
+on:
+  push:
+    branches: ['guncelleme-indirme-test']
+permissions:
+  contents: write
+concurrency:
+  group: indirme-test
+  cancel-in-progress: true
+jobs:
+  derle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: |
+          set -eo pipefail; cp index.html /tmp/depo.html; python3 kaynak/build.py "$PWD/index.html"; cmp index.html /tmp/depo.html; cd app; node tools/test_flix_review.js | tail -1; mkdir -p www; cp ../index.html www/; python3 tools/app_scripts.py
+          mkdir ../d; cp -r www ../d/www
+      - uses: actions/upload-artifact@v4
+        with: {name: derleme, path: d}
+  oyun:
+    needs: derle
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        t: ['first', 'results', 'ads', 'native']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: actions/download-artifact@v4
+        with: {name: derleme, path: d}
+      - run: |
+          mkdir -p app/www; cp -r d/www/. app/www/; pip install -q playwright; sudo apt-get install -y -q fonts-noto-color-emoji >/dev/null
+          set +e; python3 indirme-test/test_bomba.py . out ${{ matrix.t }} 2>&1 | tee out-${{ matrix.t }}.txt; mkdir -p out; mv out-*.txt out/; mv out/ozet.txt out/ozet-${{ matrix.t }}.txt; true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "oyun-${{ matrix.t }}", path: out}
+  ios:
+    needs: derle
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: actions/download-artifact@v4
+        with: {name: derleme, path: d}
+      - name: Build
+        run: |
+          set -eo pipefail; OUT="$RUNNER_TEMP/out"; mkdir -p "$OUT"; cd app; npm ci; mkdir -p www; APP_VERSION=1.4 python3 ../kaynak/build.py "$PWD/www/index.html"; APP_VERSION=1.4 python3 tools/app_scripts.py; npx cap add ios --packagemanager CocoaPods
+          python3 tools/ios_admob.py; /usr/libexec/PlistBuddy -c 'Set :CFBundleDisplayName FLIX Bomb' ios/App/App/Info.plist; python3 tools/ads_audit.py | tee "$OUT/ads_audit.txt"
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO build | tail -n 30 | tee "$OUT/xcodebuild.txt"
+          APP=$(ls -d "$RUNNER_TEMP"/dd/Build/Products/Release-iphonesimulator/*.app | head -1); echo "APP=$APP" >> $GITHUB_ENV
+          ls "$APP" | tee "$OUT/app.txt"; plutil -p "$APP/Info.plist" > "$OUT/info.txt"; plutil -p "$APP/PrivacyInfo.xcprivacy" >> "$OUT/info.txt"; for l in "$APP"/*.lproj; do echo "$l"; plutil -p "$l/InfoPlist.strings" 2>/dev/null; done > "$OUT/lproj.txt"
+      - name: Simulator
+        run: |
+          set +e; OUT="$RUNNER_TEMP/out"
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;j=json.load(sys.stdin);c=[(r,d['name'],d['udid']) for r,ds in j['devices'].items() for d in ds if d['name'].startswith('iPhone') and 'SE' not in d['name']];c.sort();print(c[-1][2])")
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b; xcrun simctl install "$UDID" "$APP"
+          for L in tr en de; do
+            xcrun simctl launch --console-pty "$UDID" com.flixtoys.bomba -AppleLanguages "($L)" > "$OUT/console-$L.txt" 2>&1 & LP=$!
+            sleep 30; xcrun simctl io "$UDID" screenshot "$OUT/sim-$L.png"; xcrun simctl spawn "$UDID" launchctl list | grep -i flixtoys > "$OUT/running-$L.txt"; xcrun simctl terminate "$UDID" com.flixtoys.bomba; kill $LP; done; head -c 60000 "$OUT/console-tr.txt" > "$OUT/c"; mv "$OUT/c" "$OUT/console-tr.txt"; true
+      - name: Push the result
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/out"; git init -q; git checkout -q -b guncelleme-indirme-sonuc-ios; git add -A; git -c user.name=ci -c user.email=ci@example.com commit -qm "indirme test ios ${{ github.run_id }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" guncelleme-indirme-sonuc-ios
+  android:
+    needs: derle
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 21}
+      - uses: actions/download-artifact@v4
+        with: {name: derleme, path: d}
+      - run: |
+          set -eo pipefail; mkdir -p out; pip install -q pillow; cd app; npm ci --no-audit --no-fund; mkdir -p www; python3 ../kaynak/build.py "$PWD/www/index.html"; APP_VERSION=1.4 python3 tools/app_scripts.py
+          [ -d node_modules/@capacitor/android ] || npm install --no-save --no-audit --no-fund "@capacitor/android@$(node -p "require('@capacitor/core/package.json').version")"
+          npx cap add android; npx cap sync android; APP_VERSION=1.4 BUILD_NUMBER=1 python3 tools/android_setup.py; cd android; ./gradlew -q assembleDebug 2>&1 | tail -30; ls -la app/build/outputs/apk/debug | tee ../../out/apk.txt; cat app/src/main/assets/capacitor.plugins.json > ../../out/plugins.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: android, path: out}
+  sonuc:
+    needs: [derle, oyun, android]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: s}
+      - run: |
+          cd s; git init -q; git checkout -q -b guncelleme-indirme-sonuc; git add -A; git -c user.name=ci -c user.email=ci@example.com commit -qm "indirme test ${{ github.run_id }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" guncelleme-indirme-sonuc
