@@ -100,6 +100,8 @@
     },
     // localized price string from the store, e.g. "₺119,99"; null until the store has loaded
     price(id) { const p = store && store.get(id); return p && p.pricing ? p.pricing.price : null; },
+    // the same price as a number (millionths), used only to compare feather packs; 0 until the store has loaded
+    micros(id) { const p = store && store.get(id); return (p && p.pricing && p.pricing.priceMicros) || 0; },
     // called by the game once __fkuGrant exists: delivers purchases that were approved before it loaded
     flush() { for (const t of waiting.splice(0)) if (deliver(t)) t.verify(); syncOwned(); },
     haptic

@@ -1,7 +1,7 @@
 // ===== Flix Bomba game =====
 // Grid rules and the bot's "flee / bomb the crate / hunt" loop follow MattSkala/html5-bombergirl (MIT); rewritten for 3D with pathfinding.
 const $ = (id) => document.getElementById(id);
-const VERSION = '1.3.1';
+const VERSION = '1.4'; // FLIX KART
 const SAVE_KEY = 'flix_bomba1';
 let SV = { char: 'flix', diff: 1, sound: true, music: true, wins: 0, games: 0, seenHow: false, mac: 0, bul: 0 };
 try { Object.assign(SV, JSON.parse(localStorage.getItem(SAVE_KEY) || '{}')); } catch (e) {}
@@ -103,6 +103,8 @@ function webAd(kind) {
 async function adRewarded() { let ok; if (window.FlixAds) ok = (await window.FlixAds.showRewarded(5000)) === 'rewarded'; else if (NATIVE) ok = false; else ok = await webAd('rewarded'); if (ok) lastRewardAt = Date.now(); return ok; }
 async function adInter() { if (SV.noads || Date.now() - lastRewardAt < 90000) return false; if (window.FlixAds) return window.FlixAds.showInterstitial(); if (NATIVE) return false; return webAd('inter'); }
 async function maybeInter() { SV.played++; save(); if (SV.played % 3 === 0) await adInter(); }
+// rating prompt (app only, flix-review.js): every finished level or match counts, won or lost; asked while its result is still showing
+function reviewAsk(id) { if (!window.FlixReview) return; window.FlixReview.roundFinished(); window.FlixReview.maybeAsk(() => !$(id).hidden && !kartBusy && !leaving); }
 let leaving = false, lockUntil = 0;
 async function leaveResult(go) { if (leaving) return; leaving = true; AUD.play('ui'); try { await maybeInter(); } finally { leaving = false; } go(); }
 function lockResult(id) { lockUntil = performance.now() + 1000; const el = $(id); el.classList.add('lk'); setTimeout(() => el.classList.remove('lk'), 1000); }
@@ -113,7 +115,10 @@ if (SV.noads && window.FlixAds) window.FlixAds.setAdsRemoved(true);
 // shop
 const PACKS = [{ id: 'bomba_tuy_1000', n: 1000, price: '$0.99' }, { id: 'bomba_tuy_3500', n: 3500, price: '$2.99' }, { id: 'bomba_tuy_7000', n: 7000, price: '$4.99' }, { id: 'bomba_tuy_16000', n: 16000, price: '$9.99' }];
 const NOADS = { id: 'bomba_noads', price: '$2.99' }, FREE_AD = 60, FREE_AD_MAX = 5;
-const priceOf = (p) => (window.FlixNative && window.FlixNative.price && window.FlixNative.price(p.id)) || (NATIVE ? '…' : p.price);
+const priceOf = (p) => (window.FlixNative && window.FlixNative.price && window.FlixNative.price(p.id)) || (NATIVE ? '' : p.price);
+const SHOP_T0 = Date.now(), SHOP_WAIT = 10000; let shopT = 0;
+const perF = (p) => (NATIVE ? (window.FlixNative && window.FlixNative.micros && window.FlixNative.micros(p.id)) || 0 : +p.price.slice(1)) / p.n;
+function bestPack(L) { if (L.length < 2 || L.some((p) => !perF(p))) return null; const s = L.slice().sort((a, b) => perF(a) - perF(b)); return perF(s[0]) < perF(s[1]) ? s[0] : null; }
 window.addEventListener('flixprices', () => { if (!$('shop').hidden) renderShop(); });
 window.__fkuGrant = (id, tx) => {
   if (tx) { if (SV.tx.includes(tx)) return; SV.tx.push(tx); if (SV.tx.length > 80) SV.tx.shift(); }
@@ -129,8 +134,10 @@ function freeAdLeft() { if (SV.adDay !== dayKey()) { SV.adDay = dayKey(); SV.adN
 function renderShop() {
   const left = freeAdLeft(); $('shopTuy').textContent = '🪶 ' + fmtN(SV.tuy);
   gate(); let h = !hasAds() ? '' : '<button class="prow" data-s="ad"' + (left > 0 ? '' : ' disabled') + '><span>🎬</span><div><b>+' + FREE_AD + ' 🪶</b><small>' + T('Reklam izle · bugün kalan ', 'Watch an ad · left today ') + Math.max(0, left) + '</small></div><i>' + T('İZLE', 'WATCH') + '</i></button>';
-  if (hasIap()) PACKS.forEach((p, i) => { h += '<button class="prow" data-s="' + i + '"><span>🪶</span><div><b>' + fmtN(p.n) + T(' tüy', ' feathers') + '</b><small>' + [T('Küçük kese', 'Small pouch'), T('Dolu kese', 'Full pouch'), T('Sandık', 'Chest'), T('Hazine', 'Treasure')][i] + '</small></div><i>' + priceOf(p) + '</i></button>'; });
-  if (hasIap() && (!NATIVE || window.FlixAds)) h += '<button class="prow" data-s="noads"' + (SV.noads ? ' disabled' : '') + '><span>🚫</span><div><b>' + T('Reklamları kaldır', 'Remove ads') + '</b><small>' + T('Maç arası reklamlar kapanır', 'No more ads between matches') + '</small></div><i>' + (SV.noads ? '✓' : priceOf(NOADS)) + '</i></button>';
+  const sale = hasIap() ? PACKS.filter(priceOf) : [], best = bestPack(sale); PACKS.forEach((p, i) => { if (!sale.includes(p)) return; h += '<button class="prow" data-s="' + i + '"><span>🪶</span><div><b>' + fmtN(p.n) + T(' tüy', ' feathers') + '</b><small>' + (p === best ? '<em>' + T('En uygun', 'Best value') + '</em> ' : '') + [T('Küçük kese', 'Small pouch'), T('Dolu kese', 'Full pouch'), T('Sandık', 'Chest'), T('Hazine', 'Treasure')][i] + '</small></div><i>' + priceOf(p) + '</i></button>'; });
+  if (hasIap() && (!NATIVE || window.FlixAds) && (SV.noads || priceOf(NOADS))) h += '<button class="prow" data-s="noads"' + (SV.noads ? ' disabled' : '') + '><span>🚫</span><div><b>' + T('Reklamları kaldır', 'Remove ads') + '</b><small>' + T('Maç arası reklamlar kapanır', 'No more ads between matches') + '</small></div><i>' + (SV.noads ? '✓' : priceOf(NOADS)) + '</i></button>';
+  if (NATIVE && hasIap() && !sale.length && !priceOf(NOADS)) { const wait = SHOP_T0 + SHOP_WAIT - Date.now(); clearTimeout(shopT); if (wait > 0) shopT = setTimeout(() => { if (!$('shop').hidden) renderShop(); }, wait + 50);
+    h += '<p class="nos">' + (wait > 0 ? T('Mağaza yükleniyor…', 'Loading the store…') : T('Satın alma şu an açık değil. Tüyü maçlardan, bölümlerden ve günlük ödülden kazanabilirsin.', 'Purchases are not open right now. You can earn feathers from matches, levels and the daily reward.')) + '</p>'; }
   if (NATIVE && hasIap() && window.FlixNative.restore) h += '<button class="prow" data-s="rest"><span>↺</span><div><b>' + T('Satın alımları geri yükle', 'Restore purchases') + '</b></div><i></i></button>';
   if (!h) h = '<p style="text-align:center;margin:6px 0">' + T('Tüy kazanmak için maç oyna, bölümleri geç ve günlük ödülünü topla.', 'Play matches, clear levels and collect your daily reward to earn feathers.') + '</p>';
   $('shopRows').innerHTML = h;
@@ -708,12 +715,12 @@ function payout(rw, where) {
 }
 async function doubleAd(e) { const b = e.currentTarget; if (!lastRw || b.disabled) return; b.disabled = true; if (await adRewarded()) { SV.tuy += lastRw; save(); toast('+' + lastRw + ' 🪶'); AUD.play('pick'); lastRw = 0; b.hidden = true; } else { b.disabled = false; toast(T('Reklam şu an hazır değil', 'No ad ready right now')); } }
 function endMatch(top) {
-  G.state = 'matchEnd'; clearRound(); const me = G.players[0], won = top === me; SV.games++; if (won) SV.wins++;
+  G.state = 'matchEnd'; kartSet('end', kartEnd()); clearRound(); const me = G.players[0], won = top === me; SV.games++; if (won) SV.wins++;
   payout(won ? [80, 60] : [20 + me.wins * 10, 20 + me.wins * 10], 'end'); adScreen('over');
   $('endTitle').textContent = won ? T('ŞAMPİYON SENSİN!', 'YOU ARE THE CHAMPION!') : top.nm + T(' kazandı', ' wins'); $('endSub').textContent = won ? T('Toplam galibiyet: ', 'Total wins: ') + SV.wins : T('Bu sefer olmadı. Rövanş?', 'Not this time. Rematch?');
   $('endRows').innerHTML = G.players.slice().sort((a, b) => b.wins - a.wins).map((p) => '<div class="erow' + (p === me ? ' me' : '') + '">' + avHTML(p.av, 36) + '<span>' + escH(p.nm) + (p === me ? T(' (sen)', ' (you)') : '') + ' <small>' + T('Sv ', 'Lv ') + p.lv + '</small></span><b>' + p.wins + '</b></div>').join('');
   $('again').textContent = G.mode === 'online' ? T('ODAYA DÖN', 'BACK TO ROOM') : T('YENİ MAÇ', 'NEW MATCH');
-  showStageChar(top.ch.id, top.sk); G.stageWin = true; $('pause').hidden = true; show('end'); lockResult('end'); AUD.music('menu'); AUD.play(won ? 'win' : 'lose');
+  showStageChar(top.ch.id, top.sk); G.stageWin = true; $('pause').hidden = true; show('end'); lockResult('end'); AUD.music('menu'); AUD.play(won ? 'win' : 'lose'); reviewAsk('end');
 }
 function toMenu() { setTheme(0); G.state = 'menu'; G.stageWin = false; clearRound(); clearPlayers(); for (const id of ['res', 'pause']) $(id).hidden = true; G.paused = false; show('home'); renderHome(); AUD.music('menu'); adScreen('menu'); }
 function goHome() { NET.leave(); mmStop(); for (const id of ['lobby', 'modes', 'levels']) $(id).hidden = true; toMenu(); }
@@ -800,7 +807,7 @@ function showResult() {
   $('resStars').hidden = !stars; $('resStars').textContent = starStr(stars);
   $('resT').textContent = win ? (mac ? T('Bölüm ', 'Level ') : T('Bulmaca ', 'Puzzle ')) + L + T(' tamam', ' cleared') : G.resMsg;
   $('resS').textContent = win ? (L >= max ? (mac ? (w >= THEMES.length - 1 ? T('Bütün haritaları bitirdin!', 'You finished every map!') : T('Bu haritayı bitirdin! Sıradaki haritaya bak.', 'You finished this map! Check the next one.')) : T('Bütün bulmacaları bitirdin.', 'You finished every puzzle.')) : mac && stars < 3 ? T('Daha hızlı bitirirsen 3 yıldız alırsın.', 'Finish faster for 3 stars.') : T('Sıradaki seni bekliyor.', 'The next one is waiting.')) : m === 'bulmaca' ? T('İpucu: mor uyuyan bombalar patlama değince zincirleme patlar. Bomban sınırlı.', 'Hint: sleeping purple bombs go off when a blast touches them. Your bombs are limited.') : T('Canavarlara dokunma, kendi bombandan kaç ve süreye dikkat et.', 'Do not touch monsters, run from your own bombs and watch the clock.');
-  $('resGo').hidden = !win || L >= max; $('resRetry').textContent = win ? T('Tekrar oyna', 'Play again') : T('TEKRAR DENE', 'TRY AGAIN'); $('resRetry').className = win ? 'ghost' : 'big'; sheet('res', true); lockResult('res');
+  $('resGo').hidden = !win || L >= max; $('resRetry').textContent = win ? T('Tekrar oyna', 'Play again') : T('TEKRAR DENE', 'TRY AGAIN'); $('resRetry').className = win ? 'ghost' : 'big'; kartSet('res', kartRes(stars)); sheet('res', true); $('res').querySelector('.in').scrollTop = 0; lockResult('res'); reviewAsk('res');
 }
 let stageKey = '';
 function renderHome() {
@@ -893,6 +900,65 @@ function renderHow() { const P = howPages(); howI = Math.max(0, Math.min(P.lengt
 $('howBtn').addEventListener('click', () => { AUD.play('ui'); howI = 0; renderHow(); sheet('how', true); });
 $('howPrev').addEventListener('click', () => { AUD.play('ui'); howI--; renderHow(); });
 $('howNext').addEventListener('click', () => { AUD.play('ui'); if (howI >= howPages().length - 1) { sheet('how', false); return; } howI++; renderHow(); });
+
+// ===== v1.4: meydan okuma kartı =====
+// Biten bölümün ya da maçın gerçek sonucu 1080x1350 resme çizilir (harita, süre, yıldız ya da raunt, oyuncunun karakteri) ve telefonun
+// paylaşma penceresine gider (app/native/flix-share.js, window.FlixShare). Ödülü yoktur; sonuç ekranındaki reklam düğmelerinden ayrı durur.
+let KART = null, kartBusy = false;
+const tmTxt = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s) % 60).padStart(2, '0');
+// one frame of the real board, taken while it is still standing
+function boardShot(w, h) {
+  const c = new THREE.PerspectiveCamera(26, w / h, 0.5, 120), v = V3(), sh = sun.shadow.camera, X = COLS / 2 + 0.7, Z = ROWS / 2 + 0.7; let d = 12;
+  const pts = []; for (const x of [-X, X]) for (const z of [-Z, Z]) pts.push([x, 0, z], [x, 1, z]);
+  for (; d < 60; d += 0.5) { c.position.set(0, Math.sin(0.98) * d, Math.cos(0.98) * d); c.lookAt(0, 0, 0); c.updateMatrixWorld(); if (pts.every((q) => { v.set(q[0], q[1], q[2]).project(c); return Math.abs(v.x) < 1.02 && Math.abs(v.y) < 1.02; })) break; }
+  sun.target.position.set(0, 0, 0); sun.position.set(-6, 14, 7); sun.target.updateMatrixWorld();
+  renderer.setPixelRatio(1); renderer.setSize(w * 2, h * 2, false); renderer.render(scene, c);
+  const o = document.createElement('canvas'); o.width = w; o.height = h; const x = o.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(canvas, 0, 0, w, h); fitCamera(); renderer.render(scene, cam); return o;
+}
+function kartSet(id, k) { KART = null; const b = $(id + 'Kart'); b.hidden = !k; b.disabled = false; b.textContent = T('💥 Arkadaşına meydan oku', '💥 Challenge a friend'); if (!k) return; try { KART = Object.assign({ th: G.th, ch: SV.char, sk: SV.sk[SV.char] | 0, shot: boardShot(640, 640) }, k); } catch (e) { console.warn('kart', e); b.hidden = true; } }
+async function drawKart(K) {
+  const W = 1080, H = 1350, NAVY = '#022753', YEL = '#ffd41f', RED = '#e22511', hex = (n) => '#' + n.toString(16).padStart(6, '0');
+  const D = (px) => "400 " + px + "px 'Lilita One', 'Arial Black', sans-serif", B = (px) => '900 ' + px + 'px Nunito, system-ui, sans-serif';
+  try { await Promise.all([document.fonts.load(D(60), 'BÖĞŞ'), document.fonts.load(B(30), 'öğş')]); } catch (e) {}
+  const pic = (src) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
+  const [logo, hero] = await Promise.all([pic(document.querySelector('#home .top img').src), pic(portrait(K.ch, K.sk, 720))]);
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d'), TAU2 = Math.PI * 2; c.lineJoin = 'round';
+  const fit = (t, px, max, f) => { c.font = f(px); while (c.measureText(t).width > max && px > 20) c.font = f(--px); return px; };
+  const toon = (t, x, y, fill, lw) => { c.strokeStyle = NAVY; c.lineWidth = lw; c.strokeText(t, x, y + lw * 0.45); c.strokeText(t, x, y); c.fillStyle = fill; c.fillText(t, x, y); };
+  const burst = (x, y, r1, r2, n, rot, fill) => { c.beginPath(); for (let i = 0; i < n * 2; i++) { const a = rot + i / (n * 2) * TAU2, r = i % 2 ? r2 : r1 * (0.92 + 0.08 * Math.cos(i * 2.7)); c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } c.closePath(); c.fillStyle = fill; c.fill(); };
+  // comic page in the colours of the map: rays, halftone dots
+  const sky = hex(K.th.sky); c.fillStyle = sky; c.fillRect(0, 0, W, H); c.save(); c.translate(560, 640); c.fillStyle = 'rgba(255,255,255,.13)'; for (let i = 0; i < 18; i++) { c.rotate(TAU2 / 18); c.beginPath(); c.moveTo(0, 0); c.lineTo(1300, -115); c.lineTo(1300, 115); c.fill(); } c.restore();
+  c.fillStyle = 'rgba(2,39,83,.2)'; for (let y = 0; y < 17; y++) for (let x = 0; x < 30; x++) { const r = 11 - y * 0.62; if (r > 0.6) { c.beginPath(); c.arc(x * 38 + (y % 2) * 19, y * 33 + 4, r, 0, TAU2); c.fill(); } }
+  // title
+  c.textAlign = 'left'; c.textBaseline = 'alphabetic'; if (logo) c.drawImage(logo, 54, 40, 150 * logo.width / logo.height, 150);
+  c.save(); c.translate(236, 158); c.rotate(-0.035); c.font = D(136); toon('BOMBA', 0, 0, YEL, 22); c.restore();
+  // the board, in a thick comic frame
+  c.save(); c.translate(372, 610); c.rotate(-0.05); c.fillStyle = 'rgba(2,39,83,.35)'; c.beginPath(); c.roundRect(-312, -296, 652, 652, 44); c.fill(); c.fillStyle = NAVY; c.beginPath(); c.roundRect(-332, -322, 664, 664, 46); c.fill(); c.fillStyle = YEL; c.beginPath(); c.roundRect(-320, -310, 640, 640, 36); c.fill(); c.save(); c.beginPath(); c.roundRect(-306, -296, 612, 612, 26); c.clip(); c.drawImage(K.shot, -306, -296, 612, 612); c.restore();
+  c.textAlign = 'center'; c.font = D(46); const rp = fit(K.where, 46, 560, D), rw = c.measureText(K.where).width + 56; c.fillStyle = NAVY; c.beginPath(); c.roundRect(-rw / 2 - 6, -360, rw + 12, 84, 24); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.roundRect(-rw / 2, -354, rw, 72, 20); c.fill(); c.fillStyle = NAVY; c.fillText(K.where, 0, -318 + rp * 0.34); c.restore();
+  // blast with the result
+  const bx = 822, by = 442; burst(bx, by + 10, 262, 176, 13, 0.1, NAVY); burst(bx, by, 244, 164, 13, 0.1, RED); burst(bx, by, 205, 140, 13, 0.3, '#ff8a1f'); burst(bx, by, 168, 118, 13, 0.12, '#fff3a0');
+  c.textAlign = 'center'; c.fillStyle = NAVY; fit(K.label, 40, 210, D); c.fillText(K.label, bx, by - 46); fit(K.big, 124, 262, D); toon(K.big, bx, by + 58, RED, 16);
+  if (K.stars) for (let i = 0; i < 3; i++) { const sx = 194 + i * 172, sy = 938 - (i === 1 ? 14 : 0), on = i < K.stars, st = (r) => { c.beginPath(); for (let j = 0; j < 10; j++) { const a = -Math.PI / 2 + j / 10 * TAU2, q = j % 2 ? r * 0.52 : r; c.lineTo(sx + Math.cos(a) * q, sy + Math.sin(a) * q); } c.closePath(); }; st(84); c.strokeStyle = NAVY; c.lineWidth = 22; c.stroke(); c.fillStyle = on ? YEL : '#dfe6f2'; c.fill(); }
+  // the player's own character
+  if (hero) { c.save(); c.shadowColor = 'rgba(2,39,83,.45)'; c.shadowBlur = 26; c.shadowOffsetY = 14; c.drawImage(hero, 470, 480, 700, 700); c.restore(); }
+  // dare
+  c.fillStyle = NAVY; c.beginPath(); c.moveTo(0, 1106); c.lineTo(W, 1070); c.lineTo(W, H); c.lineTo(0, H); c.fill(); c.fillStyle = YEL; c.beginPath(); c.moveTo(0, 1096); c.lineTo(W, 1060); c.lineTo(W, 1072); c.lineTo(0, 1108); c.fill();
+  c.textAlign = 'center'; c.fillStyle = YEL; fit(K.dare[0], 70, 980, D); c.fillText(K.dare[0], W / 2, 1176); c.fillStyle = '#fff'; fit(K.dare[1], 58, 980, D); c.fillText(K.dare[1], W / 2, 1244);
+  c.fillStyle = '#bfe2ff'; fit(T('FLIX Bomba · App Store ve Google Play’de ücretsiz', 'FLIX Bomba · Free on the App Store and Google Play'), 33, 980, B); c.fillText(T('FLIX Bomba · App Store ve Google Play’de ücretsiz', 'FLIX Bomba · Free on the App Store and Google Play'), W / 2, 1308);
+  return cv;
+}
+async function kartSend(e) { const b = e.currentTarget, K = KART; if (!K || kartBusy) return; kartBusy = true; AUD.play('ui'); b.disabled = true; let r = 'failed';
+  try { if (window.FlixShare) r = await window.FlixShare.send(await drawKart(K), { game: 'bomba', title: 'FLIX Bomba', text: K.text }); } catch (er) { console.warn('kart', er); } kartBusy = false; b.disabled = false;
+  if (r === 'failed') toast(T('Kart gönderilemedi, tekrar dene', 'Could not send the card, try again')); else if (r === 'saved') toast(T('Kart kaydedildi', 'Card saved')); }
+$('resKart').addEventListener('click', kartSend); $('endKart').addEventListener('click', kartSend);
+// what the card says, only from the finished round
+function kartRes(stars) { const m = G.mode, L = G.opt.level, win = G.resWin; if (m === 'macera') { const t = tmTxt((G.timeMax || 180) - Math.max(0, G.time)), map = T(G.th.n[0], G.th.n[1]), where = map + T(' · Bölüm ', ' · Level ') + L;
+    return win ? { where, stars, label: T('SÜREM', 'MY TIME'), big: t, dare: [T('Bu bölümü geçtim!', 'I cleared this level!'), T('Sen daha hızlı bitirir misin?', 'Can you finish it faster?')], text: T('FLIX Bomba, ' + where + '. Sürem ' + t + '. Sen daha hızlı bitirir misin?', 'FLIX Bomba, ' + where + '. My time: ' + t + '. Can you finish it faster?') }
+      : { where, label: T('YANDIM', 'BLOWN UP'), big: T('BOM!', 'BOOM!'), dare: [T('Bu bölüm beni patlattı.', 'This level blew me up.'), T('Sen geçebilir misin?', 'Can you clear it?')], text: T('FLIX Bomba, ' + where + '. Bu bölüm beni patlattı, sen geçebilir misin?', 'FLIX Bomba, ' + where + '. This level blew me up, can you clear it?') }; }
+  if (m === 'bulmaca' && win) return { where: T('Bulmaca ', 'Puzzle ') + L + ' / ' + PUZ.length, label: T('BULMACA ', 'PUZZLE ') + L, big: T('TAMAM', 'SOLVED'), dare: [T('Bombam sayılıydı, yetti!', 'Few bombs, and enough!'), T('Sen çözebilir misin?', 'Can you solve it?')], text: T('FLIX Bomba, bulmaca ' + L + ' tamam. Sen çözebilir misin?', 'FLIX Bomba, puzzle ' + L + ' solved. Can you solve it?') };
+  return null; }
+function kartEnd() { const me = G.players[0], o = G.players.slice(1).reduce((a, p) => Math.max(a, p.wins), 0), s = me.wins + ' - ' + o, map = T(G.th.n[0], G.th.n[1]); if (me.wins < WINS) return null;
+  return { where: T('Arena · ', 'Arena · ') + map, label: T('ŞAMPİYON', 'CHAMPION'), big: s, dare: [T('Arenada son ayakta kalan benim!', 'Last one standing in the arena!'), T('Sen kaç raunt alırsın?', 'How many rounds can you win?')], text: T('FLIX Bomba arenasını ' + s + ' kazandım. Sen kaç raunt alırsın?', 'I won the FLIX Bomba arena ' + s + '. How many rounds can you win?') }; }
 
 // ---------- loop ----------
 let last = performance.now();

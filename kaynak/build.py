@@ -4,14 +4,14 @@
 import base64,os,re,sys
 out=os.path.abspath(sys.argv[1]) if len(sys.argv)>1 else None
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-VER='1.3.2' # FLIX SES
+VER='1.4' # FLIX SES, FLIX KART
 def rd(f): return open(f,encoding='utf-8').read()
 def strip(s): return re.sub(r'^export ','',s,flags=re.M)
 def safe(js): return js.replace('</script','<\\/script').replace('<!--','<\\!--')
 logo='data:image/webp;base64,'+base64.b64encode(open('logo_s.webp','rb').read()).decode()
 h=rd('shell.html')
-rep={'@@INTRO@@':rd('intro.html'),'@@LOGO@@':logo,'@@LEGAL@@':rd('flix-legal.js'),'@@MUSIC@@':rd('flix-ses.js')+rd('ses14.js'),'@@CHARS@@':rd('chars.js'),'@@WORLD@@':rd('world.js'),'@@GAME@@':rd('game.js'),'@@VER@@':VER}
-for k in ['@@INTRO@@','@@LOGO@@','@@LEGAL@@','@@MUSIC@@','@@CHARS@@','@@WORLD@@','@@GAME@@','@@VER@@']: h=h.replace(k,rep[k])
+rep={'@@INTRO@@':rd('intro.html'),'@@LOGO@@':logo,'@@LEGAL@@':rd('flix-legal.js'),'@@SHARE@@':rd('../app/native/flix-share.js'),'@@MUSIC@@':rd('flix-ses.js')+rd('ses14.js'),'@@CHARS@@':rd('chars.js'),'@@WORLD@@':rd('world.js'),'@@GAME@@':rd('game.js'),'@@VER@@':VER}
+for k in ['@@SHARE@@','@@INTRO@@','@@LOGO@@','@@LEGAL@@','@@MUSIC@@','@@CHARS@@','@@WORLD@@','@@GAME@@','@@VER@@']: h=h.replace(k,rep[k])
 # fonts: no Google Fonts request
 m=re.search(r'<link rel="stylesheet" href="https://fonts\.googleapis\.com[^>]*>',h); assert m,'font link'
 h=h.replace(m.group(0),'<style>'+rd('fonts.css')+'</style>')

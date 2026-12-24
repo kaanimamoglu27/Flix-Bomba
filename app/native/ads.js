@@ -168,7 +168,7 @@
   }
 
   // Touch lock before an interstitial: a full-screen cover swallows taps until the finger has been still for 1 s
-  // (3 s at most) and stays until the ad is closed, so a double tap on "next" can never land on the ad.
+  // and stays until the ad is closed, so a double tap on "next" can never land on the ad. Still tapping after 3 s: no ad this time.
   const GATE_MS = 1000, GATE_MAX_MS = 3000;
   function tapGate() {
     showing = true;  // one full-screen ad at a time, also while the cover is up
@@ -180,7 +180,7 @@
     for (const k of ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'mouseup', 'click']) g.addEventListener(k, eat, {capture: true, passive: false});
     document.body.appendChild(g);
     return new Promise((res) => {
-      const tick = () => { const n = Date.now(); if (n - last >= GATE_MS || n - t0 >= GATE_MAX_MS) res(() => g.remove()); else setTimeout(tick, 50); };
+      const tick = () => { const n = Date.now(); if (n - last >= GATE_MS) res(() => g.remove()); else if (n - t0 >= GATE_MAX_MS) { g.remove(); res(null); } else setTimeout(tick, 50); };
       tick();
     });
   }
@@ -191,7 +191,7 @@
       if (Date.now() - lastReward < 90 * 1000) return false;  // never right after a rewarded ad
       const f = fmt.inter;
       if (f.state !== 'ready' || Date.now() - f.loadedAt > EXPIRE_MS) { load('inter'); return false; }  // never make the player wait
-      const ungate = await tapGate();
+      const ungate = await tapGate(); if (!ungate) { showing = false; return false; }
       try { return removed ? false : (await present('inter')).shown; } finally { ungate(); showing = false; }
     } catch (e) { console.warn('interstitial', e); showing = false; return false; }
   }
@@ -229,12 +229,10 @@
   };
 })();
 
-/* ---- Flix growth: App Store rating prompt and a card with the other Flix games ----
-   Lives in this file because every Flix game already loads ads.js. Both ride on FlixAds.showInterstitial(),
-   which the game calls between rounds, so neither can interrupt play:
-     - rating: the system prompt (plugin @capacitor-community/in-app-review), from the 2nd session and the 3rd break on,
-       at most 3 times and never twice within 60 days. The break that asks shows no ad.
-     - other games: one card per session at most, never two days in a row, not for players who bought "No Ads".
+/* ---- Flix growth: a card with the other Flix games ----
+   Lives in this file because every Flix game already loads ads.js. It rides on FlixAds.showInterstitial(),
+   which the game calls between rounds, so it cannot interrupt play. (The rating prompt is in flix-review.js.)
+     - other games: from the 2nd session and the 3rd break on, one card per session at most, never two days in a row, not for players who bought "No Ads".
    FlixAds.showMoreGames() opens the card from a menu button. State: localStorage 'flix_growth_v1'. Never throws. */
 (function () {
   const FA = window.FlixAds, Cap = window.Capacitor;
@@ -271,7 +269,7 @@
     const pick = []; for (let i = 0; i < Math.min(3, list.length); i++) pick.push(list[(S.seen + i) % list.length]);
     S.seen = (S.seen + 3) % Math.max(1, list.length); save(); open = true;
     return new Promise((resolve) => {
-      const L = lang(), t = T[L], rtl = L === 'ar', el = document.createElement('div');
+      let ready = false; const L = lang(), t = T[L], rtl = L === 'ar', el = document.createElement('div');
       el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', t[0]); el.dir = rtl ? 'rtl' : 'ltr';
       el.style.cssText = 'position:fixed;inset:0;z-index:2147483646;background:rgba(8,12,34,.78);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-user-select:none;user-select:none;opacity:0;transition:opacity .18s';
       const card = document.createElement('div');
@@ -295,22 +293,18 @@
         b.addEventListener('click', () => { try { window.open(storeUrl(g), '_blank'); } catch (e) {} close(); });
         row.appendChild(ic); row.appendChild(tx); row.appendChild(b); card.appendChild(row);
       }
-      x.addEventListener('click', close); el.addEventListener('click', (e) => { if (e.target === el) close(); });
+      x.addEventListener('click', close); el.addEventListener('click', (e) => { if (ready && e.target === el) close(); });
       el.appendChild(card); document.body.appendChild(el);
+      card.style.pointerEvents = 'none'; setTimeout(() => { card.style.pointerEvents = ''; ready = true; }, 900);  // the second tap of a double tap must not open a store
       requestAnimationFrame(() => { el.style.opacity = '1'; card.style.transform = 'scale(1)'; });
     });
   }
 
-  // called at every break between rounds; resolves 'review', 'promo' or null (then the normal interstitial runs)
+  // called at every break between rounds; resolves 'promo' or null (then the normal interstitial runs)
   async function atBreak() {
     S.breaks++; save();
-    const now = Date.now(), R = Cap.Plugins && Cap.Plugins.InAppReview;
+    const now = Date.now();
     if (S.sessions < 2 || S.breaks < 3) return null;
-    if (R && S.askN < 3 && now - S.askAt > 60 * DAY) {
-      S.askN++; S.askAt = now; save();
-      try { await R.requestReview(); } catch (e) { console.warn('review', e && e.message); }
-      return 'review';
-    }
     if (!removed && !promoShown && now - S.promoAt > DAY && others().length) {
       promoShown = true; S.promoAt = now; save();
       await showCard(); return 'promo';
