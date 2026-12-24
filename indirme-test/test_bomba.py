@@ -24,7 +24,8 @@ class G:
     def w(s, ms): s.p.wait_for_timeout(ms)
     def ev(s, j): return s.p.evaluate(j)
     def shot(s, n): s.p.screenshot(path=str(OUT / (n + '.png')))
-    def tap(s, sel): s.p.locator(sel).first.tap()
+    def tap(s, sel):  # a real touch at the middle of the button (some buttons pulse, so Playwright's own tap would wait for ever)
+        l = s.p.locator(sel).first; l.wait_for(state='visible'); s.ev("(()=>{const e=document.querySelector(%s),r=e.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)e.scrollIntoView({block:'center'})})()" % json.dumps(sel)); s.w(60); q = l.bounding_box(); s.p.touchscreen.tap(q['x'] + q['width'] / 2, q['y'] + q['height'] / 2)
     def at(s, sel): q = s.p.locator(sel).first.bounding_box(); return q['x'] + q['width'] / 2, q['y'] + q['height'] / 2
     def play(s, n=600): s.ev("()=>{__fb.sim(%d)}" % n)
     def close(s, t): ok(not s.errs, t + ': no page errors %s' % s.errs[:2]); s.ctx.close()
@@ -73,7 +74,7 @@ def ads(b):
     g = G(b, (390, 844), save(played=2), native={'prices': {}}); g.macera(0, 3, True, 4); g.w(1300); x, y = g.at('#resGo')
     for _ in range(45): g.p.touchscreen.tap(x, y); g.w(60)
     g.w(300); ok(g.ev("()=>__adTaps") == 0 and not g.ev("()=>__log.some(x=>x[0]==='ad')"), 'tapping without a pause: the ad is skipped, nothing is clicked'); g.close('ads mash')
-    g = G(b, (390, 844), save(played=0), native={'prices': {}}); g.macera(0, 3, True, 4); g.w(1200); g.p.locator('#resAd').tap(); g.w(400); ok(g.ev("()=>__log.some(x=>x[0]==='ad'&&x[1]==='rewarded')"), 'rewarded ad only from its own button'); g.w(2500); t0 = g.ev("()=>__fb.SV.played=2"); x, y = g.at('#resGo'); g.p.touchscreen.tap(x, y); g.w(3500); ok(g.ev("()=>__log.filter(x=>x[0]==='ad').length") == 1, 'no interstitial right after a rewarded ad'); g.close('rewarded')
+    g = G(b, (390, 844), save(played=0), native={'prices': {}}); g.macera(0, 3, True, 4); g.w(1200); g.tap('#resAd'); g.w(400); ok(g.ev("()=>__log.some(x=>x[0]==='ad'&&x[1]==='rewarded')"), 'rewarded ad only from its own button'); g.w(2500); t0 = g.ev("()=>__fb.SV.played=2"); x, y = g.at('#resGo'); g.p.touchscreen.tap(x, y); g.w(3500); ok(g.ev("()=>__log.filter(x=>x[0]==='ad').length") == 1, 'no interstitial right after a rewarded ad'); g.close('rewarded')
 def native(b):
     PR = {'bomba_tuy_1000': ['₺34,99', 34990000], 'bomba_tuy_3500': ['₺99,99', 99990000], 'bomba_tuy_7000': ['₺179,99', 179990000], 'bomba_tuy_16000': ['₺349,99', 349990000], 'bomba_noads': ['₺99,99', 99990000]}
     for share, want in (('ok', None), ('cancel', None), ('fail', 'gönderilemedi')):
