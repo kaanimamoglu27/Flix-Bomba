@@ -18,7 +18,7 @@ if (SV.lang !== 'tr' && SV.lang !== 'en') SV.lang = 'tr'; // Turkish is the defa
 if (!Array.isArray(SV.own)) SV.own = [...new Set(['flix', 'kick', SV.char])];
 if (!SV.own.includes(SV.char)) SV.char = 'flix';
 if (!SV.av) SV.av = { f: SV.char, bg: 0, fr: 0, st: 0 };
-if (!SV.name) SV.name = (SV.lang === 'en' ? 'Player' : 'Oyuncu') + (1000 + Math.floor(Math.random() * 9000));
+if (!SV.name) SV.name = (window.FlixI18n && FlixI18n.lang !== 'tr' ? 'Player' : 'Oyuncu') + (1000 + Math.floor(Math.random() * 9000));
 const T = (tr, en) => (SV.lang === 'en' ? en : window.FlixI18n && FlixI18n.lang !== 'tr' && FlixI18n.lang !== 'en' ? FlixI18n.t(tr) : tr);
 const escH = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmtN = (n) => Math.round(n).toLocaleString(SV.lang === 'en' ? 'en-US' : window.FlixI18n && FlixI18n.lang !== 'tr' && FlixI18n.lang !== 'ar' ? FlixI18n.lang : 'tr-TR');

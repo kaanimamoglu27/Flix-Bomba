@@ -236,7 +236,8 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .ph{width:78%;max-width:260px;align-self:center}
 .pug{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .pug div{display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:5px 8px;font-size:12.5px;line-height:1.2}
-.pug img{width:36px;height:36px;flex:none}
+.pug img{width:36px;height:36px;flex:none}.pug div{min-width:0;hyphens:auto;overflow-wrap:anywhere}.fi18n-pick button{background:#fff!important;color:#022753!important;border-color:#c9cfdb!important}.fi18n-pick button.on{background:#ffd41f!important;border-color:#022753!important}
+@media (max-width:360px){.pug div{font-size:11.5px;gap:6px;padding:5px 6px}.pug img{width:28px;height:28px}}
 .chl,.thl{display:flex;flex-direction:column;gap:6px}
 .chl div,.thl div{display:flex;align-items:center;gap:9px;background:#fff;border-radius:12px;padding:5px 8px}
 .chl img{width:46px;height:46px;border-radius:12px;flex:none;object-fit:cover}
