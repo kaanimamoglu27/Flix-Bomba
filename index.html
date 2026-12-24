@@ -5492,7 +5492,7 @@ let tipGo = null;
 function tip(kind, go) { if (SV.tip[kind] || G.auto) return go(); const t = TIPS[kind](); $('goalT').textContent = t[0]; $('goalL').innerHTML = t[1].map((s) => '<li>' + s + '</li>').join(''); tipGo = () => { SV.tip[kind] = 1; save(); go(); }; sheet('goal', true); }
 
 function applyLang() {
-  document.documentElement.lang = SV.lang; try { localStorage.setItem('flixLegalLang', SV.lang); } catch (e) {}
+  const PL = window.FlixI18n && FlixI18n.lang !== 'tr' ? FlixI18n.lang : SV.lang; document.documentElement.lang = PL; try { localStorage.setItem('flixLegalLang', PL === 'tr' ? 'tr' : 'en'); } catch (e) {}
   document.querySelectorAll('[data-en]').forEach((el) => { if (el.dataset.tr === undefined) el.dataset.tr = el.innerHTML; el.innerHTML = SV.lang === 'en' ? el.dataset.en : el.dataset.tr; });
   $('lobInput').placeholder = T('Oda kodu', 'Room code'); $('bPause').setAttribute('aria-label', T('Duraklat', 'Pause'));
 }
