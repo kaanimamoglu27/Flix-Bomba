@@ -1,6 +1,7 @@
 // Fake phone shell: Capacitor + AdMob + Share + Filesystem + InAppReview + store. Every tap that lands on the "ad" is counted.
 (() => { const O = window.__opt || {}; const L = {}; window.__log = []; const log = (k, v) => window.__log.push([k, v, Math.round(performance.now())]);
-  const fire = (ev, d) => (L[ev] || []).slice().forEach(f => f(d)); const wait = (ms) => new Promise(r => setTimeout(r, ms)); window.__adTaps = 0; window.__sent = []; window.__file = null;
+  const fire = (ev, d) => (L[ev] || []).slice().forEach(f => f(d)); const wait = (ms) => new Promise(r => setTimeout(r, ms)); window.__adTaps = 0; window.__ev = []; for (const k of ['pointerdown', 'pointerup', 'pointercancel', 'touchstart', 'touchcancel', 'click', 'contextmenu']) window.addEventListener(k, (e) => { window.__ev.push([k, (e.target.id || e.target.tagName) + '', Math.round(performance.now())]); if (window.__ev.length > 400) window.__ev.shift(); }, true);
+  window.__sent = []; window.__file = null;
   // __still = true holds the 3D drawing back (the CI machine draws in software, a frame can take a second): touches then arrive on time as on a phone
   { const raf = window.requestAnimationFrame.bind(window), q = []; window.__still = false; window.requestAnimationFrame = (f) => window.__still ? (q.push(f), 0) : raf(f); setInterval(() => { if (!window.__still) while (q.length) raf(q.shift()); }, 50); }
   const showAd = (kind, evDone, evReward) => { log('ad', kind); const d = document.createElement('div'); d.id = 'FAKEAD'; d.textContent = 'AD ' + kind; d.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#c0f;color:#fff;font:40px sans-serif;display:flex;align-items:center;justify-content:center';

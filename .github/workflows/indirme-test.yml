@@ -57,7 +57,7 @@ jobs:
           python3 tools/ios_admob.py; /usr/libexec/PlistBuddy -c 'Set :CFBundleDisplayName FLIX Bomb' ios/App/App/Info.plist; python3 tools/ads_audit.py | tee "$OUT/ads_audit.txt"
           xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO build | tail -n 30 | tee "$OUT/xcodebuild.txt"
           APP=$(ls -d "$RUNNER_TEMP"/dd/Build/Products/Release-iphonesimulator/*.app | head -1); echo "APP=$APP" >> $GITHUB_ENV
-          ls "$APP" | tee "$OUT/app.txt"; plutil -p "$APP/Info.plist" > "$OUT/info.txt"; plutil -p "$APP/PrivacyInfo.xcprivacy" >> "$OUT/info.txt"; for l in "$APP"/*.lproj; do echo "$l"; plutil -p "$l/InfoPlist.strings" 2>/dev/null; done > "$OUT/lproj.txt"
+          ls "$APP" | tee "$OUT/app.txt"; plutil -p "$APP/Info.plist" > "$OUT/info.txt"; plutil -p "$APP/PrivacyInfo.xcprivacy" >> "$OUT/info.txt"; for l in "$APP"/*.lproj; do echo "$l"; plutil -p "$l/InfoPlist.strings" 2>/dev/null || true; done > "$OUT/lproj.txt"
       - name: Simulator
         run: |
           set +e; OUT="$RUNNER_TEMP/out"
