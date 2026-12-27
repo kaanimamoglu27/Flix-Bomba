@@ -367,7 +367,7 @@ function explode(b) {
   parts.emit(wx(x), 0.5, wz(y), [0x2a80dc, 0x2fa043, 0xffd41f, 0xffffff], 10, 3.5, 0.1, 5, 0.9);
   for (const c of blastCells(x, y, b.range, G.grid, b.pierce)) {
     const k = key(c[0], c[1]), v = G.grid[c[1]][c[0]]; blasts.add(c[0], c[1], (c[2] || 0) * 0.03, FLAME + (G.fx.flame || 0) + 0.12); G.flames.set(k, Math.max(G.flames.get(k) || 0, FLAME + (G.fx.flame || 0))); G.fby.set(k, b.owner);
-    if (v >= 2) { G.grid[c[1]][c[0]] = 0; G.dirty = true; parts.emit(wx(c[0]), 0.5, wz(c[1]), v === 3 ? [0xffd41f, 0xf4a900, 0xffffff] : G.th.pc, 12, 3, 0.16, 4.5, 0.9);
+    if (v >= 2) { if (window.FlixGun && b.owner && b.owner === G.players[0]) FlixGun.step('kutu'); G.grid[c[1]][c[0]] = 0; G.dirty = true; parts.emit(wx(c[0]), 0.5, wz(c[1]), v === 3 ? [0xffd41f, 0xf4a900, 0xffffff] : G.th.pc, 12, 3, 0.16, 4.5, 0.9);
       const t = G.hidden.get(k); if (t) { G.hidden.delete(k); G.pending.push({ x: c[0], y: c[1], t: FLAME + (G.fx.flame || 0) + 0.02, type: t }); } if (k === G.doorCell && !G.door) revealDoor(); if (v === 3) updHud(); }
     else { const u = G.pus.get(k); if (u) { dyn.remove(u.m); G.pus.delete(k); } const ob = bombAt(c[0], c[1]); if (ob) { ob.fuse = Math.min(ob.fuse, 0.07 + (c[2] || 0) * 0.02); ob.chain = true; } }
   }
@@ -722,7 +722,7 @@ function payout(rw, where) {
 }
 async function doubleAd(e) { const b = e.currentTarget; if (!lastRw || b.disabled) return; b.disabled = true; if (await adRewarded()) { SV.tuy += lastRw; save(); toast('+' + lastRw + ' 🪶'); AUD.play('pick'); lastRw = 0; b.hidden = true; } else { b.disabled = false; toast(T('Reklam şu an hazır değil', 'No ad ready right now')); } }
 function endMatch(top) {
-  G.state = 'matchEnd'; kartSet('end', kartEnd()); clearRound(); setTheme(0); const me = G.players[0], won = top === me; SV.games++; if (won) SV.wins++;
+  G.state = 'matchEnd'; kartSet('end', kartEnd()); clearRound(); setTheme(0); const me = G.players[0], won = top === me; if (window.FlixGun) { FlixGun.round(); FlixGun.step('oyun'); if (won) FlixGun.step('kazan'); } SV.games++; if (won) SV.wins++;
   payout(won ? [80, 60] : [20 + me.wins * 10, 20 + me.wins * 10], 'end'); adScreen('over');
   $('endTitle').textContent = won ? T('ŞAMPİYON SENSİN!', 'YOU ARE THE CHAMPION!') : top.nm + T(' kazandı', ' wins'); $('endSub').textContent = won ? T('Toplam galibiyet: ', 'Total wins: ') + SV.wins : T('Bu sefer olmadı. Rövanş?', 'Not this time. Rematch?');
   $('endRows').innerHTML = G.players.slice().sort((a, b) => b.wins - a.wins).map((p) => '<div class="erow' + (p === me ? ' me' : '') + '">' + avHTML(p.av, 36) + '<span>' + escH(p.nm) + (p === me ? T(' (sen)', ' (you)') : '') + ' <small>' + T('Sv ', 'Lv ') + p.lv + '</small></span><b>' + p.wins + '</b></div>').join('');
@@ -751,7 +751,7 @@ function renderProf() {
 $('pfTabs').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (!b) return; pTab = b.dataset.t; PV = null; AUD.play('ui'); renderProf(); });
 $('pfGrid').addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (!b) return; const v = pTab === 'f' ? b.dataset.v : +b.dataset.v; AUD.play('ui');
   if (pOwned(pTab, v)) { SV.av[pTab] = v; PV = null; save(); renderHome(); } else PV = { tab: pTab, v, price: pPrice(pTab, v), av: Object.assign({}, SV.av, { [pTab]: v }) }; renderProf(); });
-$('pfBuy').addEventListener('click', () => { if (!PV) return; if (SV.tuy < PV.price) { toast(T('Tüy yetmiyor', 'Not enough feathers')); return; } SV.tuy -= PV.price; (PV.tab === 'bg' ? SV.bgs : PV.tab === 'fr' ? SV.frs : SV.sts).push(PV.v); SV.av[PV.tab] = PV.v; PV = null; save(); AUD.play('pick'); toast(T('Alındı ve takıldı!', 'Bought and equipped!')); renderProf(); renderHome(); });
+$('pfBuy').addEventListener('click', () => { if (!PV) return; if (SV.tuy < PV.price) { toast(T('Tüy yetmiyor', 'Not enough feathers')); sheet('prof', false); AUD.play('ui'); renderShop(); sheet('shop', true); return; } SV.tuy -= PV.price; (PV.tab === 'bg' ? SV.bgs : PV.tab === 'fr' ? SV.frs : SV.sts).push(PV.v); SV.av[PV.tab] = PV.v; PV = null; save(); AUD.play('pick'); toast(T('Alındı ve takıldı!', 'Bought and equipped!')); renderProf(); renderHome(); });
 $('pfName').addEventListener('change', () => { const n = $('pfName').value.replace(/[<>&"']/g, '').trim().slice(0, 14); if (n) SV.name = n; $('pfName').value = SV.name; save(); renderHome(); });
 $('pChip').addEventListener('click', () => { AUD.play('ui'); PV = null; renderProf(); sheet('prof', true); });
 // shop + daily reward
@@ -767,7 +767,7 @@ $('goalGo').addEventListener('click', () => { AUD.play('ui'); sheet('goal', fals
 
 $('roster').addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (!b) return; G.view = b.dataset.c; if (SV.own.includes(G.view)) { SV.char = G.view; save(); } AUD.play('ui'); renderHome(); });
 $('play').addEventListener('click', () => { AUD.init(); AUD.play('ui'); const id = G.view || SV.char;
-  if (!SV.own.includes(id)) { const pr = CH_PRICE[id]; if (SV.tuy < pr) { toast(T('Tüy yetmiyor. Maç kazan, günlük ödülü al.', 'Not enough feathers. Win matches, claim the daily reward.')); return; } SV.tuy -= pr; SV.own.push(id); SV.char = id; save(); AUD.play('win'); toast(T('Yeni karakter açıldı!', 'New character unlocked!')); renderHome(); return; }
+  if (!SV.own.includes(id)) { const pr = CH_PRICE[id]; if (SV.tuy < pr) { toast(T('Tüy yetmiyor. Maç kazan, günlük ödülü al.', 'Not enough feathers. Win matches, claim the daily reward.')); AUD.play('ui'); renderShop(); sheet('shop', true); return; } SV.tuy -= pr; SV.own.push(id); SV.char = id; save(); AUD.play('win'); toast(T('Yeni karakter açıldı!', 'New character unlocked!')); renderHome(); return; }
   renderHome(); sheet('modes', true); });
 $('modes').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (!b) return; AUD.play('ui'); const m = b.dataset.m;
   if (m === 'arena') { sheet('modes', false); tip('arena', () => mmStart('arena')); } else if (m === 'online') { sheet('modes', false); $('lobJoin').hidden = false; $('lobRoom').hidden = true; $('lobErr').textContent = ''; sheet('lobby', true); } else openLevels(m); });
@@ -807,7 +807,7 @@ const thName = (t) => t.icon + ' ' + T(t.n[0], t.n[1]);
 
 function showResult() {
   const m = G.mode, L = G.opt.level, win = G.resWin, mac = m === 'macera', max = mac ? PER : PUZ.length, w = G.opt.world | 0;
-  let rw = null, stars = 0;
+  let rw = null, stars = 0; if (window.FlixGun) { FlixGun.round(); FlixGun.step('oyun'); if (win) FlixGun.step('kazan'); }
   if (win && mac) { const fr = G.time / (G.timeMax || 180); stars = fr >= 0.5 ? 3 : fr >= 0.25 ? 2 : 1; const k = stKey(w, L), old = SV.st[k] | 0; if (stars > old) SV.st[k] = stars; rw = old ? [10 + (stars > old ? 10 : 0), 8] : [35 + G.eff * 3 + stars * 5, 30]; }
   else if (win) { const first = (SV.bul || 0) < L; if (first) SV.bul = L; rw = first ? [50, 30] : [5, 5]; }
   payout(rw, 'res'); adScreen('over');
@@ -846,7 +846,7 @@ function openLevels(m, w) {
   $('lvGrid').dataset.m = m; sheet('modes', false); sheet('levels', true);
 }
 $('lvTabs').addEventListener('click', (e) => { const b = e.target.closest('[data-w]'); if (!b) return; AUD.play('ui'); openLevels('macera', +b.dataset.w); });
-$('lvBuy').addEventListener('click', () => { if (SV.tuy < W_COST[lvW]) { toast(T('Tüy yetmiyor', 'Not enough feathers')); return; } SV.tuy -= W_COST[lvW]; SV.wOwn.push(lvW); save(); AUD.play('win'); toast(T('Yeni harita açıldı!', 'New map unlocked!')); renderHome(); openLevels('macera', lvW); });
+$('lvBuy').addEventListener('click', () => { if (SV.tuy < W_COST[lvW]) { toast(T('Tüy yetmiyor', 'Not enough feathers')); sheet('levels', false); AUD.play('ui'); renderShop(); sheet('shop', true); return; } SV.tuy -= W_COST[lvW]; SV.wOwn.push(lvW); save(); AUD.play('win'); toast(T('Yeni harita açıldı!', 'New map unlocked!')); renderHome(); openLevels('macera', lvW); });
 
 // skins: cosmetic only
 const RAR_N = { c: ['Sıradan', 'Common'], r: ['Nadir', 'Rare'], e: ['Epik', 'Epic'], l: ['Efsanevi', 'Legendary'] };
@@ -869,7 +869,7 @@ function renderSkins() {
 $('skinBtn').addEventListener('click', () => { AUD.play('ui'); skCh = G.view && CHARS.some((c) => c.id === G.view) ? G.view : SV.char; skSel = SV.sk[skCh] | 0; renderSkins(); sheet('skins', true); });
 $('skGrid').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (!b) return; AUD.play('ui'); skSel = +b.dataset.k; renderSkins(); });
 $('skGo').addEventListener('click', () => { const own = SV.skOwn[skCh];
-  if (!own.includes(skSel)) { const pr = RAR_PRICE[skSel]; if (SV.tuy < pr) { toast(T('Tüy yetmiyor', 'Not enough feathers')); return; } SV.tuy -= pr; own.push(skSel); AUD.play('win'); toast(T('Yeni skin açıldı!', 'New skin unlocked!')); } else AUD.play('pick');
+  if (!own.includes(skSel)) { const pr = RAR_PRICE[skSel]; if (SV.tuy < pr) { toast(T('Tüy yetmiyor', 'Not enough feathers')); sheet('skins', false); AUD.play('ui'); renderShop(); sheet('shop', true); return; } SV.tuy -= pr; own.push(skSel); AUD.play('win'); toast(T('Yeni skin açıldı!', 'New skin unlocked!')); } else AUD.play('pick');
   SV.sk[skCh] = skSel; save(); renderSkins(); renderHome(); });
 
 // visual how-to
@@ -960,6 +960,7 @@ async function drawKart(K) {
   c.fillStyle = NAVY; c.beginPath(); c.moveTo(0, 1106); c.lineTo(W, 1070); c.lineTo(W, H); c.lineTo(0, H); c.fill(); c.fillStyle = YEL; c.beginPath(); c.moveTo(0, 1096); c.lineTo(W, 1060); c.lineTo(W, 1072); c.lineTo(0, 1108); c.fill();
   c.textAlign = 'center'; c.fillStyle = YEL; fit(K.dare[0], 70, 980, D); c.fillText(K.dare[0], W / 2, 1176); c.fillStyle = '#fff'; fit(K.dare[1], 58, 980, D); c.fillText(K.dare[1], W / 2, 1244);
   c.fillStyle = '#bfe2ff'; fit(T('FLIX Bomba · Ücretsiz oyna · flixgamestudios.com', 'FLIX Bomba · Play free · flixgamestudios.com'), 33, 980, B); c.fillText(T('FLIX Bomba · Ücretsiz oyna · flixgamestudios.com', 'FLIX Bomba · Play free · flixgamestudios.com'), W / 2, 1308);
+  if (window.FlixGun) FlixGun.seal(c, 968, 104, 92);
   return cv;
 }
 async function kartSend(e) { const b = e.currentTarget, K = KART; if (!K || kartBusy) return; kartBusy = true; AUD.play('ui'); b.disabled = true; let r = 'failed';
@@ -987,7 +988,15 @@ function frame(now) {
   if (dt > 0) { fpsN++; fpsT += dt; if (fpsT > 2) { const avg = fpsT / fpsN; fpsN = fpsT = 0; if (avg > 0.024 && PRMAX > 1) { PRMAX = Math.max(1, PRMAX - 0.5); fitCamera(); } } }
 }
 setTheme(0); makePortraits(); fitCamera(); applyLang(); { const F = ['🪶', '🪶', '🪶', '✨', '🪶', '💣', '🪶', '⭐']; $('fz').innerHTML = F.map((c, i) => '<i style="left:' + (4 + i * 12.5) + '%;animation-duration:' + (9 + (i * 5) % 7) + 's;animation-delay:-' + (i * 2.3) + 's;font-size:' + (15 + (i * 7) % 11) + 'px">' + c + '</i>').join(''); } show('home'); renderHome(); AUD.want = 'menu'; adScreen('menu');
-setTimeout(() => { if (G.state === 'menu' && !MM.on && dailyState().can && !document.querySelector('.sheet:not([hidden])')) { dayGot = 0; renderDaily(); sheet('daily', true); } }, 3600);
+setTimeout(() => { if (G.state === 'menu' && !MM.on && dailyState().can && !(window.FlixGun && FlixGun.busy()) && !document.querySelector('.sheet:not([hidden])')) { dayGot = 0; renderDaily(); sheet('daily', true); } }, 3600);
+// ---- FLIX gün: first steps, welcome back, seasonal look (flix-gun.js) ----
+if (window.FlixGun) FlixGun.start({
+  menu: () => G.state === 'menu' && !MM.on && !document.querySelector('.sheet:not([hidden])'), probe: '#play', at: ['#home .links', 'afterend'], pill: 'align-self:flex-start;margin:2px 0 4px', snow: '#home', firstTop: '19%',
+  lang: () => window.FlixI18n ? FlixI18n.lang : document.documentElement.lang, old: () => !!(SV.games || SV.mac || SV.bul || Object.keys(SV.st || {}).length), seen: () => SV.day && SV.day.last ? Date.parse(SV.day.last) : 0,
+  ic: '🪶', first: 100, back: 150, partyDelay: 350, give: (n) => { SV.tuy += n; save(); renderHome(); }, sound: (k) => AUD.play(k === 'win' ? 'win' : k === 'ok' ? 'pick' : 'ui'),
+  look: {font: 'Nunito,system-ui,sans-serif', disp: "'Lilita One','Arial Black',sans-serif", canvas: "'Lilita One','Arial Black',sans-serif"},
+  steps: [{id: 'kutu', n: 5, t: {tr: '5 kutu patlat', en: 'Blow up 5 crates', fr: 'Fais sauter 5 caisses', de: 'Sprenge 5 Kisten', es: 'Explota 5 cajas', ar: 'فجّر 5 صناديق'}}, {id: 'oyun', n: 2, t: {tr: '2 oyun bitir', en: 'Finish 2 games', fr: 'Termine 2 parties', de: 'Beende 2 Spiele', es: 'Termina 2 partidas', ar: 'أكمل لعبتين'}}, {id: 'kazan', n: 1, t: {tr: 'Bir bölüm ya da maç kazan', en: 'Win a level or a match', fr: 'Gagne un niveau ou un match', de: 'Gewinne ein Level oder ein Match', es: 'Gana un nivel o una partida', ar: 'افز بمرحلة أو بمباراة'}}]
+});
 requestAnimationFrame(frame);
 window.__fb = { relock: lockResult, setTheme, THEMES, SKINS, portrait, renderSkins, openLevels, save, MM, mmStart, mmTick, mmStop, grant, renderHome, applyLang, lvInfo, dailyState, NET, startGame, PUZ, sim(n) { for (let i = 0; i < n; i++) update(1 / 60); }, G, SV, CHARS, startMatch, useAbility, placeBomb, IN, goHome };
 window.addEventListener('error', (e) => { const el = $('err'); if (el) { el.textContent = '⚠ ' + (e.message || 'Hata'); el.hidden = false; } });
