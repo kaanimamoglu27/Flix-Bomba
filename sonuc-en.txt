@@ -1,0 +1,150 @@
+ok yeni en se
+ok donen en se
+ok eski en se
+ok donemler en se
+ok kart en se
+   once {'st': {}, 'rounds': 0, 'last': 1806573603079, 'seenDay': 0, 'old': 0}
+   kutu {'st': {'kutu': 1}, 'rounds': 0, 'last': 1806573603079, 'seenDay': 0, 'old': 0}
+ok kasa en se
+ok yeni en max
+ok donen en max
+ok eski en max
+ok donemler en max
+   metin en donem | FLIX Bomba, Snow Valley · Level 7. My time: 0:06. Can you finish it faster?
+ok kart en max
+   once {'st': {}, 'rounds': 0, 'last': 1806573604468, 'seenDay': 0, 'old': 0}
+   kutu {'st': {'kutu': 1}, 'rounds': 0, 'last': 1806573604468, 'seenDay': 0, 'old': 0}
+ok kasa en max
+ok yeni fr se
+ok donen fr se
+ok eski fr se
+ok donemler fr se
+ok kart fr se
+   once {'st': {}, 'rounds': 0, 'last': 1806573603068, 'seenDay': 0, 'old': 0}
+   kutu {'st': {'kutu': 1}, 'rounds': 0, 'last': 1806573603068, 'seenDay': 0, 'old': 0}
+ok kasa fr se
+ok yeni fr max
+ok donen fr max
+ok eski fr max
+ok donemler fr max
+   metin fr donem | FLIX Bomba, Vallée enneigée · Niveau 7. Mon temps: 0:06. Tu peux finir plus vite ?
+ok kart fr max
+   once {'st': {}, 'rounds': 0, 'last': 1806573604364, 'seenDay': 0, 'old': 0}
+   kutu {'st': {'kutu': 1}, 'rounds': 0, 'last': 1806573604364, 'seenDay': 0, 'old': 0}
+ok kasa fr max
+== err 0
+== tr 0
+== cut 28
+   en | genis 4: 🎁 ['01-ilk-se', '02-adimlar-se', '04-uc-adim-se', '06-donem-se', '07-donem-pencere-se', '10-hosgeldin-se', '11-donem-disi-se', '12-eski-oyuncu-se', '13-yaz-se', '13-sonbahar-se', '14-yetmeyince-se', '01-ilk-max', '02-adimlar-max', '04-uc-adim-max', '06-donem-max', '07-donem-pencere-max', '10-hosgeldin-max', '11-donem-disi-max', '12-eski-oyuncu-max', '13-yaz-max', '13-sonbahar-max', '14-yetmeyince-max']
+   en | genis 6: ⭐ Your first steps 0/3 ['01-ilk-se', '02-adimlar-se', '14-yetmeyince-se', '01-ilk-max', '02-adimlar-max', '14-yetmeyince-max']
+   en | genis 165: PLAY ['02-adimlar-se']
+   en | genis 6: ⭐ Your first steps 3/3 ['04-uc-adim-se', '04-uc-adim-max']
+   en | genis 75: PLAY ['04-uc-adim-se']
+   en | genis 6: ❄️ Snow days until February 15 ['06-donem-se', '07-donem-pencere-se', '06-donem-max', '07-donem-pencere-max']
+   en | genis 158: PLAY ['10-hosgeldin-se']
+   en | genis 6: 🌸 Blossom days until May 10 ['12-eski-oyuncu-se', '12-eski-oyuncu-max']
+   en | genis 6: 🫧 Sea days until August 10 ['13-yaz-se', '13-yaz-max']
+   en | genis 108: PLAY ['13-yaz-se']
+   en | genis 6: 🏮 Lantern days until November 5 ['13-sonbahar-se', '13-sonbahar-max']
+   en | genis 13: PLAY ['14-yetmeyince-se']
+   en | genis 202: PLAY ['01-ilk-max']
+   en | genis 235: PLAY ['11-donem-disi-max']
+   fr | genis 4: 🎁 ['01-ilk-se', '02-adimlar-se', '04-uc-adim-se', '06-donem-se', '07-donem-pencere-se', '10-hosgeldin-se', '11-donem-disi-se', '12-eski-oyuncu-se', '13-yaz-se', '13-sonbahar-se', '14-yetmeyince-se', '01-ilk-max', '02-adimlar-max', '04-uc-adim-max', '06-donem-max', '07-donem-pencere-max', '10-hosgeldin-max', '11-donem-disi-max', '12-eski-oyuncu-max', '13-yaz-max', '13-sonbahar-max', '14-yetmeyince-max']
+   fr | genis 6: ⭐ Tes premiers pas 0/3 ['01-ilk-se', '02-adimlar-se', '14-yetmeyince-se', '01-ilk-max', '02-adimlar-max', '14-yetmeyince-max']
+   fr | genis 6: ⭐ Tes premiers pas 3/3 ['04-uc-adim-se', '04-uc-adim-max']
+   fr | genis 167: JOUER ['04-uc-adim-se']
+   fr | genis 6: ❄️ Fête de la neige jusqu'au 15 février ['06-donem-se', '07-donem-pencere-se', '06-donem-max', '07-donem-pencere-max']
+   fr | genis 113: JOUER ['10-hosgeldin-se']
+   fr | genis 6: 🌸 Fête des fleurs jusqu'au 10 mai ['12-eski-oyuncu-se', '12-eski-oyuncu-max']
+   fr | genis 6: 🫧 Fête de la mer jusqu'au 10 août ['13-yaz-se', '13-yaz-max']
+   fr | genis 6: 🏮 Fête des lanternes jusqu'au 5 novembre ['13-sonbahar-se', '13-sonbahar-max']
+   fr | genis 142: JOUER ['13-sonbahar-se']
+   fr | genis 75: JOUER ['14-yetmeyince-se']
+   fr | genis 243: JOUER ['04-uc-adim-max']
+   fr | genis 222: JOUER ['06-donem-max']
+   fr | genis 239: JOUER ['07-donem-pencere-max']
+== miss 84
+   MAX enfr
+   Flix fr
+   FLIX TOYS fr
+   presents fr
+   Profil fr
+   Player7657 fr
+   Niveau 1 fr
+   FLIX fr
+   B fr
+   O fr
+   M fr
+   A fr
+   🎨 Skins fr
+   Vitesse fr
+   Bombes fr
+   Portée fr
+   Kick fr
+   Flick fr
+   JOUER fr
+   Pause fr
+   II fr
+   BOMBA fr
+   Activé fr
+   ⭐ 0 · 5 cartes, 125 niveaux. Fais sauter les monstres, trouve la porte, sors. fr
+   Énigme 1 / 12 · résous avec peu de bombes fr
+   Jour 1 fr
+   Jour 2 fr
+   Jour 3 fr
+   Jour 4 fr
+   Jour 5 fr
+   Jour 6 fr
+   Jour 7 fr
+   PRENDRE · 50 🪶 fr
+   Reviens chaque jour pour de plus gros cadeaux. Si tu rates un jour, la série recommence. fr
+   🌿 Île verte · 1/25 fr
+   👾 2 monstres restants : fais-les sauter fr
+   NIVEAU 1 fr
+   Fais sauter les monstres, trouve la porte fr
+   PARTEZ ! fr
+   Kaptan fr
+   Niveau 6 fr
+   ⭐ 21 · 5 cartes, 125 niveaux. Fais sauter les monstres, trouve la porte, sors. fr
+   Classique fr
+   Commun fr
+   Juste l'apparence. Aucun pouvoir en plus. fr
+   ✓ Classique fr
+   ÉQUIPÉ fr
+   Roi d'or fr
+   Légendaire fr
+   PRENDRE · 6 000 🪶 fr
+   Pas assez de plumes fr
+   Regarder une pub · restant aujourd'hui 5 fr
+   REGARDER fr
+   1 000 plumes fr
+   Petite bourse fr
+   3 500 plumes fr
+   Bourse pleine fr
+   7 000 plumes fr
+   Coffre fr
+   16 000 plumes fr
+   Meilleure offre fr
+   Trésor fr
+   Supprimer les pubs fr
+   Plus de pubs entre les matchs fr
+   Player8155 fr
+   ❄️ Vallée enneigée · 7/25 fr
+   👾 4 monstres restants : fais-les sauter fr
+   NIVEAU 7 fr
+   ❄️ Froid : les mèches brûlent plus lentement fr
+   NIVEAU RÉUSSI ! fr
+   +68 🪶 · +30 XP fr
+   🎬 Regarde une pub, double tes plumes fr
+   Niveau 7 réussi fr
+   Le suivant t'attend. fr
+   Rejouer fr
+   💥 Défie un ami fr
+   Vallée enneigée · Niveau 7 fr
+   MON TEMPS fr
+   J'ai réussi ce niveau ! fr
+   Tu peux finir plus vite ? fr
+   FLIX Bomba · Joue gratuitement · flixgamestudios.com fr
+   Fête de la fr
+   neige fr
+   FLIX Bomba, Vallée enneigée · Niveau 7. Mon temps: 0:06. Tu peux finir plus vite ? fr

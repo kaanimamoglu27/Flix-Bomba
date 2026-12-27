@@ -1,0 +1,121 @@
+ok yeni de se
+ok donen de se
+ok eski de se
+ok donemler de se
+ok kart de se
+   once {'st': {}, 'rounds': 0, 'last': 1806573602470, 'seenDay': 0, 'old': 0}
+   kutu {'st': {'kutu': 1}, 'rounds': 0, 'last': 1806573602470, 'seenDay': 0, 'old': 0}
+ok kasa de se
+ok yeni de max
+ok donen de max
+ok eski de max
+ok donemler de max
+   metin de donem | FLIX Bomba, Schneetal · Level 7. Meine Zeit: 0:06. Bist du schneller?
+ok kart de max
+   once {'st': {}, 'rounds': 0, 'last': 1806573604898, 'seenDay': 0, 'old': 0}
+   kutu {'st': {'kutu': 1}, 'rounds': 0, 'last': 1806573604898, 'seenDay': 0, 'old': 0}
+ok kasa de max
+== err 0
+== tr 0
+== cut 13
+   de | genis 4: 🎁 ['01-ilk-se', '02-adimlar-se', '04-uc-adim-se', '06-donem-se', '07-donem-pencere-se', '10-hosgeldin-se', '11-donem-disi-se', '12-eski-oyuncu-se', '13-yaz-se', '13-sonbahar-se', '14-yetmeyince-se', '01-ilk-max', '02-adimlar-max', '04-uc-adim-max', '06-donem-max', '07-donem-pencere-max', '10-hosgeldin-max', '11-donem-disi-max', '12-eski-oyuncu-max', '13-yaz-max', '13-sonbahar-max', '14-yetmeyince-max']
+   de | genis 6: ⭐ Deine ersten Schritte 0/3 ['01-ilk-se', '02-adimlar-se', '14-yetmeyince-se', '01-ilk-max', '02-adimlar-max', '14-yetmeyince-max']
+   de | genis 6: ⭐ Deine ersten Schritte 3/3 ['04-uc-adim-se', '04-uc-adim-max']
+   de | genis 170: SPIELEN ['04-uc-adim-se']
+   de | genis 6: ❄️ Schneefest bis 15. Februar ['06-donem-se', '07-donem-pencere-se', '06-donem-max', '07-donem-pencere-max']
+   de | genis 129: SPIELEN ['10-hosgeldin-se']
+   de | genis 6: 🌸 Blütenfest bis 10. Mai ['12-eski-oyuncu-se', '12-eski-oyuncu-max']
+   de | genis 6: 🫧 Meerfest bis 10. August ['13-yaz-se', '13-yaz-max']
+   de | genis 6: 🏮 Laternenfest bis 5. November ['13-sonbahar-se', '13-sonbahar-max']
+   de | genis 216: SPIELEN ['02-adimlar-max']
+   de | genis 173: SPIELEN ['06-donem-max']
+   de | genis 44: SPIELEN ['13-sonbahar-max']
+   de | genis 243: SPIELEN ['14-yetmeyince-max']
+== miss 87
+   MAX de
+   Flix de
+   FLIX TOYS de
+   presents de
+   Profil de
+   Player7298 de
+   Level 1 de
+   FLIX de
+   B de
+   O de
+   M de
+   A de
+   🎨 Skins de
+   Tempo de
+   Bomben de
+   Reichweite de
+   Kick de
+   Flick de
+   SPIELEN de
+   Pause de
+   II de
+   BOMBA de
+   Menü de
+   An de
+   ⭐ 0 · 5 Karten, 125 Level. Monster sprengen, Tür finden, raus. de
+   ⚔ Arena de
+   Rätsel 1 / 12 · mit wenigen Bomben lösen de
+   🌐 Online de
+   Online de
+   Tag 1 de
+   Tag 2 de
+   Tag 3 de
+   Tag 4 de
+   Tag 5 de
+   Tag 6 de
+   Tag 7 de
+   HOLEN · 50 🪶 de
+   Komm jeden Tag wieder, dann wird die Belohnung größer. Verpasst du einen Tag, beginnt die Serie neu. de
+   🌿 Grasinsel · 1/25 de
+   👾 2 Monster übrig: spreng sie de
+   LEVEL 1 de
+   Monster sprengen, Tür finden de
+   LOS! de
+   Kaptan de
+   Level 6 de
+   ⭐ 21 · 5 Karten, 125 Level. Monster sprengen, Tür finden, raus. de
+   Klassisch de
+   Gewöhnlich de
+   Nur Optik. Keine Extrakraft. de
+   ✓ Klassisch de
+   AUSGERÜSTET de
+   Goldkönig de
+   Legendär de
+   HOLEN · 6.000 🪶 de
+   Nicht genug Federn de
+   Werbung ansehen · heute übrig 5 de
+   ANSEHEN de
+   1.000 Federn de
+   Kleiner Beutel de
+   3.500 Federn de
+   Voller Beutel de
+   7.000 Federn de
+   Truhe de
+   16.000 Federn de
+   Bester Preis de
+   Schatz de
+   Werbung entfernen de
+   Keine Werbung mehr zwischen Spielen de
+   Player7324 de
+   ❄️ Schneetal · 7/25 de
+   👾 4 Monster übrig: spreng sie de
+   LEVEL 7 de
+   ❄️ Kälte: Zündschnüre brennen langsamer de
+   LEVEL GESCHAFFT! de
+   +68 🪶 · +30 XP de
+   🎬 Werbung ansehen, Federn verdoppeln de
+   Level 7 geschafft de
+   Das nächste wartet auf dich. de
+   Nochmal spielen de
+   💥 Fordere Freunde heraus de
+   Schneetal · Level 7 de
+   MEINE ZEIT de
+   Ich habe dieses Level geschafft! de
+   Bist du schneller? de
+   FLIX Bomba · Kostenlos spielen · flixgamestudios.com de
+   Schneefest de
+   FLIX Bomba, Schneetal · Level 7. Meine Zeit: 0:06. Bist du schneller? de

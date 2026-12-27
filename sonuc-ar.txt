@@ -1,0 +1,121 @@
+ok yeni ar se
+ok donen ar se
+ok eski ar se
+ok donemler ar se
+ok kart ar se
+   once {'st': {}, 'rounds': 0, 'last': 1806573602229, 'seenDay': 0, 'old': 0}
+   kutu {'st': {'kutu': 1}, 'rounds': 0, 'last': 1806573602229, 'seenDay': 0, 'old': 0}
+ok kasa ar se
+ok yeni ar max
+ok donen ar max
+ok eski ar max
+ok donemler ar max
+   metin ar donem | FLIX Bomba, وادي الثلج · المرحلة 7. وقتي: 0:06. هل تنهيها أسرع؟
+ok kart ar max
+   once {'st': {}, 'rounds': 0, 'last': 1806573603108, 'seenDay': 0, 'old': 0}
+   kutu {'st': {'kutu': 1}, 'rounds': 0, 'last': 1806573603108, 'seenDay': 0, 'old': 0}
+ok kasa ar max
+== err 0
+== tr 0
+== cut 17
+   ar | genis 4: 🎁 ['01-ilk-se', '02-adimlar-se', '04-uc-adim-se', '06-donem-se', '07-donem-pencere-se', '10-hosgeldin-se', '11-donem-disi-se', '12-eski-oyuncu-se', '13-yaz-se', '13-sonbahar-se', '14-yetmeyince-se', '01-ilk-max', '02-adimlar-max', '04-uc-adim-max', '06-donem-max', '07-donem-pencere-max', '10-hosgeldin-max', '11-donem-disi-max', '12-eski-oyuncu-max', '13-yaz-max', '13-sonbahar-max', '14-yetmeyince-max']
+   ar | genis 6: ⭐ خطواتك الأولى 0/3 ['01-ilk-se', '02-adimlar-se', '14-yetmeyince-se', '01-ilk-max', '02-adimlar-max', '14-yetmeyince-max']
+   ar | genis 133: العب ['02-adimlar-se']
+   ar | genis 6: ⭐ خطواتك الأولى 3/3 ['04-uc-adim-se', '04-uc-adim-max']
+   ar | genis 13: العب ['04-uc-adim-se']
+   ar | genis 6: ❄️ مهرجان الثلج حتى 15 فبراير ['06-donem-se', '07-donem-pencere-se', '06-donem-max', '07-donem-pencere-max']
+   ar | genis 170: العب ['07-donem-pencere-se']
+   ar | genis 161: العب ['10-hosgeldin-se']
+   ar | genis 6: 🌸 مهرجان الزهور حتى 10 مايو ['12-eski-oyuncu-se', '12-eski-oyuncu-max']
+   ar | genis 171: العب ['12-eski-oyuncu-se']
+   ar | genis 6: 🫧 مهرجان البحر حتى 10 أغسطس ['13-yaz-se', '13-yaz-max']
+   ar | genis 6: 🏮 مهرجان الفوانيس حتى 5 نوفمبر ['13-sonbahar-se', '13-sonbahar-max']
+   ar | genis 140: العب ['01-ilk-max']
+   ar | genis 56: العب ['06-donem-max']
+   ar | genis 154: العب ['07-donem-pencere-max']
+   ar | genis 172: العب ['11-donem-disi-max']
+   ar | genis 32: العب ['13-sonbahar-max']
+== miss 83
+   MAX ar
+   Flix ar
+   FLIX TOYS ar
+   presents ar
+   Player8893 ar
+   المستوى 1 ar
+   FLIX ar
+   B ar
+   O ar
+   M ar
+   A ar
+   🎨 الأشكال ar
+   السرعة ar
+   القنابل ar
+   المدى ar
+   Kick ar
+   Flick ar
+   العب ar
+   إيقاف مؤقت ar
+   II ar
+   BOMBA ar
+   مفعّل ar
+   ⭐ 0 · 5 خرائط، 125 مرحلة. فجّر الوحوش، جد الباب، اخرج. ar
+   لغز 1 / 12 · حلّ بقنابل محدودة ar
+   اليوم 1 ar
+   اليوم 2 ar
+   اليوم 3 ar
+   اليوم 4 ar
+   اليوم 5 ar
+   اليوم 6 ar
+   اليوم 7 ar
+   خذ · 50 🪶 ar
+   عد كل يوم لتكبر المكافأة. وإن فاتك يوم تبدأ السلسلة من جديد. ar
+   🌿 جزيرة العشب · 1/25 ar
+   👾 2 وحوش متبقية: فجّرها ar
+   المرحلة 1 ar
+   فجّر الوحوش وجد الباب ar
+   انطلق! ar
+   Kaptan ar
+   المستوى 6 ar
+   ⭐ 21 · 5 خرائط، 125 مرحلة. فجّر الوحوش، جد الباب، اخرج. ar
+   كلاسيكي ar
+   عادي ar
+   للمظهر فقط. لا يمنح قوة. ar
+   ✓ كلاسيكي ar
+   مُجهّز ar
+   الملك الذهبي ar
+   أسطوري ar
+   خذ · 6.000 🪶 ar
+   الريش غير كافٍ ar
+   شاهد إعلانًا · المتبقي اليوم 5 ar
+   شاهد ar
+   1.000 ريشة ar
+   كيس صغير ar
+   3.500 ريشة ar
+   كيس ممتلئ ar
+   7.000 ريشة ar
+   صندوق ar
+   16.000 ريشة ar
+   أفضل قيمة ar
+   كنز ar
+   إزالة الإعلانات ar
+   لا إعلانات بين المباريات ar
+   Player9920 ar
+   ❄️ وادي الثلج · 7/25 ar
+   👾 4 وحوش متبقية: فجّرها ar
+   المرحلة 7 ar
+   ❄️ برد: الفتيل يحترق أبطأ ar
+   اجتزت المرحلة! ar
+   +68 🪶 · +30 XP ar
+   🎬 شاهد إعلانًا وضاعف الريش ar
+   المرحلة 7 مكتملة ar
+   التالية بانتظارك. ar
+   العب مجددًا ar
+   💥 تحدَّ صديقًا ar
+   وادي الثلج · المرحلة 7 ar
+   وقتي ar
+   اجتزت هذه المرحلة! ar
+   هل تنهيها أسرع؟ ar
+   FLIX Bomba · العب مجانًا · flixgamestudios.com ar
+   مهرجان ar
+   الثلج ar
+   FLIX Bomba, وادي الثلج · المرحلة 7. وقتي: 0:06. هل تنهيها أسرع؟ ar

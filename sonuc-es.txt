@@ -1,0 +1,122 @@
+ok yeni es se
+ok donen es se
+ok eski es se
+ok donemler es se
+ok kart es se
+   once {'st': {}, 'rounds': 0, 'last': 1806573603790, 'seenDay': 0, 'old': 0}
+   kutu {'st': {'kutu': 1}, 'rounds': 0, 'last': 1806573603790, 'seenDay': 0, 'old': 0}
+ok kasa es se
+ok yeni es max
+ok donen es max
+ok eski es max
+ok donemler es max
+   metin es donem | FLIX Bomba, Valle Nevado · Nivel 7. Mi tiempo: 0:06. ¿Lo terminas más rápido?
+ok kart es max
+   once {'st': {}, 'rounds': 0, 'last': 1806573605244, 'seenDay': 0, 'old': 0}
+   kutu {'st': {'kutu': 1}, 'rounds': 0, 'last': 1806573605244, 'seenDay': 0, 'old': 0}
+ok kasa es max
+== err 0
+== tr 0
+== cut 15
+   es | genis 4: 🎁 ['01-ilk-se', '02-adimlar-se', '04-uc-adim-se', '06-donem-se', '07-donem-pencere-se', '10-hosgeldin-se', '11-donem-disi-se', '12-eski-oyuncu-se', '13-yaz-se', '13-sonbahar-se', '14-yetmeyince-se', '01-ilk-max', '02-adimlar-max', '04-uc-adim-max', '06-donem-max', '07-donem-pencere-max', '10-hosgeldin-max', '11-donem-disi-max', '12-eski-oyuncu-max', '13-yaz-max', '13-sonbahar-max', '14-yetmeyince-max']
+   es | genis 6: ⭐ Tus primeros pasos 0/3 ['01-ilk-se', '02-adimlar-se', '14-yetmeyince-se', '01-ilk-max', '02-adimlar-max', '14-yetmeyince-max']
+   es | genis 136: JUGAR ['02-adimlar-se', '06-donem-se']
+   es | genis 6: ⭐ Tus primeros pasos 3/3 ['04-uc-adim-se', '04-uc-adim-max']
+   es | genis 6: ❄️ Fiesta de la nieve hasta el 15 de febrero ['06-donem-se', '07-donem-pencere-se', '06-donem-max', '07-donem-pencere-max']
+   es | genis 171: JUGAR ['10-hosgeldin-se']
+   es | genis 31: JUGAR ['11-donem-disi-se']
+   es | genis 6: 🌸 Fiesta de las flores hasta el 10 de mayo ['12-eski-oyuncu-se', '12-eski-oyuncu-max']
+   es | genis 6: 🫧 Fiesta del mar hasta el 10 de agosto ['13-yaz-se', '13-yaz-max']
+   es | genis 6: 🏮 Fiesta de los faroles hasta el 5 de noviembre ['13-sonbahar-se', '13-sonbahar-max']
+   es | genis 13: JUGAR ['14-yetmeyince-se']
+   es | genis 227: JUGAR ['04-uc-adim-max']
+   es | genis 107: JUGAR ['07-donem-pencere-max']
+   es | genis 243: JUGAR ['10-hosgeldin-max']
+   es | genis 241: JUGAR ['11-donem-disi-max']
+== miss 86
+   MAX es
+   Flix es
+   FLIX TOYS es
+   presents es
+   Player1891 es
+   Nivel 1 es
+   FLIX es
+   B es
+   O es
+   M es
+   A es
+   🎨 Aspectos es
+   Velocidad es
+   Bombas es
+   Alcance es
+   Kick es
+   Flick es
+   JUGAR es
+   Pausa es
+   II es
+   BOMBA es
+   Sí es
+   ⭐ 0 · 5 mapas, 125 niveles. Vuela monstruos, encuentra la puerta, sal. es
+   ⚔ Arena es
+   Puzle 1 / 12 · resuelve con bombas limitadas es
+   🌐 Online es
+   Online es
+   Día 1 es
+   Día 2 es
+   Día 3 es
+   Día 4 es
+   Día 5 es
+   Día 6 es
+   Día 7 es
+   COGER · 50 🪶 es
+   Vuelve cada día y el premio crecerá. Si faltas un día, la racha empieza de nuevo. es
+   🌿 Isla de Hierba · 1/25 es
+   👾 2 monstruos restantes: vuélalos es
+   NIVEL 1 es
+   Vuela a los monstruos, encuentra la puerta es
+   ¡YA! es
+   Kaptan es
+   Nivel 6 es
+   ⭐ 21 · 5 mapas, 125 niveles. Vuela monstruos, encuentra la puerta, sal. es
+   Clásico es
+   Común es
+   Solo aspecto. No da poder. es
+   ✓ Clásico es
+   EQUIPADO es
+   Rey Dorado es
+   Legendario es
+   COGER · 6000 🪶 es
+   Plumas insuficientes es
+   Ver anuncio · quedan hoy 5 es
+   VER es
+   1000 plumas es
+   Bolsa pequeña es
+   3500 plumas es
+   Bolsa llena es
+   7000 plumas es
+   Cofre es
+   16.000 plumas es
+   Mejor precio es
+   Tesoro es
+   Quitar anuncios es
+   Sin anuncios entre partidas es
+   Player7084 es
+   ❄️ Valle Nevado · 7/25 es
+   👾 4 monstruos restantes: vuélalos es
+   NIVEL 7 es
+   ❄️ Frío: las mechas arden más despacio es
+   ¡NIVEL SUPERADO! es
+   +68 🪶 · +30 XP es
+   🎬 Ve un anuncio y duplica las plumas es
+   Nivel 7 superado es
+   El siguiente te espera. es
+   Jugar otra vez es
+   💥 Reta a un amigo es
+   Valle Nevado · Nivel 7 es
+   MI TIEMPO es
+   ¡Superé este nivel! es
+   ¿Lo terminas más rápido? es
+   FLIX Bomba · Juega gratis · flixgamestudios.com es
+   Fiesta de la es
+   nieve es
+   FLIX Bomba, Valle Nevado · Nivel 7. Mi tiempo: 0:06. ¿Lo terminas más rápido? es

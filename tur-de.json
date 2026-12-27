@@ -1,0 +1,828 @@
+{
+ "tr": {},
+ "cut": {
+  "de | genis 4: 🎁": [
+   "01-ilk-se",
+   "02-adimlar-se",
+   "04-uc-adim-se",
+   "06-donem-se",
+   "07-donem-pencere-se",
+   "10-hosgeldin-se",
+   "11-donem-disi-se",
+   "12-eski-oyuncu-se",
+   "13-yaz-se",
+   "13-sonbahar-se",
+   "14-yetmeyince-se",
+   "01-ilk-max",
+   "02-adimlar-max",
+   "04-uc-adim-max",
+   "06-donem-max",
+   "07-donem-pencere-max",
+   "10-hosgeldin-max",
+   "11-donem-disi-max",
+   "12-eski-oyuncu-max",
+   "13-yaz-max",
+   "13-sonbahar-max",
+   "14-yetmeyince-max"
+  ],
+  "de | genis 6: ⭐ Deine ersten Schritte 0/3": [
+   "01-ilk-se",
+   "02-adimlar-se",
+   "14-yetmeyince-se",
+   "01-ilk-max",
+   "02-adimlar-max",
+   "14-yetmeyince-max"
+  ],
+  "de | genis 6: ⭐ Deine ersten Schritte 3/3": [
+   "04-uc-adim-se",
+   "04-uc-adim-max"
+  ],
+  "de | genis 170: SPIELEN": [
+   "04-uc-adim-se"
+  ],
+  "de | genis 6: ❄️ Schneefest bis 15. Februar": [
+   "06-donem-se",
+   "07-donem-pencere-se",
+   "06-donem-max",
+   "07-donem-pencere-max"
+  ],
+  "de | genis 129: SPIELEN": [
+   "10-hosgeldin-se"
+  ],
+  "de | genis 6: 🌸 Blütenfest bis 10. Mai": [
+   "12-eski-oyuncu-se",
+   "12-eski-oyuncu-max"
+  ],
+  "de | genis 6: 🫧 Meerfest bis 10. August": [
+   "13-yaz-se",
+   "13-yaz-max"
+  ],
+  "de | genis 6: 🏮 Laternenfest bis 5. November": [
+   "13-sonbahar-se",
+   "13-sonbahar-max"
+  ],
+  "de | genis 216: SPIELEN": [
+   "02-adimlar-max"
+  ],
+  "de | genis 173: SPIELEN": [
+   "06-donem-max"
+  ],
+  "de | genis 44: SPIELEN": [
+   "13-sonbahar-max"
+  ],
+  "de | genis 243: SPIELEN": [
+   "14-yetmeyince-max"
+  ]
+ },
+ "miss": {
+  "MAX": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Flix": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "FLIX TOYS": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "presents": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Profil": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Player7298": [
+   "de"
+  ],
+  "Level 1": [
+   "de",
+   "de"
+  ],
+  "FLIX": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "B": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "O": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "M": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "A": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "🎨 Skins": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Tempo": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Bomben": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Reichweite": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Kick": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Flick": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "SPIELEN": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Pause": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "II": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "BOMBA": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Menü": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "An": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "⭐ 0 · 5 Karten, 125 Level. Monster sprengen, Tür finden, raus.": [
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "⚔ Arena": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Rätsel 1 / 12 · mit wenigen Bomben lösen": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "🌐 Online": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Online": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Tag 1": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Tag 2": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Tag 3": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Tag 4": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Tag 5": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Tag 6": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Tag 7": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "HOLEN · 50 🪶": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Komm jeden Tag wieder, dann wird die Belohnung größer. Verpasst du einen Tag, beginnt die Serie neu.": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "🌿 Grasinsel · 1/25": [
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "👾 2 Monster übrig: spreng sie": [
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "LEVEL 1": [
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Monster sprengen, Tür finden": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "LOS!": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Kaptan": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Level 6": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "⭐ 21 · 5 Karten, 125 Level. Monster sprengen, Tür finden, raus.": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Klassisch": [
+   "de",
+   "de"
+  ],
+  "Gewöhnlich": [
+   "de",
+   "de"
+  ],
+  "Nur Optik. Keine Extrakraft.": [
+   "de",
+   "de"
+  ],
+  "✓ Klassisch": [
+   "de",
+   "de"
+  ],
+  "AUSGERÜSTET": [
+   "de",
+   "de"
+  ],
+  "Goldkönig": [
+   "de",
+   "de"
+  ],
+  "Legendär": [
+   "de",
+   "de"
+  ],
+  "HOLEN · 6.000 🪶": [
+   "de",
+   "de"
+  ],
+  "Nicht genug Federn": [
+   "de",
+   "de"
+  ],
+  "Werbung ansehen · heute übrig 5": [
+   "de",
+   "de"
+  ],
+  "ANSEHEN": [
+   "de",
+   "de"
+  ],
+  "1.000 Federn": [
+   "de",
+   "de"
+  ],
+  "Kleiner Beutel": [
+   "de",
+   "de"
+  ],
+  "3.500 Federn": [
+   "de",
+   "de"
+  ],
+  "Voller Beutel": [
+   "de",
+   "de"
+  ],
+  "7.000 Federn": [
+   "de",
+   "de"
+  ],
+  "Truhe": [
+   "de",
+   "de"
+  ],
+  "16.000 Federn": [
+   "de",
+   "de"
+  ],
+  "Bester Preis": [
+   "de",
+   "de"
+  ],
+  "Schatz": [
+   "de",
+   "de"
+  ],
+  "Werbung entfernen": [
+   "de",
+   "de"
+  ],
+  "Keine Werbung mehr zwischen Spielen": [
+   "de",
+   "de"
+  ],
+  "Player7324": [
+   "de"
+  ],
+  "❄️ Schneetal · 7/25": [
+   "de"
+  ],
+  "👾 4 Monster übrig: spreng sie": [
+   "de"
+  ],
+  "LEVEL 7": [
+   "de"
+  ],
+  "❄️ Kälte: Zündschnüre brennen langsamer": [
+   "de"
+  ],
+  "LEVEL GESCHAFFT!": [
+   "de"
+  ],
+  "+68 🪶 · +30 XP": [
+   "de"
+  ],
+  "🎬 Werbung ansehen, Federn verdoppeln": [
+   "de"
+  ],
+  "Level 7 geschafft": [
+   "de"
+  ],
+  "Das nächste wartet auf dich.": [
+   "de"
+  ],
+  "Nochmal spielen": [
+   "de"
+  ],
+  "💥 Fordere Freunde heraus": [
+   "de"
+  ],
+  "Schneetal · Level 7": [
+   "de"
+  ],
+  "MEINE ZEIT": [
+   "de"
+  ],
+  "Ich habe dieses Level geschafft!": [
+   "de"
+  ],
+  "Bist du schneller?": [
+   "de"
+  ],
+  "FLIX Bomba · Kostenlos spielen · flixgamestudios.com": [
+   "de"
+  ],
+  "Schneefest": [
+   "de"
+  ],
+  "FLIX Bomba, Schneetal · Level 7. Meine Zeit: 0:06. Bist du schneller?": [
+   "de"
+  ]
+ },
+ "err": {},
+ "adim": [
+  "ok yeni de se",
+  "ok donen de se",
+  "ok eski de se",
+  "ok donemler de se",
+  "ok kart de se",
+  "ok kasa de se",
+  "ok yeni de max",
+  "ok donen de max",
+  "ok eski de max",
+  "ok donemler de max",
+  "ok kart de max",
+  "ok kasa de max"
+ ]
+}

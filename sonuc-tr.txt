@@ -1,0 +1,65 @@
+ok yeni tr se
+ok donen tr se
+ok eski tr se
+ok donemler tr se
+ok kart tr se
+   once {'st': {}, 'rounds': 0, 'last': 1806573602962, 'seenDay': 0, 'old': 0}
+   kutu {'st': {'kutu': 1}, 'rounds': 0, 'last': 1806573602962, 'seenDay': 0, 'old': 0}
+ok kasa tr se
+ok yeni tr max
+ok donen tr max
+ok eski tr max
+ok donemler tr max
+   metin tr donem | FLIX Bomba, Kar Vadisi · Bölüm 7. Sürem: 0:06. Sen daha hızlı bitirir misin?
+ok kart tr max
+   once {'st': {}, 'rounds': 0, 'last': 1806573604346, 'seenDay': 0, 'old': 0}
+   kutu {'st': {'kutu': 1}, 'rounds': 0, 'last': 1806573604346, 'seenDay': 0, 'old': 0}
+ok kasa tr max
+== err 0
+== tr 30
+   tr | Nasıl oynanır ['01-ilk-se', '02-adimlar-se', '04-uc-adim-se', '06-donem-se', '07-donem-pencere-se', '10-hosgeldin-se', '11-donem-disi-se', '12-eski-oyuncu-se', '13-yaz-se', '13-sonbahar-se', '14-yetmeyince-se', '01-ilk-max', '02-adimlar-max', '04-uc-adim-max', '06-donem-max', '07-donem-pencere-max', '10-hosgeldin-max', '11-donem-disi-max', '12-eski-oyuncu-max', '13-yaz-max', '13-sonbahar-max', '14-yetmeyince-max']
+   tr | ⭐ İlk adımların ['01-ilk-se', '02-adimlar-se', '04-uc-adim-se', '14-yetmeyince-se', '01-ilk-max', '02-adimlar-max', '04-uc-adim-max', '14-yetmeyince-max']
+   tr | Hız ['01-ilk-se', '02-adimlar-se', '04-uc-adim-se', '06-donem-se', '07-donem-pencere-se', '10-hosgeldin-se', '11-donem-disi-se', '12-eski-oyuncu-se', '13-yaz-se', '13-sonbahar-se', '14-yetmeyince-se', '01-ilk-max', '02-adimlar-max', '04-uc-adim-max', '06-donem-max', '07-donem-pencere-max', '10-hosgeldin-max', '11-donem-disi-max', '12-eski-oyuncu-max', '13-yaz-max', '13-sonbahar-max', '14-yetmeyince-max']
+   tr | Kendi bombalarını istediği an patlatır. ['01-ilk-se', '02-adimlar-se', '04-uc-adim-se', '06-donem-se', '07-donem-pencere-se', '10-hosgeldin-se', '11-donem-disi-se', '12-eski-oyuncu-se', '13-yaz-se', '13-sonbahar-se', '14-yetmeyince-se', '01-ilk-max', '02-adimlar-max', '04-uc-adim-max', '06-donem-max', '07-donem-pencere-max', '10-hosgeldin-max', '11-donem-disi-max', '12-eski-oyuncu-max', '13-yaz-max', '13-sonbahar-max', '14-yetmeyince-max']
+   tr | OYNA ['01-ilk-se', '02-adimlar-se', '04-uc-adim-se', '06-donem-se', '07-donem-pencere-se', '10-hosgeldin-se', '11-donem-disi-se', '12-eski-oyuncu-se', '13-yaz-se', '13-sonbahar-se', '14-yetmeyince-se', '01-ilk-max', '02-adimlar-max', '04-uc-adim-max', '06-donem-max', '07-donem-pencere-max', '10-hosgeldin-max', '11-donem-disi-max', '12-eski-oyuncu-max', '13-yaz-max', '13-sonbahar-max', '14-yetmeyince-max']
+   tr | İlk adımların ['02-adimlar-se', '02-adimlar-max']
+   tr | Bir bölüm ya da maç kazan ['02-adimlar-se', '02-adimlar-max']
+   tr | DEVAM ['02-adimlar-se', '07-donem-pencere-se', '02-adimlar-max', '07-donem-pencere-max']
+   tr | 🌿 Çimen Adası · 1/25 ['03-ilk-basari-se', '03-ilk-basari-max']
+   tr | 👾 2 canavar kaldı: patlat ['03-ilk-basari-se', '03-ilk-basari-max']
+   tr | İlk adımların tamam! ['04-uc-adim-se', '04-uc-adim-max']
+   tr | Üç adımı da bitirdin. Hediyen hazır. ['04-uc-adim-se', '04-uc-adim-max']
+   tr | AL ['04-uc-adim-se', '10-hosgeldin-se', '04-uc-adim-max', '10-hosgeldin-max']
+   tr | ❄️ Kar şenliği ['06-donem-se', '07-donem-pencere-se', '06-donem-max', '07-donem-pencere-max']
+   tr | 15 Şubat tarihine kadar ['06-donem-se', '07-donem-pencere-se', '06-donem-max', '07-donem-pencere-max']
+   tr | Kar şenliği ['07-donem-pencere-se', '07-donem-pencere-max']
+   tr | Menü ve sonuç kartın bu döneme özel. 15 Şubat günü kendiliğinden biter. ['07-donem-pencere-se', '07-donem-pencere-max']
+   tr | Tekrar hoş geldin! ['10-hosgeldin-se', '10-hosgeldin-max']
+   tr | Her şey bıraktığın gibi duruyor. Başlarken bu küçük hediye senin. ['10-hosgeldin-se', '10-hosgeldin-max']
+   tr | 🌸 Çiçek şenliği ['12-eski-oyuncu-se', '12-eski-oyuncu-max']
+   tr | 10 Mayıs tarihine kadar ['12-eski-oyuncu-se', '12-eski-oyuncu-max']
+   tr | 🫧 Deniz şenliği ['13-yaz-se', '13-yaz-max']
+   tr | 10 Ağustos tarihine kadar ['13-yaz-se', '13-yaz-max']
+   tr | 🏮 Fener şenliği ['13-sonbahar-se', '13-sonbahar-max']
+   tr | 5 Kasım tarihine kadar ['13-sonbahar-se', '13-sonbahar-max']
+   tr | Mağaza ['14-yetmeyince-se', '14-yetmeyince-max']
+   tr | İZLE ['14-yetmeyince-se', '14-yetmeyince-max']
+   tr | Sandık ['14-yetmeyince-se', '14-yetmeyince-max']
+   tr | Reklamları kaldır ['14-yetmeyince-se', '14-yetmeyince-max']
+   tr | Maç arası reklamlar kapanır ['14-yetmeyince-se', '14-yetmeyince-max']
+== cut 14
+   tr | genis 4: 🎁 ['01-ilk-se', '02-adimlar-se', '04-uc-adim-se', '06-donem-se', '07-donem-pencere-se', '10-hosgeldin-se', '11-donem-disi-se', '12-eski-oyuncu-se', '13-yaz-se', '13-sonbahar-se', '14-yetmeyince-se', '01-ilk-max', '02-adimlar-max', '04-uc-adim-max', '06-donem-max', '07-donem-pencere-max', '10-hosgeldin-max', '11-donem-disi-max', '12-eski-oyuncu-max', '13-yaz-max', '13-sonbahar-max', '14-yetmeyince-max']
+   tr | genis 6: ⭐ İlk adımların 0/3 ['01-ilk-se', '02-adimlar-se', '14-yetmeyince-se', '01-ilk-max', '02-adimlar-max', '14-yetmeyince-max']
+   tr | genis 156: OYNA ['02-adimlar-se']
+   tr | genis 6: ⭐ İlk adımların 3/3 ['04-uc-adim-se', '04-uc-adim-max']
+   tr | genis 6: ❄️ Kar şenliği 15 Şubat tarihine kadar ['06-donem-se', '07-donem-pencere-se', '06-donem-max', '07-donem-pencere-max']
+   tr | genis 171: OYNA ['11-donem-disi-se']
+   tr | genis 6: 🌸 Çiçek şenliği 10 Mayıs tarihine kadar ['12-eski-oyuncu-se', '12-eski-oyuncu-max']
+   tr | genis 6: 🫧 Deniz şenliği 10 Ağustos tarihine kadar ['13-yaz-se', '13-yaz-max']
+   tr | genis 4: OYNA ['13-yaz-se']
+   tr | genis 6: 🏮 Fener şenliği 5 Kasım tarihine kadar ['13-sonbahar-se', '13-sonbahar-max']
+   tr | genis 117: OYNA ['13-sonbahar-se']
+   tr | genis 160: OYNA ['14-yetmeyince-se']
+   tr | genis 98: OYNA ['04-uc-adim-max']
+   tr | genis 44: OYNA ['06-donem-max']
+== miss 0
