@@ -1,0 +1,10 @@
+ok   first start tr-TR opens in tr
+ok   first level explains the goal
+ok   first tr-TR: no page errors []
+ok   first start de-DE opens in de
+ok   first level explains the goal
+ok   first de-DE: no page errors []
+ok   first start pt-BR opens in en
+ok   first level explains the goal
+ok   first pt-BR: no page errors []
+9/9 passed

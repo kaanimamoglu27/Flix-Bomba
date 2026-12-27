@@ -1,0 +1,40 @@
+ok   level result fits (320, 568) []
+ok   share button on a cleared level
+ok   bolum-kucuk: card 1080x1350, text: FLIX Bomba, Çimen Adası · Bölüm 8. Sürem: 0:08. Sen daha hızlı bitirir misin?
+ok   share button keeps away from the ad button (60 px)
+ok   web: picture downloaded
+ok   result stays open
+ok   kayip-kucuk: card 1080x1350, text: FLIX Bomba, Kar Vadisi · Bölüm 12. Bu bölümü geçemedim. Sen geçebilir misin?
+ok   match end fits (320, 568) []
+ok   share button after a won match
+ok   arena-kucuk: card 1080x1350, text: FLIX Bomba, Çöl Vahası 3 - 1. Arenada son ayakta kalan benim! Sen kaç raunt alırsın?
+ok   results kucuk: no page errors []
+ok   level result fits (390, 844) []
+ok   share button on a cleared level
+ok   bolum-orta: card 1080x1350, text: FLIX Bomba, Çimen Adası · Bölüm 8. Sürem: 0:08. Sen daha hızlı bitirir misin?
+ok   share button keeps away from the ad button (60 px)
+ok   web: picture downloaded
+ok   result stays open
+ok   kayip-orta: card 1080x1350, text: FLIX Bomba, Kar Vadisi · Bölüm 12. Bu bölümü geçemedim. Sen geçebilir misin?
+ok   match end fits (390, 844) []
+ok   share button after a won match
+ok   arena-orta: card 1080x1350, text: FLIX Bomba, Çöl Vahası 3 - 1. Arenada son ayakta kalan benim! Sen kaç raunt alırsın?
+ok   results orta: no page errors []
+ok   level result fits (430, 932) []
+ok   share button on a cleared level
+ok   bolum-buyuk: card 1080x1350, text: FLIX Bomba, Çimen Adası · Bölüm 8. Sürem: 0:08. Sen daha hızlı bitirir misin?
+ok   share button keeps away from the ad button (60 px)
+ok   web: picture downloaded
+ok   result stays open
+ok   kayip-buyuk: card 1080x1350, text: FLIX Bomba, Kar Vadisi · Bölüm 12. Bu bölümü geçemedim. Sen geçebilir misin?
+ok   match end fits (430, 932) []
+ok   share button after a won match
+ok   arena-buyuk: card 1080x1350, text: FLIX Bomba, Yanardağ 3 - 1. Arenada son ayakta kalan benim! Sen kaç raunt alırsın?
+ok   results buyuk: no page errors []
+ok   karakter-buzul: card 1080x1350, text: FLIX Bomba, Kar Vadisi · Bölüm 20. Sürem: 3:00. Sen daha hızlı bitirir misin?
+ok   buzul: no page errors []
+ok   karakter-kick: card 1080x1350, text: FLIX Bomba, Uzay Üssü · Bölüm 20. Sürem: 3:00. Sen daha hızlı bitirir misin?
+ok   kick: no page errors []
+ok   lost match: no champion card
+ok   lost match: no page errors []
+39/39 passed
